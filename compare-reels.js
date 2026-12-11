@@ -104,4 +104,35 @@
     document.addEventListener('visibilitychange', syncPlayback);
     showMethod(false);
   }
+
+  for (const gallery of document.querySelectorAll('[data-gallery]')) {
+    const videos = [...gallery.querySelectorAll('.gallery-card video')];
+    const toggle = gallery.querySelector('.reel-toggle');
+    let enabled = !matchMedia('(prefers-reduced-motion: reduce)').matches;
+    let visible = false;
+    let generation = 0;
+
+    function syncGallery() {
+      const current = ++generation;
+      if (toggle) toggle.textContent = enabled ? labelPause : labelPlay;
+      if (!enabled || !visible || document.hidden) {
+        videos.forEach(video => video.pause());
+        return;
+      }
+      Promise.allSettled(videos.map(video => video.play())).then(results => {
+        if (generation === current && results.some(result => result.status === 'rejected')) {
+          enabled = false;
+          syncGallery();
+        }
+      });
+    }
+
+    if (toggle) toggle.onclick = () => { enabled = !enabled; syncGallery(); };
+    new IntersectionObserver(([entry]) => {
+      visible = entry.isIntersecting;
+      syncGallery();
+    }, {threshold: 0.05}).observe(gallery.querySelector('.gallery-grid'));
+    document.addEventListener('visibilitychange', syncGallery);
+    syncGallery();
+  }
 })();

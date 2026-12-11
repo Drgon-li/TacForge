@@ -14,16 +14,22 @@
 <section id="results"><div class="intro"><div><p class="eyebrow">TACFORGE &nbsp;/&nbsp; ISAAC SIM · NEWTON</p><h1>3-Axis Tactile &amp; Proximity</h1>
 </div><p>Track moving contact patches on an 80-taxel pad, then inspect how grippers and dexterous hands share loads during grasping.</p></div>
 <div class="first-act">
-<article class="console" aria-label="Single-pad L-probe interactive replay">
-<div class="console-head"><div><h2>L-Probe Slide &amp; Twist</h2><p>Universa80 Pad &nbsp;·&nbsp; Spring Balls &nbsp;·&nbsp; 200 Hz</p></div><span class="phase" id="phase">Turn &amp; Twist</span></div>
+<article class="console" aria-label="Single-pad interactive replay">
+<div class="demo-tabs" role="tablist" aria-label="Select interactive single-pad demo">
+<button type="button" role="tab" data-demo="single-l" aria-selected="true">L-Probe Slide &amp; Twist</button>
+<button type="button" role="tab" data-demo="flat-diagonal" aria-selected="false">Translation Reversal</button>
+<button type="button" role="tab" data-demo="flat-yaw" aria-selected="false">Rotation Reversal</button>
+<button type="button" role="tab" data-demo="proximity-sweep" aria-selected="false">Proximity Sweep</button>
+</div>
+<div class="console-head"><div><h2 id="console-title">L-Probe Slide &amp; Twist</h2><p id="console-sub">Universa80 Pad &nbsp;·&nbsp; Spring Balls &nbsp;·&nbsp; 200 Hz</p></div><span class="phase" id="phase">Turn &amp; Twist</span></div>
 <div class="live-body">
 <div class="scene"><div id="physical"><video id="scene" muted playsinline preload="auto" poster="media/single-l-scene.jpg" src="media/single-l-scene.mp4" aria-label="L-shaped probe indenting, sliding, and twisting on a textured Universa80 pad"></video><canvas id="surface-pick" aria-label="Probe and pad poses; click a projected taxel or enter a taxel index below"></canvas></div><output id="angle">Yaw +16.7°</output></div>
-<div class="sensors"><div class="maps"><div><h3>Proximity</h3><canvas id="gap" aria-label="80-taxel proximity map, click to select taxel"></canvas><p>Near <i class="gap-ramp" aria-hidden="true"></i> Far<br>Gray = miss</p></div><div><h3>3-Axis Force</h3><canvas id="forceMap" aria-label="80-taxel compression and shear arrows, click to select taxel"></canvas><p>Orange: compression<br>White arrows: shear</p></div></div></div>
+<div class="sensors"><div class="maps"><div><h3>Proximity</h3><canvas id="gap" aria-label="80-taxel proximity map, click to select taxel"></canvas><p id="gap-caption">Near <i class="gap-ramp" aria-hidden="true"></i> Far (0–0.6 mm)<br>Gray = miss</p></div><div><h3>3-Axis Force</h3><canvas id="forceMap" aria-label="80-taxel compression and shear arrows, click to select taxel"></canvas><p id="force-caption">Orange: compression<br>White arrows: shear</p></div></div></div>
 </div>
 <div class="readbar"><div class="site"><label>Taxel <input id="site" type="number" min="0" max="79" value="37"></label></div>
 <dl><div><dt>Dist · mm</dt><dd id="dist">—</dd></div><div><dt>Fu · mN</dt><dd id="fu">—</dd></div><div><dt>Fv · mN</dt><dd id="fv">—</dd></div><div><dt>Fn · mN</dt><dd id="fn">—</dd></div></dl></div>
 <div class="transport"><button type="button" id="play">Replay</button><input id="timeline" type="range" min="0" max="183" value="100" aria-label="Single-pad replay frame"><output id="clock">2.000 s</output></div>
-<div class="markers" aria-label="Jump to phase"><button data-sec="0.52">Indent</button><button data-sec="1.3">Slide</button><button data-sec="2.0">Twist</button><button data-sec="2.74">Reverse</button><button data-sec="3.5">Lift-off</button><a href="media/visual/single-l.mp4" data-view="video" data-title="L-Probe Slide &amp; Twist">Full video</a></div>
+<div class="markers" aria-label="Jump to phase"><span id="marker-buttons"><button type="button" data-sec="0.52">Indent</button><button type="button" data-sec="1.3">Slide</button><button type="button" data-sec="2.0">Twist</button><button type="button" data-sec="2.74">Reverse</button><button type="button" data-sec="3.5">Lift-off</button></span><a id="full-video-link" href="media/visual/single-l.mp4" data-view="video" data-title="L-Probe Slide &amp; Twist">Full video</a></div>
 <p class="status" id="status" role="status"></p></article>
 <aside aria-label="Three actuator grasp replays"><div class="rail-head"><h2>Actuator Demos</h2><button id="loops" type="button">Pause clips</button></div><div class="clips">
 <a data-view="video" class="clip" href="media/visual/m3025-spring_balls.mp4"><video autoplay muted loop playsinline preload="auto" poster="media/visual/rail-m3025.jpg" src="media/act-m3025.mp4" aria-label="M3025 oblique T-block grasp"></video><span><small>M3025 · 2-Finger Gripper</small><b>Oblique T-Block Grasp</b><em>Angled stem grasp with cantilevered head and shear readout.</em></span></a>
@@ -77,6 +83,39 @@
 <a data-chapter="1" data-view="video" data-title="XHAND1 · Lift &amp; Hold" href="media/visual/xhand1-spring_balls.mp4#t=1.88,3.08">Lift &amp; Hold</a>
 <a data-chapter="2" data-view="video" data-title="XHAND1 · Place &amp; Release" href="media/visual/xhand1-spring_balls.mp4#t=3.08,4.56">Place &amp; Release</a></nav>
 <p class="reel-key">Brighter orange indicates stronger normal compression; white arrows show shear direction and relative magnitude. Each clip uses an independent fixed scale for distribution inspection.</p>
+</section>
+<section id="actuator-gallery" class="gallery-section" data-gallery>
+<div class="reel-heading"><h2>Extended Actuator &amp; Sensor Showcase</h2></div>
+<div class="reel-sub"><p>Additional dexterous hands, industrial grippers, and optical or array tactile sensors simulated across Isaac Sim and Newton. Click any card to inspect full size.</p><button class="reel-toggle" type="button">Pause demos</button></div>
+<div class="gallery-grid">
+<a class="gallery-card" data-view="video" data-title="O10 5-Finger Hand · Hexagonal Prism Grasp" href="media/gallery/o10-hex.mp4">
+<video muted loop playsinline preload="metadata" src="media/gallery/o10-hex.mp4" poster="media/gallery/o10-hex.jpg" aria-label="O10 5-Finger Hand grasping a hexagonal prism with 167 tactile channels"></video>
+<div class="gallery-meta"><div><small>Hydroelastic · 167 Channels</small><b>O10 5-Finger Hand · Hex Prism</b></div><i aria-hidden="true">⤢</i></div></a>
+<a class="gallery-card" data-view="video" data-title="Tesollo DG-5F + ADI DEX-01 · Cylinder Pinch" href="media/gallery/dex01.mp4">
+<video muted loop playsinline preload="metadata" src="media/gallery/dex01.mp4" poster="media/gallery/dex01.jpg" aria-label="Tesollo DG-5F five-finger hand with ADI DEX-01 tactile arrays pinching a cylinder"></video>
+<div class="gallery-meta"><div><small>5-Finger Pinch · Force &amp; SDF</small><b>Tesollo DG-5F + ADI DEX-01</b></div><i aria-hidden="true">⤢</i></div></a>
+<a class="gallery-card" data-view="video" data-title="Franka Panda Hand + DIGIT · Optical Tactile Grasp" href="media/gallery/panda-digit.mp4">
+<video muted loop playsinline preload="metadata" src="media/gallery/panda-digit.mp4" poster="media/gallery/panda-digit.jpg" aria-label="Franka Panda Hand with DIGIT optical RGB tactile sensors lifting a cylinder"></video>
+<div class="gallery-meta"><div><small>Optical RGB + SDF Penetration</small><b>Franka Panda Hand + DIGIT</b></div><i aria-hidden="true">⤢</i></div></a>
+<a class="gallery-card" data-view="video" data-title="Robotiq 2F-85 + DP-S2015 · Closed-Chain Grasp" href="media/gallery/robotiq-dp52.mp4">
+<video muted loop playsinline preload="metadata" src="media/gallery/robotiq-dp52.mp4" poster="media/gallery/robotiq-dp52.jpg" aria-label="Robotiq 2F-85 gripper with DP-S2015 52-taxel pads lifting a cylinder"></video>
+<div class="gallery-meta"><div><small>Closed-Chain · 2×52 Taxels</small><b>Robotiq 2F-85 + DP-S2015</b></div><i aria-hidden="true">⤢</i></div></a>
+<a class="gallery-card" data-view="video" data-title="AgileX PiPER + DP-S2015 · Parallel Grasp" href="media/gallery/piper-dp52.mp4">
+<video muted loop playsinline preload="metadata" src="media/gallery/piper-dp52.mp4" poster="media/gallery/piper-dp52.jpg" aria-label="AgileX PiPER parallel gripper with DP-S2015 tactile pads lifting a cylinder"></video>
+<div class="gallery-meta"><div><small>Parallel Gripper · 2×52 Taxels</small><b>AgileX PiPER + DP-S2015</b></div><i aria-hidden="true">⤢</i></div></a>
+<a class="gallery-card" data-view="video" data-title="UMI Gripper + DP-S2015 · Compliant FinRay Grasp" href="media/gallery/umi-dp52.mp4">
+<video muted loop playsinline preload="metadata" src="media/gallery/umi-dp52.mp4" poster="media/gallery/umi-dp52.jpg" aria-label="UMI compliant FinRay gripper with DP-S2015 tactile pads lifting a cylinder"></video>
+<div class="gallery-meta"><div><small>Compliant FinRay · 2×52 Taxels</small><b>UMI Gripper + DP-S2015</b></div><i aria-hidden="true">⤢</i></div></a>
+<a class="gallery-card" data-view="video" data-title="DIGIT Paired Fixture · Dual-Pad Optical Tactile" href="media/gallery/digit-fixture.mp4">
+<video muted loop playsinline preload="metadata" src="media/gallery/digit-fixture.mp4" poster="media/gallery/digit-fixture.jpg" aria-label="DIGIT paired optical tactile fixture grasping a cylinder"></video>
+<div class="gallery-meta"><div><small>Optical RGB · Dual-Pad Fixture</small><b>DIGIT Paired Fixture</b></div><i aria-hidden="true">⤢</i></div></a>
+<a class="gallery-card" data-view="video" data-title="OpenTac Finger 45 · Dual-Pad Cylinder Grasp" href="media/gallery/finger45.mp4">
+<video muted loop playsinline preload="metadata" src="media/gallery/finger45.mp4" poster="media/gallery/finger45.jpg" aria-label="OpenTac Finger 45 tactile arrays grasping and lifting a cylinder"></video>
+<div class="gallery-meta"><div><small>45-Taxel Finger Array · Grasp</small><b>OpenTac Finger 45</b></div><i aria-hidden="true">⤢</i></div></a>
+<a class="gallery-card" data-view="video" data-title="OpenTac Square 81 · 9×9 Dense Array Grasp" href="media/gallery/square81.mp4">
+<video muted loop playsinline preload="metadata" src="media/gallery/square81.mp4" poster="media/gallery/square81.jpg" aria-label="OpenTac Square 81 dense 9x9 tactile arrays grasping and lifting a cylinder"></video>
+<div class="gallery-meta"><div><small>9×9 Dense Array · Grasp</small><b>OpenTac Square 81</b></div><i aria-hidden="true">⤢</i></div></a>
+</div>
 </section>
 <section id="figure" class="research-figure"><div class="figure-copy"><p class="eyebrow">FIG. 5</p><h2>Normal Indentation Experiment</h2><p>Comparing real hardware indentation, a kinematically matched digital twin, and array/dense responses across all six methods.</p><p class="units">First four columns show force (N); Elastic and FEM reference columns show displacement (μm).</p><a href="media/fig5_tacforge.png" data-view="figure">Enlarge figure</a></div><figure><a href="media/fig5_tacforge.png" data-view="figure" aria-label="Enlarge Fig. 5"><img loading="lazy" src="media/fig5_tacforge.png" alt="Real hardware, digital twin, and six-method normal indentation responses"></a></figure></section>
 </main>
