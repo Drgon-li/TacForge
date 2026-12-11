@@ -1,0 +1,132 @@
+{
+  "schema": "tacforge.actuator_asset_spec.v1",
+  "id": "m3025",
+  "name": "M3025 双指夹爪",
+  "kind": "gripper",
+  "pads": 2,
+  "channels": 154,
+  "channels_per_pad": [
+    77,
+    77
+  ],
+  "methods": [
+    "spring_balls",
+    "hydroelastic",
+    "online_sdf"
+  ],
+  "actions": [
+    "cylinder_grasp",
+    "box_top_narrow_center",
+    "box_oblique25_wide_offcenter",
+    "tblock_upright_head_0deg",
+    "tblock_side_stem_tilt22"
+  ],
+  "local_dir": "benchmark_v4/assets/actuators/m3025",
+  "redistribution": "Proprietary CAD, MJCF, and transitive mesh files are omitted from the public tree and must be supplied locally by the user.",
+  "required_files": {
+    "initial_qpos.npy": {
+      "sha256": "90efce638121a4a7ebf12ea12a658fa5176d0a1d2694d4f02efeaa0ab99a682c",
+      "bytes": 240
+    },
+    "m3025.json": {
+      "sha256": "64cfbd1c74e30ec167a0a3a28df8b4a835612b3e5cca7185fa2155c882e66386",
+      "bytes": 17140
+    },
+    "mujoco/converted_meshes/base_link_base_link.obj": {
+      "sha256": "5c6ce86a0b7924609a874c5168aa8615da696200893ecb69dc9c898d87782e5d",
+      "bytes": 728766
+    },
+    "mujoco/converted_meshes/base_link_base_link_1.obj": {
+      "sha256": "5c6ce86a0b7924609a874c5168aa8615da696200893ecb69dc9c898d87782e5d",
+      "bytes": 728766
+    },
+    "mujoco/converted_meshes/collision_convex_hull.obj": {
+      "sha256": "c767e6ae781b2d665ab0cf0a2e0b5258795437b48aa6de0886ac328ccc32802b",
+      "bytes": 1875687
+    },
+    "mujoco/converted_meshes/left_combine_left_combine.obj": {
+      "sha256": "8ee73a87ab94647584d5aa871465d4d3ff1017fed3a7aaa6da5972207da7abf9",
+      "bytes": 125160
+    },
+    "mujoco/converted_meshes/left_combine_left_combine_1.obj": {
+      "sha256": "8ee73a87ab94647584d5aa871465d4d3ff1017fed3a7aaa6da5972207da7abf9",
+      "bytes": 125160
+    },
+    "mujoco/converted_meshes/left_follower_collision_convex_1.obj": {
+      "sha256": "3745cb41b1d529a9a44107bbf53f067305f09649b143405a2fbf7b7c6456e0a7",
+      "bytes": 13284
+    },
+    "mujoco/converted_meshes/left_follower_collision_convex_2.obj": {
+      "sha256": "6ce78baace1055e0cc7ad4b9f030448bbba74b660bd0d14a30adf551b5db0ef0",
+      "bytes": 701
+    },
+    "mujoco/converted_meshes/left_follower_collision_convex_3.obj": {
+      "sha256": "4ecf9d4d1efee80d910843aec8a2d79953c579fbeb5ff665352ded15f4ff1149",
+      "bytes": 704
+    },
+    "mujoco/converted_meshes/left_follower_collision_convex_4.obj": {
+      "sha256": "36b3868950bca3e2b58566467eecc920368a2ae04f65f47ebda338a7890ef65b",
+      "bytes": 7667
+    },
+    "mujoco/converted_meshes/left_follower_collision_convex_5.obj": {
+      "sha256": "0d2f488e77e9a0d65e07c06b85cd116a60fddd8d820bcdbbc53806c5dabd1e68",
+      "bytes": 7549
+    },
+    "mujoco/converted_meshes/left_follower_collision_convex_6.obj": {
+      "sha256": "c987ff453dc73dca33a4704535990c37aae2568f22f8ef5689a27ecb1b433916",
+      "bytes": 12294
+    },
+    "mujoco/converted_meshes/left_follower_visual.obj": {
+      "sha256": "9b5b6f539db61042d2b0c70c555182bacf3db7ec708fe586d490d6ed9d9408f8",
+      "bytes": 61843
+    },
+    "mujoco/converted_meshes/left_tip_left_tip.obj": {
+      "sha256": "b34c5e157de73243eb09bd9cf272a4c75f418f1a11914512ae7aaf8a95253836",
+      "bytes": 447275
+    },
+    "mujoco/converted_meshes/right_combine_right_combine.obj": {
+      "sha256": "5707cc33c7dac48cd43c2cb30c8bfcd712763fbfc44642b45916c895899e26f7",
+      "bytes": 124111
+    },
+    "mujoco/converted_meshes/right_combine_right_combine_1.obj": {
+      "sha256": "5707cc33c7dac48cd43c2cb30c8bfcd712763fbfc44642b45916c895899e26f7",
+      "bytes": 124111
+    },
+    "mujoco/converted_meshes/right_follower_collision_convex_1.obj": {
+      "sha256": "4ba0c90fbc8a73b8d589a2071b30dd0625158f1d08923ca6d35688ba88d00edf",
+      "bytes": 13364
+    },
+    "mujoco/converted_meshes/right_follower_collision_convex_2.obj": {
+      "sha256": "6ce78baace1055e0cc7ad4b9f030448bbba74b660bd0d14a30adf551b5db0ef0",
+      "bytes": 701
+    },
+    "mujoco/converted_meshes/right_follower_collision_convex_3.obj": {
+      "sha256": "4ecf9d4d1efee80d910843aec8a2d79953c579fbeb5ff665352ded15f4ff1149",
+      "bytes": 704
+    },
+    "mujoco/converted_meshes/right_follower_collision_convex_4.obj": {
+      "sha256": "6a21e70ef2242624bd6080b5c14da7e35b7e8080bc93a6b4fbd5c0655439f2d5",
+      "bytes": 7731
+    },
+    "mujoco/converted_meshes/right_follower_collision_convex_5.obj": {
+      "sha256": "be6bb646be367f24426704730ae476f051048e51740b558686ccfebb4b42a1c8",
+      "bytes": 7613
+    },
+    "mujoco/converted_meshes/right_follower_collision_convex_6.obj": {
+      "sha256": "d214bd34e566e01a35cb3e3b60770480a61461c122411696eb3bc71f414fac13",
+      "bytes": 12374
+    },
+    "mujoco/converted_meshes/right_follower_visual.obj": {
+      "sha256": "ead04e8a1fabdc28e791ae81978acf7f5086f9aa953f8b72df75c72717a4a249",
+      "bytes": 62945
+    },
+    "mujoco/converted_meshes/right_tip_right_tip.obj": {
+      "sha256": "ebfa6006f17ae21f5a834a97145083f47b4039c5f5bdcbde1ad0ed5f8e7abdff",
+      "bytes": 452313
+    },
+    "mujoco/gripper_custom_tactile.xml": {
+      "sha256": "ffc46032e5ca1dd8ca77b5081ca64e25fb9544fb8888fd3a1bbf5fa7336da7ac",
+      "bytes": 35650
+    }
+  }
+}

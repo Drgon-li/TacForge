@@ -1,0 +1,10 @@
+{
+  "sdf": {
+    "modulus_scale": 8.110717149723225,
+    "contact_clearance_m": 6.006054784118217e-06
+  },
+  "elastic": {
+    "modulus_scale": 2.3050055335817694,
+    "contact_clearance_m": 6.004218205533324e-06
+  }
+}

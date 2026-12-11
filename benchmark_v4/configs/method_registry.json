@@ -1,0 +1,84 @@
+{
+  "version": "4.1",
+  "default_sensor": "universa80",
+  "methods": {
+    "isaac_rigid": {
+      "name": "刚性多 BOX",
+      "kind": "dynamics",
+      "backend": "Newton SolverMuJoCo / MJWarp",
+      "response": "native rigid contact",
+      "normal": "native contact force N",
+      "array_readout": "Universa80 native BOX identity axis force; four spatial mappings are separate ablations",
+      "coupling_mode": "two_way_dynamic",
+      "vector_output": "native contact force on sensor [N]"
+    },
+    "isaac_spring_balls": {
+      "name": "弹簧小球",
+      "kind": "dynamics",
+      "backend": "Newton SolverMuJoCo / MJWarp",
+      "response": "native sphere contact plus axial spring DOFs",
+      "normal": "per-ball contact-normal force N",
+      "array_readout": "native ball identity; four spatial mappings are separate ablations",
+      "coupling_mode": "two_way_dynamic",
+      "vector_output": "native contact force on sensor [N]"
+    },
+    "isaac_flex": {
+      "name": "连续 FEM",
+      "kind": "dynamics",
+      "backend": "Newton GripperVBD + two-way area-contact extension",
+      "response": "native volumetric material state",
+      "normal": "material displacement m; area contact load N is separate",
+      "array_readout": "four inherited mappings / applicable continuum operators",
+      "coupling_mode": "two_way_dynamic",
+      "vector_output": "native contact force on sensor [N]"
+    },
+    "isaac_hydroelastic": {
+      "name": "水弹性",
+      "kind": "dynamics",
+      "backend": "Newton HydroelasticSDF + SolverMuJoCo / MJWarp",
+      "response": "native unreduced interface contacts",
+      "normal": "native force N; interface depth m is separate",
+      "array_readout": "four inherited mappings / applicable continuum operators",
+      "coupling_mode": "two_way_dynamic",
+      "vector_output": "native contact force on sensor [N]"
+    },
+    "isaac_sdf": {
+      "name": "SDF 局部响应",
+      "kind": "observation",
+      "backend": "recorded Isaac spring parent geometry",
+      "response": "geometric depth plus local penalty law",
+      "normal": "estimated force N",
+      "array_readout": "four inherited mappings / applicable continuum operators",
+      "coupling_mode": "observation_only",
+      "vector_output": "estimated force on sensor [N]"
+    },
+    "isaac_elastic": {
+      "name": "有限厚度弹性核",
+      "kind": "observation",
+      "backend": "recorded geometry / estimated load",
+      "response": "frozen bottom-clamped normal compliance operator",
+      "normal": "estimated normal displacement m",
+      "array_readout": "four inherited mappings / applicable continuum operators",
+      "coupling_mode": "observation_only",
+      "vector_output": "estimated force on sensor [N]"
+    }
+  },
+  "layout": {
+    "name": "universa80",
+    "channels": 80,
+    "grid": [
+      8,
+      10
+    ],
+    "holes": 0,
+    "pitch_m": 0.0025,
+    "layout_id": "d945cb00c4b47b94b869f6bc93d03a66eb2f5276e0879c03f634a2cfd1d61c13",
+    "electrical_wiring_verified": false
+  },
+  "temporal": {
+    "native_hz": 200,
+    "cnn_input_hz": 100,
+    "cnn_frames": 20,
+    "span_s": 0.19
+  }
+}

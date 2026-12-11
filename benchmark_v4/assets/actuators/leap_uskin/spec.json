@@ -1,0 +1,128 @@
+{
+  "schema": "tacforge.actuator_asset_spec.v1",
+  "id": "leap_uskin",
+  "name": "LEAP + uSkin 灵巧手",
+  "kind": "dexterous_hand",
+  "pads": 18,
+  "channels": 368,
+  "methods": [
+    "spring_balls",
+    "hydroelastic",
+    "online_sdf"
+  ],
+  "actions": [
+    "palm_hold"
+  ],
+  "local_dir": "benchmark_v4/assets/actuators/leap_uskin",
+  "redistribution": "Proprietary MJCF, transitive mesh assets, and motion layout files are omitted from the public tree and must be supplied locally by the user.",
+  "required_files": {
+    "layout_motion.npz": {
+      "sha256": "fa0c4eadace541158f638d108647bdd8c8dde05ff1d541e6d342c1aa3e098b56",
+      "bytes": 12149
+    },
+    "leapXela_base_model.xml": {
+      "sha256": "fef52d7c84f0bd60d85fe5ad9060a7d69bc3790e0dc276f6dd8f076a0cf17a77",
+      "bytes": 40793
+    },
+    "meshes/clipper.stl": {
+      "sha256": "fd2d38beebfc85a1f41e2b7f73832614159c3b12daa08014989c071400018012",
+      "bytes": 58284
+    },
+    "meshes/fingertop_unfied.stl": {
+      "sha256": "62275a28f0321f0e026f33314fc9cdc014f8f36e88f950d1ce71a92f3f0a6eb8",
+      "bytes": 1064784
+    },
+    "meshes/leap_hand_xela_back_cover.stl": {
+      "sha256": "938d2c9d7816371e5f491bd3e0abf276a87603e6b16bb4239b9bad27ec07928e",
+      "bytes": 594884
+    },
+    "meshes/leap_hand_xela_bottom.stl": {
+      "sha256": "3bce60a21c6e4ad5193430ed8b2975579ad8871458fe7578d52c94651f4350ec",
+      "bytes": 877484
+    },
+    "meshes/leap_hand_xela_motorholder.stl": {
+      "sha256": "34bf11e71613f82da2928d06a0f02dfe8fcbb67567360e876a987bd71898baf5",
+      "bytes": 587884
+    },
+    "meshes/leap_hand_xela_side_cover.stl": {
+      "sha256": "2443b3be3ccbd6ede69264e3fcad44faef9a3be79afdd761f2ba49ed66df540f",
+      "bytes": 185484
+    },
+    "meshes/outer_skin_collision_1.stl": {
+      "sha256": "63ebbe005c0a494263a7a91c1bea584fb341d5829cbae45045881807fe8a831c",
+      "bytes": 12684
+    },
+    "meshes/outer_skin_collision_2.stl": {
+      "sha256": "6fefd0b711324665410ed1dd94887e238a418cb128cd442537a9a59d396d62d7",
+      "bytes": 10284
+    },
+    "meshes/outer_skin_collision_3.stl": {
+      "sha256": "1b85c997eda0a4ba6b2cdc89f7a5c38a441df84841eddf61bc6815c55005045f",
+      "bytes": 12684
+    },
+    "meshes/outer_skin_collision_4.stl": {
+      "sha256": "dd46806b972bcc5241172296f0e1eb15509f72c809d129f31a0eea78bc8f6559",
+      "bytes": 12684
+    },
+    "meshes/outer_skin_collision_5.stl": {
+      "sha256": "252a09762372d2a720eb0e6ae527c4bb0c93843d028ac949fdc012598bf76f60",
+      "bytes": 12684
+    },
+    "meshes/outer_skin_collision_6.stl": {
+      "sha256": "6115cfe6c69167d86015474907e8ffcf8688b314ab82f2af1f15df90e92c68d4",
+      "bytes": 12684
+    },
+    "meshes/outer_skin_v1_3_1.stl": {
+      "sha256": "f6725f09be3d0214134bb061c72c0cdb7d0915e6256aaed403d134f7303abdff",
+      "bytes": 464484
+    },
+    "meshes/p2_unified.stl": {
+      "sha256": "31ef39d31434a55820032ff530bf68a094aaddf03f6ddf285645a36d1ed4bb0a",
+      "bytes": 853884
+    },
+    "meshes/p3_unified.stl": {
+      "sha256": "e856333809ff34e7895e1ef44284e2de6ca5f5edab281d9a26d948f7a8bddfcd",
+      "bytes": 867284
+    },
+    "meshes/p4_unified.stl": {
+      "sha256": "631e9f333a6da2472d95817ea611bbc1d32563903ecb26a76cbc7b2ce3e43465",
+      "bytes": 1086784
+    },
+    "meshes/p5_unified.stl": {
+      "sha256": "5c1f41e639df8a4f6942f14cfb5915285b1d999320e21df9fa961c3cf1f3bd8e",
+      "bytes": 847384
+    },
+    "meshes/palm_face.stl": {
+      "sha256": "a5253e24472d6bfd626bb43cbf501d17cb2243fbc24e041400d0d44f40a11b7b",
+      "bytes": 909684
+    },
+    "meshes/thconnector.stl": {
+      "sha256": "95b34e41b4c25cadb435769f114b90079c2de13ca939c53db6ba889493e8756b",
+      "bytes": 490984
+    },
+    "meshes/thfingertip_unified.stl": {
+      "sha256": "e7cc3834d9093c754f4bf21b4eebff131f8013268ef4bf198c23cdcf49cefcb1",
+      "bytes": 938584
+    },
+    "meshes/thp0_unified.stl": {
+      "sha256": "6575a7d0e4aceb9c8f33b5fcc700b74aadd36364f91eba04dd37c149c6180fe7",
+      "bytes": 756984
+    },
+    "meshes/thp1_unified.stl": {
+      "sha256": "ec6eeeda9a3cba7db0d812dd13d159b2c6bce75aa1cfdace18a95f2cfe01fe86",
+      "bytes": 885184
+    },
+    "meshes/thp2_unified.stl": {
+      "sha256": "c5220674bab0431d411069a00499b32e5e449e6b602d34a090f79bd77e5aa467",
+      "bytes": 966384
+    },
+    "meshes/top_palm.stl": {
+      "sha256": "50ad936ab4bde3c3b5d6f2406ec9c88af31d19b5d8c5e7bf2bb86ac5a81b1a49",
+      "bytes": 724484
+    },
+    "meshes/uspa46.stl": {
+      "sha256": "f04c10c8bb7efa843bf88fdab8541c237400ddc0af53e9f5a4d09db7b7cf7e1e",
+      "bytes": 426684
+    }
+  }
+}

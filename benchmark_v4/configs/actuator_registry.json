@@ -1,0 +1,185 @@
+{
+  "schema": "tacforge.actuator_registry.v1",
+  "version": "4.1",
+  "methods": {
+    "spring_balls": {
+      "name": "弹簧小球",
+      "kind": "dynamics",
+      "backend": "Newton SolverMuJoCo CPU",
+      "semantics": "native",
+      "coupling_mode": "two_way_dynamic",
+      "force_side": "on_sensor",
+      "compression_sign": "negative_F_n",
+      "physical_calibration": false,
+      "description": "每个触元由独立滑移弹簧小球承载原生接触载荷，按 200 Hz 输出三维力（XHAND1/O10/Tesollo 为 5 ms 窗口冲量平均，M3025/LEAP/OP3/单指垫为每 5 ms 瞬时样本）。"
+    },
+    "hydroelastic": {
+      "name": "水弹性",
+      "kind": "dynamics",
+      "backend": "Newton HydroelasticSDF + SolverMuJoCo MJWarp GPU",
+      "semantics": "native",
+      "coupling_mode": "two_way_dynamic",
+      "force_side": "on_sensor",
+      "compression_sign": "negative_F_n",
+      "physical_calibration": false,
+      "description": "在连续接触面上计算未约简分布面载荷，按 Voronoi 投影面积分配到阵列并按 200 Hz 输出（M3025/LEAP/O10/Tesollo/多姿态为 5 ms 窗口冲量平均，XHAND1/OP3/单指垫为每 5 ms 瞬时样本）。"
+    },
+    "online_sdf": {
+      "name": "普通刚体 · 在线 SDF",
+      "kind": "online_readout",
+      "backend": "Newton SolverMuJoCo CPU rigid contacts + in-process CAD SDF",
+      "semantics": "estimated",
+      "tactile_mode": "online_inprocess_sdf",
+      "parent_method": null,
+      "coupling_mode": "online_one_way_readout",
+      "force_side": "on_sensor",
+      "compression_sign": "negative_F_n",
+      "physical_calibration": false,
+      "description": "独立普通刚体动力学实时推进，同进程在线查询真实 CAD 表面与物体几何 SDF，按逐单元真实表面法向库仑锥分配接触合力，零水弹性/弹簧父轨依赖。"
+    }
+  },
+  "actuators": {
+    "m3025": {
+      "name": "M3025 双指夹爪",
+      "kind": "gripper",
+      "pads": 2,
+      "channels": 154,
+      "actions": ["cylinder_grasp", "multipose_box_tblock"],
+      "methods": ["spring_balls", "hydroelastic", "online_sdf"],
+      "multipose_cases": [
+        "box_top_narrow_center",
+        "box_oblique25_wide_offcenter",
+        "tblock_upright_head_0deg",
+        "tblock_side_stem_tilt22"
+      ],
+      "spec": "assets/actuators/m3025/spec.json"
+    },
+    "xhand1": {
+      "name": "XHAND1 五指灵巧手",
+      "kind": "dexterous_hand",
+      "pads": 5,
+      "channels": 600,
+      "actions": ["cylinder_grasp"],
+      "methods": ["spring_balls", "hydroelastic", "online_sdf"],
+      "spec": "assets/actuators/xhand1/spec.json"
+    },
+    "leap_uskin": {
+      "name": "LEAP + uSkin 灵巧手",
+      "kind": "dexterous_hand",
+      "pads": 18,
+      "channels": 368,
+      "actions": ["palm_hold"],
+      "methods": ["spring_balls", "hydroelastic", "online_sdf"],
+      "spec": "assets/actuators/leap_uskin/spec.json"
+    },
+    "tesollo_dex01": {
+      "name": "Tesollo DG-5F + DEX-01 灵巧手",
+      "kind": "dexterous_hand",
+      "pads": 5,
+      "channels": 3700,
+      "actions": ["cylinder_grasp"],
+      "methods": ["spring_balls", "hydroelastic", "online_sdf"],
+      "requires_usd": true,
+      "spec": "assets/actuators/tesollo_dex01/spec.json"
+    },
+    "o10": {
+      "name": "O10 五指灵巧手",
+      "kind": "dexterous_hand",
+      "pads": 6,
+      "channels": 167,
+      "actions": ["cylinder_grasp"],
+      "methods": ["spring_balls", "hydroelastic", "online_sdf"],
+      "requires_usd": true,
+      "spec": "assets/actuators/o10/spec.json"
+    },
+    "op3": {
+      "name": "OP3 双指夹爪",
+      "kind": "gripper",
+      "pads": 2,
+      "channels": 160,
+      "actions": ["cylinder_grasp"],
+      "methods": ["spring_balls", "hydroelastic", "online_sdf"],
+      "spec": "assets/actuators/op3/spec.json"
+    }
+  },
+  "fingertips": {
+    "universa80": {
+      "name": "Universa80 单指垫",
+      "channels": 80,
+      "actions": ["diagonal_slide_reversal"],
+      "methods": ["online_sdf"],
+      "note": "spring_balls 与 hydroelastic 由主库 benchmark_v4.tools.friction_demos / continuum_friction 提供。",
+      "spec": "assets/actuators/universa80/spec.json"
+    },
+    "digit": {
+      "name": "DIGIT 单指垫",
+      "channels": 300,
+      "actions": ["diagonal_slide_reversal"],
+      "methods": ["spring_balls", "hydroelastic", "online_sdf"],
+      "spec": "assets/actuators/digit/spec.json"
+    },
+    "dp_s2015": {
+      "name": "DP-S2015 单指垫",
+      "channels": 52,
+      "actions": ["diagonal_slide_reversal"],
+      "methods": ["spring_balls", "hydroelastic", "online_sdf"],
+      "spec": "assets/actuators/dp_s2015/spec.json"
+    }
+  },
+  "profiles": {
+    "spring_balls": {
+      "method": "spring_balls",
+      "contact": {
+        "mu": 0.5,
+        "ke_n_m": 2777777.7777777785,
+        "kd_ns_m": 3333.3333333333335,
+        "margin_m": 0.0,
+        "solimp": [0.0, 0.95, 1e-05, 0.5, 2.0]
+      },
+      "mechanics": {
+        "radius_m": 0.001,
+        "mass_kg": 0.0002,
+        "armature_kg": 0.0005,
+        "k_n_m": 25000.0,
+        "c_ns_m": 7.111610225539642,
+        "rotational_inertia_kg_m2": 8.000000000000001e-11,
+        "spring_target_m": 0.0,
+        "travel_range_m": [-0.0008, 5e-05]
+      },
+      "solver": {
+        "dt_s": 0.0001,
+        "impratio": 100.0,
+        "iterations": 100,
+        "tolerance": 1e-10
+      }
+    },
+    "hydroelastic_tip": {
+      "method": "hydroelastic",
+      "contact": {
+        "mu": 0.5,
+        "ke_n_m": 100000.0,
+        "kd_ns_m": 632.4555320336759,
+        "margin_m": 0.0
+      },
+      "hydroelastic": {
+        "kh_n_m3": 10000000000.0,
+        "effective_pressure_viscosity_n_s_m3": 1000000.0,
+        "collision_gap_m": 0.0,
+        "sdf_target_voxel_size_m": 0.0001,
+        "sdf_narrow_band_m": [-0.002, 0.002],
+        "mc_edge_clamp_min": 0.0,
+        "buffer_fraction": 1.0,
+        "buffer_mult_iso": 4,
+        "buffer_mult_contact": 4,
+        "tangent_law": "implicit_velocity"
+      },
+      "solver": {
+        "dt_s": 5e-05,
+        "impratio": 100.0,
+        "iterations": 100,
+        "tolerance": 1e-12,
+        "ls_tolerance": 0.01
+      }
+    }
+  }
+}

@@ -1,0 +1,24 @@
+{
+  "schema": "tacforge.actuator_asset_spec.v1",
+  "id": "dp_s2015",
+  "name": "DP-S2015 单指垫",
+  "kind": "fingertip",
+  "pads": 1,
+  "channels": 52,
+  "methods": [
+    "spring_balls",
+    "hydroelastic",
+    "online_sdf"
+  ],
+  "actions": [
+    "diagonal_slide_reversal"
+  ],
+  "local_dir": "benchmark_v4/assets/actuators/dp_s2015",
+  "redistribution": "Surface mesh geometry package is omitted from the public tree and must be supplied locally by the user.",
+  "required_files": {
+    "geometry.npz": {
+      "sha256": "4dbee34c031c1c55854f9fca9f0422e4d5df10abb3d5175d38e886e807f22e8a",
+      "bytes": 308132
+    }
+  }
+}

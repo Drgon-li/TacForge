@@ -1,0 +1,152 @@
+{
+  "schema": "tacforge.actuator_asset_spec.v1",
+  "id": "xhand1",
+  "name": "XHAND1 五指灵巧手",
+  "kind": "dexterous_hand",
+  "pads": 5,
+  "channels": 600,
+  "channels_per_pad": [
+    120,
+    120,
+    120,
+    120,
+    120
+  ],
+  "methods": [
+    "spring_balls",
+    "hydroelastic",
+    "online_sdf"
+  ],
+  "actions": [
+    "cylinder_grasp"
+  ],
+  "local_dir": "benchmark_v4/assets/actuators/xhand1",
+  "modeling_note": "MJCF fingertips share rigid fingertip shells across pad and housing collision shapes; local tactile readout preserves honest sensor-surface contact attribution.",
+  "redistribution": "Proprietary MJCF and transitive mesh files referenced by xhand_right.xml are omitted from the public tree and must be supplied locally by the user.",
+  "required_files": {
+    "assets/right/right_hand_back_link.STL": {
+      "sha256": "73bbeb682fddeaf6034b0032a89074a5e94b43f284a62f86c651ed836e406c33",
+      "bytes": 382884
+    },
+    "assets/right/right_hand_ee_link.STL": {
+      "sha256": "d5c68aea36c3ec01ef6256bca427eb1aaf028a39daf8dac8ff1736aac58159c0",
+      "bytes": 6484
+    },
+    "assets/right/right_hand_index_bend_link.STL": {
+      "sha256": "f388863a62d3eb0ebd844b49d567fc4582f352d1a796fe4b2fe290d5e4635f74",
+      "bytes": 263684
+    },
+    "assets/right/right_hand_index_rota_link1.STL": {
+      "sha256": "b9949f53f835d97fc2d3f6c12f700ed8c1c5b09f878441e2110c5dfdba3fb34d",
+      "bytes": 288584
+    },
+    "assets/right/right_hand_index_rota_link2.STL": {
+      "sha256": "1fa056d517a98c8c6f0e624035f2b47710550c82a63957f64a62c28a65a3b973",
+      "bytes": 318684
+    },
+    "assets/right/right_hand_index_rota_tip.STL": {
+      "sha256": "7200d5b8ffa8ec54bf7990b0e222368b9000a67002a24cd9a623589679e79984",
+      "bytes": 6484
+    },
+    "assets/right/right_hand_index_rotaback_link1.STL": {
+      "sha256": "4457236883a16564c5be4fdbf6221968afc140dd7be0324111874a15f906069c",
+      "bytes": 352884
+    },
+    "assets/right/right_hand_index_rotaback_link2.STL": {
+      "sha256": "ac99b76c0edb85f8f9dc2013545a81eaf20613c5aae8ac2f7796dec5dbd4065c",
+      "bytes": 266684
+    },
+    "assets/right/right_hand_link.STL": {
+      "sha256": "c81f5ac529bbe5a789ffb8237e317e45a211b6cc35e8631f7145c049c735fd9f",
+      "bytes": 878184
+    },
+    "assets/right/right_hand_mid_link1.STL": {
+      "sha256": "3901eb5e8e1711454d04b7cdabd1ba9e6a1817f477f67872513975c97f74943d",
+      "bytes": 386584
+    },
+    "assets/right/right_hand_mid_link2.STL": {
+      "sha256": "bc0437cd644858337c9a9fdeb644cfead95c3eaa1eeef1059d2644e0752b5163",
+      "bytes": 318684
+    },
+    "assets/right/right_hand_mid_tip.STL": {
+      "sha256": "e813d1f63455768a718c5c7d6056ff70b05ba1dbd492aacb3e2f26d3879009d8",
+      "bytes": 6484
+    },
+    "assets/right/right_hand_midback_link1.STL": {
+      "sha256": "2189eafc6922abafc9f5800a48c314e0177fed8bc50b1af287696a1500ad5f6c",
+      "bytes": 352884
+    },
+    "assets/right/right_hand_midback_link2.STL": {
+      "sha256": "b85799cd9d28cde6e3fad1f4f346485897927e13427cee8e00479c22398527f8",
+      "bytes": 266684
+    },
+    "assets/right/right_hand_pinky_link1.STL": {
+      "sha256": "73c3bbb5918d6aea10229abbd52312086cc57d51037535b34c33ac138c8e430d",
+      "bytes": 386584
+    },
+    "assets/right/right_hand_pinky_link2.STL": {
+      "sha256": "2496feb195cc69a0fca6ce60c695c5d9dfbb51bfce2c45cb70965ec56376ef56",
+      "bytes": 318684
+    },
+    "assets/right/right_hand_pinky_tip.STL": {
+      "sha256": "5058c94100d6e63f18b5064042287fb9c073ff777b4882b7ef97b48b49513921",
+      "bytes": 6484
+    },
+    "assets/right/right_hand_pinkyback_link1.STL": {
+      "sha256": "4400ce5bd194b4597a99443d595143e5164609434ab5fe331fc03a7d8cd722a2",
+      "bytes": 352884
+    },
+    "assets/right/right_hand_pinkyback_link2.STL": {
+      "sha256": "ed1209ad2da19db9278c807221cfaa4fd52c091e31cac344a5a852b4d0e72b7e",
+      "bytes": 266684
+    },
+    "assets/right/right_hand_ring_link1.STL": {
+      "sha256": "3e72ea74ea1cdd42bf7c312c4a23e4f1c8e0e0b013ba8e3cb282b2b609c32731",
+      "bytes": 386584
+    },
+    "assets/right/right_hand_ring_link2.STL": {
+      "sha256": "ae7ce7cbbe0c2880eea8364338cdd8fc279b4403d8aab3f0519bd36747950f1c",
+      "bytes": 318684
+    },
+    "assets/right/right_hand_ring_tip.STL": {
+      "sha256": "4f97752422dcba57697ef674eaecefabd459f61d02216745cb11a2fbcf769a67",
+      "bytes": 6484
+    },
+    "assets/right/right_hand_ringback_link1.STL": {
+      "sha256": "083719f02bfcfcd61edcbfc834a6178b32e48b7a82a07da1be9db343b2207246",
+      "bytes": 352884
+    },
+    "assets/right/right_hand_ringback_link2.STL": {
+      "sha256": "3eab5ede2783143cdc30de6cd3dd54439b2606a218c5ca1e191c583d621f8a67",
+      "bytes": 266684
+    },
+    "assets/right/right_hand_thumb_bend_link.STL": {
+      "sha256": "fe26f354076a440bfd838250ada7587d5fda0199d864210c293503a690b32148",
+      "bytes": 284984
+    },
+    "assets/right/right_hand_thumb_rota_link1.STL": {
+      "sha256": "30df38923feddec135ef9e1a9ac5570e330c580e0d5fd2ff04ce568091884b01",
+      "bytes": 497184
+    },
+    "assets/right/right_hand_thumb_rota_link2.STL": {
+      "sha256": "ceb6673529e5284e324c756d0279737e847de3921b5d71df5888015b6889a2c7",
+      "bytes": 315584
+    },
+    "assets/right/right_hand_thumb_rota_tip.STL": {
+      "sha256": "6c49d268e518dd4838b5a0afa4e9b001fb0066f2d2898f5fa3d4e878d2b79b68",
+      "bytes": 6484
+    },
+    "assets/right/right_hand_thumb_rotaback_link1.STL": {
+      "sha256": "f4fc4d5b03cb6a0cbe9a7f2090351a5485ce1572f01a970a3410fc16e580ad96",
+      "bytes": 224884
+    },
+    "assets/right/right_hand_thumb_rotaback_link2.STL": {
+      "sha256": "ecd9b2bd0dadf23f81b2ea1128a4a40d89b093e6eb1248c9bf6b4f98a5f5035b",
+      "bytes": 342184
+    },
+    "xhand_right.xml": {
+      "sha256": "ea5a57cd3a16e59f55c264d205ced4bcee4682cff6d1f61297cd317b0df83510",
+      "bytes": 138011
+    }
+  }
+}

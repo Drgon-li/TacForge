@@ -1,0 +1,48 @@
+{
+  "schema": "tacforge.actuator_asset_spec.v1",
+  "id": "tesollo_dex01",
+  "name": "Tesollo DG-5F + DEX-01 灵巧手",
+  "kind": "dexterous_hand",
+  "pads": 5,
+  "channels": 3700,
+  "channels_per_pad": [
+    740,
+    740,
+    740,
+    740,
+    740
+  ],
+  "methods": [
+    "spring_balls",
+    "hydroelastic",
+    "online_sdf"
+  ],
+  "actions": [
+    "cylinder_grasp"
+  ],
+  "requires_usd": true,
+  "local_dir": "benchmark_v4/assets/actuators/tesollo_dex01",
+  "redistribution": "Proprietary USD and sensor layout packages are omitted from the public tree and must be supplied locally by the user.",
+  "required_files": {
+    "dex01_layout_740.npz": {
+      "sha256": "cc35692dc8f413f1fb5a566b3c4f5a1491b1bcc17baee295598c621d66e98489",
+      "bytes": 24272
+    },
+    "dex_grasp_plan.npz": {
+      "sha256": "dc7e4547f4862f8055742893df40f8e0dcec85489a4601399e2549f948d34e9a",
+      "bytes": 1268
+    },
+    "initial.npz": {
+      "sha256": "0ebb8ec8eb0684ac05dfa2d1c7764ab19a83badf0ed3b8e4f452aef0bc8b1fca",
+      "bytes": 10447
+    },
+    "physics.usdc": {
+      "sha256": "5bde49b6812618ee249a981570fbe1565e0e722b465f4b03f5b3151d383f80fa",
+      "bytes": 9048007
+    },
+    "site_basis.npy": {
+      "sha256": "092955fc831c8599f6324b99ee466f2c345b5aa6478c0ec9b6c7014988e148d7",
+      "bytes": 53408
+    }
+  }
+}

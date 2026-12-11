@@ -1,0 +1,208 @@
+{
+  "schema": "tacforge.actuator_asset_spec.v1",
+  "id": "op3",
+  "name": "OP3 双指夹爪",
+  "kind": "gripper",
+  "pads": 2,
+  "channels": 160,
+  "channels_per_pad": [
+    80,
+    80
+  ],
+  "methods": [
+    "spring_balls",
+    "hydroelastic",
+    "online_sdf"
+  ],
+  "actions": [
+    "cylinder_grasp"
+  ],
+  "local_dir": "benchmark_v4/assets/actuators/op3",
+  "redistribution": "Proprietary OP3 gripper vendor package, runtime modules, URDF, and mesh assets are omitted from the public tree and must be supplied locally by the user.",
+  "required_files": {
+    "assets/generated/assembly.json": {
+      "sha256": "84b90db475cc9013b40f48b0e2c6b1427e3318685e8dca32ad4d03bf2057a85b",
+      "bytes": 1019
+    },
+    "assets/generated/taxels80.json": {
+      "sha256": "bbec3ffd7acc7c76c54dfd7860e85b3ae02c0b3f3b8f01c63143fda467f35d17",
+      "bytes": 8575
+    },
+    "assets/source/hydro_v37_plan.json": {
+      "sha256": "65f30181d01280a2a3e45d14d736ec98040001f87d58eb0adab61f20bc375e19",
+      "bytes": 13778
+    },
+    "src/isaac_tacforge/__init__.py": {
+      "sha256": "b365fcc42ee758ed962902c0621398ab3b60c4d1db6fd7b9f1f9d75624c7403e",
+      "bytes": 246
+    },
+    "src/isaac_tacforge/asset80.py": {
+      "sha256": "25288165413b643036764085ef9a52b9f86d0c93bdc5d6d8a3f0764924656b67",
+      "bytes": 3205
+    },
+    "src/isaac_tacforge/backends/__init__.py": {
+      "sha256": "2962e078b444204046f94ab44f72d858a79a844810756b56ba9b6c53803a250f",
+      "bytes": 78
+    },
+    "src/isaac_tacforge/backends/contact_readback.py": {
+      "sha256": "efb1eab2829b9885f4d1120813489ba70edd407555115509b0e0ccfe1368dc48",
+      "bytes": 3070
+    },
+    "src/isaac_tacforge/backends/gpu_step.py": {
+      "sha256": "5eac0db54aa4e97e3e24660111aafc7b60f50e943bf2e079f6b1f6f244ff109e",
+      "bytes": 1643
+    },
+    "src/isaac_tacforge/backends/grasp.py": {
+      "sha256": "999591e1e67e5f779b1fad9a00a3ddf81b2afba950b7da006d25e49d9c2e5b15",
+      "bytes": 25626
+    },
+    "src/isaac_tacforge/backends/hydro_audit.py": {
+      "sha256": "5cfd0ec0b4954e73ba80e9feb3e8e1e888e031baba0506a64d00cf88f0860971",
+      "bytes": 3953
+    },
+    "src/isaac_tacforge/backends/hydro_units.py": {
+      "sha256": "4b1057b941aa28fa42a8cc469983001c7342e4779c47de1ec7aae97e2d9d2a8e",
+      "bytes": 4281
+    },
+    "src/isaac_tacforge/backends/packaging.py": {
+      "sha256": "2ecbf7a053d8952c6430db5748028209b70732001a8a497006a66d85d8937765",
+      "bytes": 2459
+    },
+    "src/isaac_tacforge/backends/rigid.py": {
+      "sha256": "ae6501a9514976cf1ff5226ac09db2637685c60e1316134435c4029281f2e643",
+      "bytes": 25821
+    },
+    "src/isaac_tacforge/backends/sdf_area.py": {
+      "sha256": "5a4aaeb30ec9beb1ae87e1a5487413f2831eb70f2af09e3227ca779f9932d830",
+      "bytes": 5520
+    },
+    "src/isaac_tacforge/config.py": {
+      "sha256": "f936eba1bc198a9b5168b85a3d1cf4e5274efeb55fe60e9f1df8ab312bacf67d",
+      "bytes": 8250
+    },
+    "src/isaac_tacforge/geometry.py": {
+      "sha256": "6309030f2fe8f922eb3089093826d7350752b3a05f789f4b8b033a005acb558b",
+      "bytes": 2063
+    },
+    "src/isaac_tacforge/record.py": {
+      "sha256": "03ff2c1078e903865451ba0df9910b6470fdd33689c1fb59a74289a6c6e8483d",
+      "bytes": 4530
+    },
+    "vendor/op3_flex121/assets/OmniPicker3_cross_sim.urdf": {
+      "sha256": "ab0ef57d74e6d5dac09a4280b6f1674b0c52de29e0f96b62849e7256e492611e",
+      "bytes": 15146
+    },
+    "vendor/op3_flex121/assets/linkage_kinematics.py": {
+      "sha256": "e6c51e2fedeccf7eb5c725aaa36cf65268ba3a7261762bea75f0b420ac097b7f",
+      "bytes": 7176
+    },
+    "vendor/op3_flex121/assets/meshes_isaac/Link1.obj": {
+      "sha256": "8b5d8b0c9229e590c52d1b725374157b9baa6d9be5b8e09d9142ac2e5f0e5a03",
+      "bytes": 297751
+    },
+    "vendor/op3_flex121/assets/meshes_isaac/Link10.obj": {
+      "sha256": "f6c061c9b3a7900da2976c2d4f05d22d66103856274f2f032bf095ec0effda5f",
+      "bytes": 2002570
+    },
+    "vendor/op3_flex121/assets/meshes_isaac/Link11.obj": {
+      "sha256": "3830ba5cefdfb8cde8a0edc0a64eba71858b28fee42fd8e724d371a4cf3ae8f6",
+      "bytes": 77604
+    },
+    "vendor/op3_flex121/assets/meshes_isaac/Link11_1.obj": {
+      "sha256": "f147a868eac8a92d339151e39427eb36d8237854f9e88762e380cf619e499e30",
+      "bytes": 50372
+    },
+    "vendor/op3_flex121/assets/meshes_isaac/Link13.obj": {
+      "sha256": "f139030e6414e265e9274c78bd481b07c892e1fb0e9b2e37192bbacf984a6975",
+      "bytes": 1317984
+    },
+    "vendor/op3_flex121/assets/meshes_isaac/Link14.obj": {
+      "sha256": "ddf47786723745d982b62c910c68f2a211fd0c4aeb652d3970de02a00bfe94f8",
+      "bytes": 15158
+    },
+    "vendor/op3_flex121/assets/meshes_isaac/Link14_1.obj": {
+      "sha256": "3abe9ea798f7a67fb42ab258415a2ec6856eb4fd73ece534a3b8206eac2b5f86",
+      "bytes": 4755
+    },
+    "vendor/op3_flex121/assets/meshes_isaac/Link15.obj": {
+      "sha256": "d39557daa46b99f8229e406bebe828eb191b8f7efc814a0514629472cef4ea69",
+      "bytes": 371457
+    },
+    "vendor/op3_flex121/assets/meshes_isaac/Link17.obj": {
+      "sha256": "a7dc0df590dae662801268dcd827a6fa94a32fd6c8590165bad3533b0bbafe10",
+      "bytes": 4635
+    },
+    "vendor/op3_flex121/assets/meshes_isaac/Link18.obj": {
+      "sha256": "19dd8691891ce28114b7a4f6d638a58d3baf7b63fd82a1acf500e69e3b212f72",
+      "bytes": 4717
+    },
+    "vendor/op3_flex121/assets/meshes_isaac/Link2.obj": {
+      "sha256": "6186a3118eed339ff33b0a9e33f4d4d0e9284b11e6b7f3389fc3dcc134fab6da",
+      "bytes": 76423
+    },
+    "vendor/op3_flex121/assets/meshes_isaac/Link3.obj": {
+      "sha256": "1040a626ffa540356a5736065507f9c5a9d11e0c71486391543c6fe374f60477",
+      "bytes": 2025235
+    },
+    "vendor/op3_flex121/assets/meshes_isaac/Link4.obj": {
+      "sha256": "b1bfb84c1c41a87447828426f6915d18b2815bcd70d8199cacd3db64ac418a14",
+      "bytes": 76399
+    },
+    "vendor/op3_flex121/assets/meshes_isaac/Link4_1.obj": {
+      "sha256": "179cd2d36319730fd505355c9543e209bb2a60161a285cbcbe75f97b76c6da93",
+      "bytes": 49586
+    },
+    "vendor/op3_flex121/assets/meshes_isaac/Link6.obj": {
+      "sha256": "f49e17aaed6e17b1d1855ad5c473dabafd1016db58fb8d1e7a3d25e4076b02ea",
+      "bytes": 1302053
+    },
+    "vendor/op3_flex121/assets/meshes_isaac/Link7.obj": {
+      "sha256": "acb59cd302a2d4134002c4fd1d0b4b01f7e58900d5fbffc6198d7707bac174a4",
+      "bytes": 15651
+    },
+    "vendor/op3_flex121/assets/meshes_isaac/Link7_1.obj": {
+      "sha256": "b312e7229f626f1db75de0a7abbc39b616fd38c30212c6b6ef761a0ae256d7bd",
+      "bytes": 4670
+    },
+    "vendor/op3_flex121/assets/meshes_isaac/Link8.obj": {
+      "sha256": "896122b4c3327a529a07b86e2ebb3ee1af27cedef4b8df0bf70dcd0af59f3c91",
+      "bytes": 368720
+    },
+    "vendor/op3_flex121/assets/meshes_isaac/Link9.obj": {
+      "sha256": "88ace6bcd158d0d1b3990f8524ff20afbaa882e777fd6470d22e9ff8aafcdee1",
+      "bytes": 76423
+    },
+    "vendor/op3_flex121/assets/meshes_isaac/base_link.obj": {
+      "sha256": "b53d472e30ca3edd3bda961d26b178004c27ef61cfd95f786869310c3b11fad3",
+      "bytes": 12231619
+    },
+    "vendor/op3_flex121/assets/tactile_single_finger.xml": {
+      "sha256": "ffc16f20da894517a8625f825b24c9726f88ffe3a9e3f943cb718b9056e7af98",
+      "bytes": 17702
+    },
+    "vendor/op3_flex121/contact.py": {
+      "sha256": "c6e715eea4bfc40d94d862afa45ea9c91380324c822208f625aaba8dcd9510c7",
+      "bytes": 8713
+    },
+    "vendor/op3_flex121/model.py": {
+      "sha256": "d47e5e1f693df34a0d778750fe3a82b1402f0124a1b0bd95f1c2ab548f6e386d",
+      "bytes": 8392
+    },
+    "vendor/op3_flex121/mounting.py": {
+      "sha256": "f1f074ac292338d56252caad180e7c5cbcce0435af9a130c8c16416f054a362a",
+      "bytes": 4161
+    },
+    "vendor/op3_flex121/resolution_rules.py": {
+      "sha256": "066eee0796011f5fda6487c4bf9be4aa4986cd4db0eb4134394f6db63639a275",
+      "bytes": 958
+    },
+    "vendor/op3_flex121/sensor.py": {
+      "sha256": "27fb8f7dc19385a87f68cdc3fab3c8800382880269d57f084d02d3c8cc0ae3d9",
+      "bytes": 1643
+    },
+    "vendor/op3_flex121/solver.py": {
+      "sha256": "a75366cad1da8f0ac153f4687286d4cacaa9ed3b0efa30045c3a758e1e5d37f0",
+      "bytes": 7516
+    }
+  }
+}

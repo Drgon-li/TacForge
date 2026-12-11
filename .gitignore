@@ -1,0 +1,14 @@
+__pycache__/
+.pytest_cache/
+*.pyc
+/benchmark_v4/outputs/
+/benchmark_v4/reports/
+/benchmark_v4/datasets/
+/benchmark_v4/assets/universa/*.stl
+/benchmark_v4/assets/actuators/*/**
+!/benchmark_v4/assets/actuators/*/
+!/benchmark_v4/assets/actuators/*/spec.json
+/examples/
+/index.html
+/*.zip
+/SHA256SUMS

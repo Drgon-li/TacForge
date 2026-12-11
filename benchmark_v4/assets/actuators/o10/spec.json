@@ -1,0 +1,42 @@
+{
+  "schema": "tacforge.actuator_asset_spec.v1",
+  "id": "o10",
+  "name": "O10 五指灵巧手",
+  "kind": "dexterous_hand",
+  "pads": 6,
+  "channels": 167,
+  "methods": [
+    "spring_balls",
+    "hydroelastic",
+    "online_sdf"
+  ],
+  "actions": [
+    "cylinder_grasp"
+  ],
+  "requires_usd": true,
+  "local_dir": "benchmark_v4/assets/actuators/o10",
+  "modeling_note": "O10 shares structural palm/finger shell contacts alongside the 6 tactile pads (5 fingertips + 1 palm); online_sdf attaches a rigid Voronoi collision surface per pad.",
+  "redistribution": "Proprietary USD scenes and hand configuration packages are omitted from the public tree and must be supplied locally by the user.",
+  "required_files": {
+    "assets/hand.json": {
+      "sha256": "83577d3ffe8395a905c5b629261a1fb7e05667a716777e49f7894159215547cb",
+      "bytes": 117657
+    },
+    "assets/joint_limits.json": {
+      "sha256": "20994832a351e6eb51d1a962cabd0e912d342ffd0df8099bc4bcd46f42cc3d0a",
+      "bytes": 826
+    },
+    "configs/cylinder.json": {
+      "sha256": "998a976a67c9f33f50cc19385fde9d81ec2fce57ee31b5700292aa33dec6b53c",
+      "bytes": 1139
+    },
+    "configs/simulation.json": {
+      "sha256": "e42d69fbf0fefa9b31354d2041a4ca4076a5ca2451aeafb58abd657e10004dbd",
+      "bytes": 1294
+    },
+    "reference/cylinder/grasp_scene.usda": {
+      "sha256": "8a98d693d4741a9ad2b7203087583a3b2ecae94d342c64e49ac0bcf23e14906d",
+      "bytes": 9971283
+    }
+  }
+}

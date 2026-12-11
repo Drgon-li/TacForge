@@ -1,0 +1,24 @@
+{
+  "schema": "tacforge.actuator_asset_spec.v1",
+  "id": "digit",
+  "name": "DIGIT 单指垫",
+  "kind": "fingertip",
+  "pads": 1,
+  "channels": 300,
+  "methods": [
+    "spring_balls",
+    "hydroelastic",
+    "online_sdf"
+  ],
+  "actions": [
+    "diagonal_slide_reversal"
+  ],
+  "local_dir": "benchmark_v4/assets/actuators/digit",
+  "redistribution": "Surface mesh geometry package is omitted from the public tree and must be supplied locally by the user.",
+  "required_files": {
+    "geometry.npz": {
+      "sha256": "0948d6aa8a974bff8ad2bea3fb86940930dfb42f79b68c5da61858d05e11ac41",
+      "bytes": 309834
+    }
+  }
+}

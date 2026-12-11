@@ -1,0 +1,30 @@
+{
+  "schema": "tacforge.actuator_asset_spec.v1",
+  "id": "universa80",
+  "name": "Universa80 单指垫",
+  "kind": "fingertip",
+  "pads": 1,
+  "channels": 80,
+  "methods": [
+    "online_sdf"
+  ],
+  "actions": [
+    "diagonal_slide_reversal"
+  ],
+  "local_dir": "benchmark_v4/assets/universa",
+  "redistribution": "sensor.json is bundled under benchmark_v4/assets/universa/; housing.stl and silicone.stl are supplied locally by the asset provider.",
+  "required_files": {
+    "sensor.json": {
+      "sha256": "7b75648c966cef98db8f90f833ff0523795d6afd9265e2f3b37508ef4c5e86a1",
+      "bytes": 14090
+    },
+    "housing.stl": {
+      "sha256": "857e7c1784ee4383401ef9050f90f7a66a82461ae1a52f845a79adb1bb08aec1",
+      "bytes": 63184
+    },
+    "silicone.stl": {
+      "sha256": "04f1a8604a2a692deff627614fc994827c47920595a5f5f1cb6738f9a95af786",
+      "bytes": 1196784
+    }
+  }
+}
