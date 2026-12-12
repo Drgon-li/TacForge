@@ -93,8 +93,8 @@
 #marker-buttons{display:inline-flex;flex-wrap:wrap;align-items:center;gap:12px}
 @media(max-width:700px){.demo-tabs{padding:8px 10px;gap:5px}.demo-tabs button{font-size:11px;padding:3px 8px}#marker-buttons{gap:8px}}
 
-.gallery-section{padding-top:clamp(28px,3.2vw,42px)}
 .gallery-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:13px}
+.actuator-more{margin-top:14px;padding-top:14px;border-top:1px solid #d5dfdc}
 .gallery-card{display:flex;flex-direction:column;min-width:0;background:#f1f5f3;border:1px solid #d5dfdc;border-radius:8px;overflow:hidden;color:#1b3d40;text-decoration:none;transition:border-color .15s,transform .15s}
 .gallery-card:hover,.gallery-card:focus-visible{border-color:#4f857b;text-decoration:none}
 .gallery-card:hover .gallery-meta b{text-decoration:underline;text-underline-offset:3px}

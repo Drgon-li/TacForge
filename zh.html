@@ -9,7 +9,7 @@
 </head>
 <body>
 <header><div class="page bar"><div class="brand-row"><a class="wordmark" href="#results"><span aria-hidden="true">▦</span> TacForge</a>
-<div class="project-links"><a href="https://github.com/Drgon-li/TacForge">GitHub <span aria-hidden="true">↗</span></a><a class="paper-link" href="https://arxiv.org/abs/2612.16464">论文 (arXiv) <span aria-hidden="true">↗</span></a></div></div><nav aria-label="导航"><a href="#results">交互演示</a><a href="#methods">六种方法</a><a href="#deformable">柔性接触</a><a href="#actuator-compare">执行器对照</a><a href="#figure">Fig. 5</a><span class="lang-switch" aria-label="语言"><a href="index.html">EN</a> / <strong>中文</strong></span></nav></div></header>
+<div class="project-links"><a href="https://github.com/Drgon-li/TacForge">GitHub <span aria-hidden="true">↗</span></a><a class="paper-link" href="https://arxiv.org/abs/2612.16464">论文 (arXiv) <span aria-hidden="true">↗</span></a></div></div><nav aria-label="导航"><a href="#results">交互演示</a><a href="#methods">六种方法</a><a href="#deformable">柔性接触</a><a href="#actuator-compare">执行器操作效果</a><a href="#figure">Fig. 5</a><span class="lang-switch" aria-label="语言"><a href="index.html">EN</a> / <strong>中文</strong></span></nav></div></header>
 <main class="page">
 <section id="results"><div class="intro"><div><p class="eyebrow">TACFORGE &nbsp;/&nbsp; ISAAC SIM · NEWTON</p><h1>三维触觉与接近觉</h1>
 </div><p>在一块 80 点指垫上追踪移动的接触斑，再看夹爪与灵巧手如何在抓取中分担载荷。</p></div>
@@ -81,10 +81,10 @@
 <p class="reel-key">左侧呈现宏观压入构型，中央同步显示 80 点三维力阵列（橙色压缩 + 白色切向箭头），右侧紧凑排布局部接触斑与 200 Hz 合力 Fu / Fv / Fn 时序曲线。</p>
 </section>
 <section id="actuator-compare" class="reel-section" data-reels="actuator">
-<div class="reel-heading"><h2>执行器的三种触觉方法</h2>
-<div class="reel-switch" role="group" aria-label="执行器的三种触觉方法选择">
+<div class="reel-heading"><h2>执行器操作效果</h2>
+<div class="reel-switch" role="group" aria-label="执行器触觉方法选择">
 <button type="button" data-step="-1" aria-label="上一个方法">‹</button>
-<select aria-label="执行器的三种触觉方法选择"><option value="spring_balls">弹簧小球</option><option value="hydroelastic">水弹性</option><option value="sdf">在线 SDF</option></select>
+<select aria-label="执行器触觉方法选择"><option value="spring_balls">弹簧小球</option><option value="hydroelastic">水弹性</option><option value="sdf">在线 SDF</option></select>
 <button type="button" data-step="1" aria-label="下一个方法">›</button></div></div>
 <div class="reel-sub"><p data-description aria-live="polite">逐球读取接触力。M3025 显示单侧指垫，LEAP + uSkin 显示掌心、指节与指尖，XHAND1 显示五指指垫。</p><button class="reel-toggle" type="button">暂停演示</button></div>
 <div class="reel-grid"><a class="reel" data-demo="m3025" data-view="video" data-title="弹簧小球 · M3025 · 斜抓 T 形件" href="media/visual/m3025-spring_balls.mp4">
@@ -100,12 +100,8 @@
 <a data-chapter="0" data-view="video" data-title="XHAND1 · 合指夹持" href="media/visual/xhand1-spring_balls.mp4#t=0.2,1.88">合指夹持</a>
 <a data-chapter="1" data-view="video" data-title="XHAND1 · 抬升与悬停" href="media/visual/xhand1-spring_balls.mp4#t=1.88,3.08">抬升与悬停</a>
 <a data-chapter="2" data-view="video" data-title="XHAND1 · 放回松手" href="media/visual/xhand1-spring_balls.mp4#t=3.08,4.56">放回松手</a></nav>
-<p class="reel-key">橙色越亮，法向压缩越强。白箭头的方向和长度表示切向力。每段独立定标，全程固定，仅供观察分布与变化。</p>
-</section>
-<section id="actuator-gallery" class="gallery-section" data-gallery>
-<div class="reel-heading"><h2>更多执行器与传感器演示</h2></div>
-<div class="reel-sub"><p>更多灵巧手、工业夹爪及光学/阵列触觉传感器在 Isaac Sim 与 Newton 中的抓取仿真展示，点击任意卡片可放大观看。</p><button class="reel-toggle" type="button">暂停演示</button></div>
-<div class="gallery-grid">
+<p class="reel-key">橙色越亮表示法向压缩越强，白箭头表示切向力方向与相对大小；下方同时展示更多灵巧手、工业夹爪与触觉传感器的抓取操作演示，点击任意卡片可放大观看。</p>
+<div class="gallery-grid actuator-more">
 <a class="gallery-card" data-view="video" data-title="O10 五指灵巧手 · 六棱柱抓取" href="media/gallery/o10-hex.mp4">
 <video muted loop playsinline preload="metadata" src="media/gallery/o10-hex.mp4" poster="media/gallery/o10-hex.jpg" aria-label="O10 五指灵巧手抓取六棱柱并实时输出 167 通道触觉"></video>
 <div class="gallery-meta"><div><small>水弹性 · 167 通道</small><b>O10 五指手 · 六棱柱抓取</b></div><i aria-hidden="true">⤢</i></div></a>
