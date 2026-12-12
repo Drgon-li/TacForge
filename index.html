@@ -9,7 +9,7 @@
 </head>
 <body>
 <header><div class="page bar"><div class="brand-row"><a class="wordmark" href="#results"><span aria-hidden="true">▦</span> TacForge</a>
-<div class="project-links"><a href="https://github.com/Drgon-li/TacForge">GitHub <span aria-hidden="true">↗</span></a><span>Paper · Coming soon</span></div></div><nav aria-label="Navigation"><a href="#results">Interactive</a><a href="#methods">6 Methods</a><a href="#actuator-compare">Actuators</a><a href="#figure">Fig. 5</a><span class="lang-switch" aria-label="Language"><strong>EN</strong> / <a href="zh.html">中文</a></span></nav></div></header>
+<div class="project-links"><a href="https://github.com/Drgon-li/TacForge">GitHub <span aria-hidden="true">↗</span></a><a class="paper-link" href="https://arxiv.org/abs/2612.16464">Paper (arXiv) <span aria-hidden="true">↗</span></a></div></div><nav aria-label="Navigation"><a href="#results">Interactive</a><a href="#methods">6 Methods</a><a href="#deformable">Deformable</a><a href="#actuator-compare">Actuators</a><a href="#figure">Fig. 5</a><span class="lang-switch" aria-label="Language"><strong>EN</strong> / <a href="zh.html">中文</a></span></nav></div></header>
 <main class="page">
 <section id="results"><div class="intro"><div><p class="eyebrow">TACFORGE &nbsp;/&nbsp; ISAAC SIM · NEWTON</p><h1>3-Axis Tactile &amp; Proximity</h1>
 </div><p>Track moving contact patches on an 80-taxel pad, then inspect how grippers and dexterous hands share loads during grasping.</p></div>
@@ -62,6 +62,24 @@
 <div class="numbers" id="numbers"></div><div class="trace-head"><strong>Selected Taxel Force History</strong><span>mN</span></div><canvas id="trace" width="440" height="124" aria-label="3-axis force time series for selected taxel"></canvas><p class="tiny">Local u, v lie in the pad plane; n points outward. Compression gives negative Fₙ.</p></div>
 </div>
 <div class="lab-controls"><label hidden>Method<select id="force-method"><option value="rigid">Rigid Multi-Box</option><option value="spring_balls">Spring Balls</option><option value="flex">Continuum FEM</option><option value="hydroelastic">Hydroelastic</option><option value="sdf">SDF Contact Patch</option><option value="elastic">Finite-Thickness Elastic</option></select></label><label>Action<select id="force-action"><option value="diagonal">Translation Reversal</option><option value="yaw">Rotation Reversal</option><option value="grasp">Two-Finger Grasp</option></select></label><label id="pad-label" hidden>Pad<select id="pad-select"><option value="0">Left pad</option><option value="1">Right pad</option></select></label><div class="timebar"><button id="force-play" type="button">Play</button><input id="force-time" type="range" min="0" max="0" value="0" aria-label="Raw force sample frame"><output id="force-clock">—</output></div></div><p class="load-status" id="force-status" role="status"></p></details></section>
+<section id="deformable" class="reel-section" data-reels="deformable">
+<div class="reel-heading"><h2>Deformable Object 3-Axis Contact</h2>
+<div class="reel-switch" role="group" aria-label="Select deformable contact method">
+<button type="button" data-step="-1" aria-label="Previous method">‹</button>
+<select aria-label="Select deformable contact method"><option value="sdf">CAD-SDF Contact Patch</option><option value="hydro">Hydroelastic</option><option value="spring">Spring Balls</option><option value="fem">Continuum FEM</option><option value="elastic">Finite-Thickness Elastic</option><option value="box">Rigid Multi-Box</option></select>
+<button type="button" data-step="1" aria-label="Next method">›</button></div></div>
+<div class="reel-sub"><p data-description aria-live="polite">Continuous CAD-SDF silicone surface contact over deformable meshes, showing exact contact imprint and 3-axis shear reversal.</p><button class="reel-toggle" type="button">Pause demos</button></div>
+<div class="reel-grid"><a class="reel" data-demo="croissant" data-view="video" data-title="CAD-SDF Contact Patch · Croissant" href="media/deformable/croissant-sdf.mp4">
+<video muted loop playsinline preload="metadata" src="media/deformable/croissant-sdf.mp4" poster="media/deformable/croissant-sdf.jpg" aria-label="CAD-SDF Contact Patch · Croissant 3-axis contact"></video>
+<span>Croissant · Press &amp; Shear<i aria-hidden="true">⤢</i></span></a>
+<a class="reel" data-demo="duck" data-view="video" data-title="CAD-SDF Contact Patch · Hollow Rubber Duck" href="media/deformable/duck-sdf.mp4">
+<video muted loop playsinline preload="metadata" src="media/deformable/duck-sdf.mp4" poster="media/deformable/duck-sdf.jpg" aria-label="CAD-SDF Contact Patch · Hollow Rubber Duck 3-axis contact"></video>
+<span>Hollow Rubber Duck · Press &amp; Shear<i aria-hidden="true">⤢</i></span></a>
+<a class="reel" data-demo="ginger" data-view="video" data-title="CAD-SDF Contact Patch · Ginger Root" href="media/deformable/ginger-sdf.mp4">
+<video muted loop playsinline preload="metadata" src="media/deformable/ginger-sdf.mp4" poster="media/deformable/ginger-sdf.jpg" aria-label="CAD-SDF Contact Patch · Ginger Root 3-axis contact"></video>
+<span>Ginger Root · Press &amp; Shear<i aria-hidden="true">⤢</i></span></a></div>
+<p class="reel-key">Each clip pairs the macro setup view with the live 80-taxel 3-axis array (orange compression + white shear arrows), compact local contact patch, and 200 Hz resultant Fu / Fv / Fn traces under press, diagonal slide, and reversal.</p>
+</section>
 <section id="actuator-compare" class="reel-section" data-reels="actuator">
 <div class="reel-heading"><h2>Actuator Method Comparison</h2>
 <div class="reel-switch" role="group" aria-label="Select actuator tactile method">
