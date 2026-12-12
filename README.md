@@ -4,7 +4,7 @@
 
 TacForge is a tactile and proximity simulation framework built on Isaac Sim and Newton. It provides 3-axis tactile array readout and outward-normal proximity sensing across single tactile pads, two-finger grippers, and dexterous hands.
 
-[Usage & Reproduction](USAGE.md) · [Actuator Module](ACTUATORS.md) · [Third-Party Notices](THIRD_PARTY_NOTICES.md) · Paper (Coming soon)
+[Interactive Website](https://drgon-li.github.io/TacForge/) · [Paper (arXiv)](https://arxiv.org/abs/2612.16464) · [Usage & Reproduction](USAGE.md) · [Actuator Module](ACTUATORS.md) · [Third-Party Notices](THIRD_PARTY_NOTICES.md)
 
 <a href="media/single-l.mp4"><img src="media/single-l.gif" width="600" alt="Single-pad tactile and proximity simulation preview"></a>
 
@@ -20,6 +20,15 @@ TacForge is a tactile and proximity simulation framework built on Isaac Sim and 
 | Hydroelastic | Distributed hydroelastic contact tractions integrated over the array |
 | SDF Contact Patch | Geometric penetration and tangential history readout (plus online rigid-contact SDF for actuators) |
 | Finite-Thickness Elastic | Bottom-clamped linear compliance kernel over finite elastomer thickness |
+
+## Deformable Object 3-Axis Tactile Previews
+
+3-axis tactile array responses (`Fu`, `Fv`, `Fn`) across scanned deformable objects under press, diagonal slide, and shear reversal (click any preview to open the video, or compare all six methods on the [interactive website](https://drgon-li.github.io/TacForge/#deformable)):
+
+| Croissant · CAD-SDF | Hollow Rubber Duck · Hydroelastic | Ginger Root · Elastic Kernel |
+| :---: | :---: | :---: |
+| [<img src="media/deformable-croissant.jpg" width="280" alt="Croissant 3-axis deformable tactile contact preview">](media/deformable-croissant.mp4) | [<img src="media/deformable-duck.jpg" width="280" alt="Hollow rubber duck 3-axis deformable tactile contact preview">](media/deformable-duck.mp4) | [<img src="media/deformable-ginger.jpg" width="280" alt="Ginger root 3-axis deformable tactile contact preview">](media/deformable-ginger.mp4) |
+| [3-axis video](media/deformable-croissant.mp4) | [3-axis video](media/deformable-duck.mp4) | [3-axis video](media/deformable-ginger.mp4) |
 
 ## Multi-Actuator Previews
 
