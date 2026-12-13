@@ -44,6 +44,7 @@
 
   // Clip times use the first rendered frame in each recorded phase.
   const xhandChapters = {"spring_balls": [[0.2, 1.88], [1.88, 3.08], [3.08, 4.56]], "hydroelastic": [[0.2, 1.88], [1.88, 3.76], [3.76, 5.84]], "sdf": [[0.2, 1.88], [1.88, 3.76], [3.76, 5.84]]};
+  const spongeChapters = [[0.13, 1.70], [1.70, 2.90], [2.90, 4.37], [4.80, 6.17], [6.67, 8.33]];
 
   for (const section of document.querySelectorAll('[data-reels]')) {
     const kind = section.dataset.reels;
@@ -90,9 +91,16 @@
         video.src = card.href;
       }
       for (const link of section.querySelectorAll('[data-chapter]')) {
-        const [start, end] = xhandChapters[key][Number(link.dataset.chapter)];
-        link.href = 'media/visual/xhand1-' + key + '.mp4#t=' + start + ',' + end;
-        link.dataset.title = 'XHAND1 · ' + select.selectedOptions[0].text + ' · ' + link.textContent;
+        const idx = Number(link.dataset.chapter);
+        if (isDeformable) {
+          const [start, end] = spongeChapters[idx];
+          link.href = 'media/deformable/sponge-' + key + '.mp4#t=' + start + ',' + end;
+          link.dataset.title = (EN ? 'Porous Sponge · ' : '多孔海绵 · ') + select.selectedOptions[0].text + ' · ' + link.textContent;
+        } else {
+          const [start, end] = xhandChapters[key][idx];
+          link.href = 'media/visual/xhand1-' + key + '.mp4#t=' + start + ',' + end;
+          link.dataset.title = 'XHAND1 · ' + select.selectedOptions[0].text + ' · ' + link.textContent;
+        }
       }
       syncPlayback();
       if (notify && isSensor) {
