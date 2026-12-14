@@ -25,26 +25,35 @@
     sdf: '根据刚体接触在线估计局部载荷。对照夹持、掌内支撑与捏持抬升中的接触分布。'
   };
   const deformable = EN ? {
-    sdf: 'Continuous CAD-SDF silicone surface contact over deformable meshes, showing exact contact imprint and 3-axis shear reversal.',
-    hydro: 'Distributed hydroelastic pressure columns with stick-slip tangential traction coupled to each deformable object.',
-    spring: 'Native Newton spring-ball contact forces across 80 taxels under indent, diagonal slide, and shear reversal.',
-    fem: 'Two-body Continuum FEM where both the silicone pad and soft object deform under normal and shear loading.',
+    sdf: 'Continuous CAD-SDF silicone surface contact over deformable meshes across dual-finger pick-and-place and single-finger shear loading.',
+    hydro: 'Distributed hydroelastic pressure columns with stick-slip tangential traction coupled to deformable grasping and indentation.',
+    spring: 'Native Newton spring-ball contact forces across single and dual 80-taxel pads under grasping, lifting, and shear reversal.',
+    fem: 'Two-body Continuum FEM where both the silicone pads and soft objects deform during dual-finger pick-and-place and indentation.',
     elastic: 'Finite-thickness bottom-clamped linear elastic kernel showing lateral load spreading and 3-axis shear vectors.',
-    box: 'Native Newton rigid multi-box contact forces against deformable object material nodes under shear reversal.'
+    box: 'Native Newton rigid multi-box contact forces against deformable object nodes across grasping and shear reversal.'
   } : {
-    sdf: '连续硅胶 CAD-SDF 接触读出，呈现柔性体表面压痕接触区与完整三轴切向力翻转。',
-    hydro: '沿法向积分水弹性压力柱载荷，并结合粘着-滑动切向牵引与柔性体动力学耦合。',
-    spring: 'Newton 原生弹簧小球逐触元三轴接触力，覆盖压入、对角斜移与反向回移全程。',
-    fem: '双体连续 FEM，硅胶指垫与柔性物体同时发生三维弹性形变并输出局部三轴力。',
+    sdf: '连续硅胶 CAD-SDF 接触读出，覆盖柔性体双指抓取搬运与单指压入、剪切翻转全过程。',
+    hydro: '沿法向积分水弹性压力柱载荷，结合粘着-滑动切向牵引，耦合柔性体抓取与压入动力学。',
+    spring: 'Newton 原生弹簧小球单/双指 80 点三轴接触力，覆盖抓取抬升、平移与剪切翻转全程。',
+    fem: '双体连续 FEM，硅胶指垫与柔性物体在双指取放与单指压入中同步发生三维弹性形变。',
     elastic: '有限厚度固定背板线性弹性核，清晰呈现载荷在相邻触元间的横向扩散与三轴矢量。',
-    box: 'Newton 刚性多 BOX 与柔性体材料节点的原生三轴接触反力读出。'
+    box: 'Newton 刚性多 BOX 与柔性体材料节点在双指取放及单指剪切中的原生三轴接触反力读出。'
   };
   const labelPause = EN ? 'Pause demos' : '暂停演示';
   const labelPlay = EN ? 'Play demos' : '播放演示';
 
   // Clip times use the first rendered frame in each recorded phase.
   const xhandChapters = {"spring_balls": [[0.2, 1.88], [1.88, 3.08], [3.08, 4.56]], "hydroelastic": [[0.2, 1.88], [1.88, 3.76], [3.76, 5.84]], "sdf": [[0.2, 1.88], [1.88, 3.76], [3.76, 5.84]]};
-  const spongeChapters = [[0.13, 1.70], [1.70, 2.90], [2.90, 4.37], [4.80, 6.17], [6.67, 8.33]];
+  const deformableChapters = {
+    'duck-grasp': [[0.50, 3.30], [3.30, 7.33]],
+    'sponge-grasp': [[0.50, 3.30], [3.30, 7.33]],
+    'sponge': [[0.13, 1.70], [1.70, 2.90], [2.90, 4.37], [4.80, 6.17], [6.67, 8.33]]
+  };
+  const chapterPrefix = EN ? {
+    'sponge': 'Porous Sponge · '
+  } : {
+    'sponge': '多孔海绵 · '
+  };
 
   for (const section of document.querySelectorAll('[data-reels]')) {
     const kind = section.dataset.reels;
@@ -93,9 +102,10 @@
       for (const link of section.querySelectorAll('[data-chapter]')) {
         const idx = Number(link.dataset.chapter);
         if (isDeformable) {
-          const [start, end] = spongeChapters[idx];
-          link.href = 'media/deformable/sponge-' + key + '.mp4#t=' + start + ',' + end;
-          link.dataset.title = (EN ? 'Porous Sponge · ' : '多孔海绵 · ') + select.selectedOptions[0].text + ' · ' + link.textContent;
+          const demo = link.dataset.chapterDemo || 'sponge';
+          const [start, end] = deformableChapters[demo][idx];
+          link.href = 'media/deformable/' + demo + '-' + key + '.mp4#t=' + start + ',' + end;
+          link.dataset.title = (chapterPrefix[demo] || '') + select.selectedOptions[0].text + ' · ' + link.textContent;
         } else {
           const [start, end] = xhandChapters[key][idx];
           link.href = 'media/visual/xhand1-' + key + '.mp4#t=' + start + ',' + end;
