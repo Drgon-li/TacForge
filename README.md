@@ -14,11 +14,17 @@ TacForge is a tactile and proximity simulation framework built on Isaac Sim and 
 
 [Compare the six methods](https://drgon-li.github.io/TacForge/#deformable) · [Run the examples](benchmark_v4/deformable/README.md) · [Download 200 Hz samples](benchmark_v4/deformable/samples)
 
-| Sponge · SDF | Hollow rubber duck · Two-body FEM |
-| :---: | :---: |
-| [![Sponge lift and transfer](media/deformable-sponge.jpg)](media/deformable-sponge.mp4) | [![Rubber duck lift and transfer](media/deformable-duck.jpg)](media/deformable-duck.mp4) |
+Click a preview to see how object deformation and 80-taxel force patterns change during pressing and shear. The sponge also shows twisting and tilted contact.
 
-Two moving pads grip, lift, translate and release a free object. A single-pad test on a bonded sponge isolates normal loading, shear, twist and tilt. Each pad reports three force components at 80 taxels. The included recordings work without CAD files or a GPU.
+| Sponge · Two-body FEM | Croissant · CAD-SDF |
+| :---: | :---: |
+| [![Sponge · Two-body FEM](media/deformable-sponge.jpg)](media/deformable-sponge.mp4) | [![Croissant · CAD-SDF](media/deformable-croissant.jpg)](media/deformable-croissant.mp4) |
+
+| Hollow rubber duck · Hydroelastic | Ginger root · Elastic kernel |
+| :---: | :---: |
+| [![Hollow rubber duck · Hydroelastic](media/deformable-duck.jpg)](media/deformable-duck.mp4) | [![Ginger root · Elastic kernel](media/deformable-ginger.jpg)](media/deformable-ginger.mp4) |
+
+These four clips illustrate single-pad contact. The runnable V4.2 examples and recordings cover the sponge and hollow duck.
 
 | Method | Deformable-object model | Array readout |
 | --- | --- | --- |

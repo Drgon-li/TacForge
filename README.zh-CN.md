@@ -14,11 +14,17 @@ TacForge 是基于 Isaac Sim 与 Newton 构建的阵列触觉与接近觉仿真�
 
 [在线对比六种方法](https://drgon-li.github.io/TacForge/zh.html#deformable) · [运行与复现](benchmark_v4/deformable/README.zh-CN.md) · [下载 200 Hz 样例](benchmark_v4/deformable/samples)
 
-| 海绵 · 独立 SDF | 空心橡皮鸭 · 双体 FEM |
-| :---: | :---: |
-| [![海绵抓放](media/deformable-sponge.jpg)](media/deformable-sponge.mp4) | [![橡皮鸭抓放](media/deformable-duck.jpg)](media/deformable-duck.mp4) |
+点击下方四段单指视频，查看按压和剪切时的物体变形与 80 点三维力。海绵还展示了原地扭转和倾斜按压。
 
-双指依次夹紧、提起、横移和释放自由物体。单指测试使用底面固定的海绵，展示分级压入、往返拖动、扭转和倾斜。每指 80 个触元，每个触元输出三维力。读取随附数据无需 CAD 或 GPU。
+| 海绵 · 双体 FEM | 可颂 · 独立 SDF |
+| :---: | :---: |
+| [![海绵 · 双体 FEM](media/deformable-sponge.jpg)](media/deformable-sponge.mp4) | [![可颂 · 独立 SDF](media/deformable-croissant.jpg)](media/deformable-croissant.mp4) |
+
+| 空心橡皮鸭 · 水弹性 | 姜根 · 弹性核 |
+| :---: | :---: |
+| [![空心橡皮鸭 · 水弹性](media/deformable-duck.jpg)](media/deformable-duck.mp4) | [![姜根 · 弹性核](media/deformable-ginger.jpg)](media/deformable-ginger.mp4) |
+
+四段视频用于效果展示。可复现的 V4.2 场景和随附数据覆盖海绵与空心橡皮鸭。
 
 | 方法 | 柔性物体接触模型 | 阵列读出 |
 | --- | --- | --- |
