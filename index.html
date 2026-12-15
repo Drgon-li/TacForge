@@ -5,7 +5,7 @@
 <title>TacForge · 3-Axis Tactile &amp; Proximity Simulation</title>
 <link rel="stylesheet" href="overview.css">
 <script defer src="signals/single-l.js"></script><script defer src="overview.js"></script>
-<script defer src="compare-reels.js"></script><script defer src="instrument.js"></script>
+<script defer src="signals/deformable.js"></script><script defer src="compare-reels.js"></script><script defer src="instrument.js"></script>
 </head>
 <body>
 <header><div class="page bar"><div class="brand-row"><a class="wordmark" href="#results"><span aria-hidden="true">▦</span> TacForge</a>
@@ -63,42 +63,34 @@
 </div>
 <div class="lab-controls"><label hidden>Method<select id="force-method"><option value="rigid">Rigid Multi-Box</option><option value="spring_balls">Spring Balls</option><option value="flex">Continuum FEM</option><option value="hydroelastic">Hydroelastic</option><option value="sdf">SDF Contact Patch</option><option value="elastic">Finite-Thickness Elastic</option></select></label><label>Action<select id="force-action"><option value="diagonal">Translation Reversal</option><option value="yaw">Rotation Reversal</option><option value="grasp">Two-Finger Grasp</option></select></label><label id="pad-label" hidden>Pad<select id="pad-select"><option value="0">Left pad</option><option value="1">Right pad</option></select></label><div class="timebar"><button id="force-play" type="button">Play</button><input id="force-time" type="range" min="0" max="0" value="0" aria-label="Raw force sample frame"><output id="force-clock">—</output></div></div><p class="load-status" id="force-status" role="status"></p></details></section>
 <section id="deformable" class="reel-section" data-reels="deformable">
-<div class="reel-heading"><h2>Deformable Object 3-Axis Contact</h2>
+<div class="reel-heading"><h2>Deformable manipulation</h2>
 <div class="reel-switch" role="group" aria-label="Select deformable contact method">
 <button type="button" data-step="-1" aria-label="Previous method">‹</button>
-<select aria-label="Select deformable contact method"><option value="sdf">CAD-SDF Contact Patch</option><option value="hydro">Hydroelastic</option><option value="spring">Spring Balls</option><option value="fem">Continuum FEM</option><option value="elastic">Finite-Thickness Elastic</option><option value="box">Rigid Multi-Box</option></select>
+<select aria-label="Select deformable contact method"><option value="sdf">CAD-SDF Contact Patch</option><option value="hydro">Hydroelastic Columns</option><option value="spring">Spring Balls</option><option value="fem">Two-Body FEM</option><option value="elastic">Finite-Thickness Elastic</option><option value="box">Rigid Multi-Box</option></select>
 <button type="button" data-step="1" aria-label="Next method">›</button></div></div>
-<div class="reel-sub"><p data-description aria-live="polite">Continuous CAD-SDF silicone surface contact over deformable meshes across dual-finger pick-and-place and single-finger shear loading.</p><button class="reel-toggle" type="button">Pause demos</button></div>
+<div class="reel-sub"><p data-description aria-live="polite">The silicone CAD distance field drives normal and friction forces directly on the deformable surface.</p><button class="reel-toggle" type="button">Pause demos</button></div>
 <div class="reel-grid"><a class="reel" data-demo="duck-grasp" data-view="video" data-title="CAD-SDF Contact Patch · Hollow Rubber Duck · Dual-Finger Pick &amp; Place" href="media/deformable/duck-grasp-sdf.mp4">
 <video muted loop playsinline preload="metadata" src="media/deformable/duck-grasp-sdf.mp4" poster="media/deformable/duck-grasp-sdf.jpg" aria-label="CAD-SDF Contact Patch · Hollow Rubber Duck dual-finger pick and place"></video>
 <span>Hollow Rubber Duck · Dual-Finger Pick &amp; Place<i aria-hidden="true">⤢</i></span></a>
-<a class="reel" data-demo="sponge-grasp" data-view="video" data-title="CAD-SDF Contact Patch · Porous Sponge · Dual-Finger Pick &amp; Place" href="media/deformable/sponge-grasp-sdf.mp4">
-<video muted loop playsinline preload="metadata" src="media/deformable/sponge-grasp-sdf.mp4" poster="media/deformable/sponge-grasp-sdf.jpg" aria-label="CAD-SDF Contact Patch · Porous Sponge dual-finger pick and place"></video>
-<span>Porous Sponge · Dual-Finger Pick &amp; Place<i aria-hidden="true">⤢</i></span></a>
-<a class="reel" data-demo="sponge" data-view="video" data-title="CAD-SDF Contact Patch · Porous Sponge · Press, Drag, Twist &amp; Tilt" href="media/deformable/sponge-sdf.mp4">
-<video muted loop playsinline preload="metadata" src="media/deformable/sponge-sdf.mp4" poster="media/deformable/sponge-sdf.jpg" aria-label="CAD-SDF Contact Patch · Porous Sponge single-finger compound loading"></video>
-<span>Porous Sponge · Press, Drag, Twist &amp; Tilt<i aria-hidden="true">⤢</i></span></a>
-<a class="reel" data-demo="croissant" data-view="video" data-title="CAD-SDF Contact Patch · Croissant · Press &amp; Shear" href="media/deformable/croissant-sdf.mp4">
-<video muted loop playsinline preload="metadata" src="media/deformable/croissant-sdf.mp4" poster="media/deformable/croissant-sdf.jpg" aria-label="CAD-SDF Contact Patch · Croissant 3-axis contact"></video>
-<span>Croissant · Press &amp; Shear<i aria-hidden="true">⤢</i></span></a>
-<a class="reel" data-demo="duck" data-view="video" data-title="CAD-SDF Contact Patch · Hollow Rubber Duck · Press &amp; Shear" href="media/deformable/duck-sdf.mp4">
-<video muted loop playsinline preload="metadata" src="media/deformable/duck-sdf.mp4" poster="media/deformable/duck-sdf.jpg" aria-label="CAD-SDF Contact Patch · Hollow Rubber Duck 3-axis contact"></video>
-<span>Hollow Rubber Duck · Press &amp; Shear<i aria-hidden="true">⤢</i></span></a>
-<a class="reel" data-demo="ginger" data-view="video" data-title="CAD-SDF Contact Patch · Ginger Root · Press &amp; Shear" href="media/deformable/ginger-sdf.mp4">
-<video muted loop playsinline preload="metadata" src="media/deformable/ginger-sdf.mp4" poster="media/deformable/ginger-sdf.jpg" aria-label="CAD-SDF Contact Patch · Ginger Root 3-axis contact"></video>
-<span>Ginger Root · Press &amp; Shear<i aria-hidden="true">⤢</i></span></a></div>
+<a class="reel" data-demo="sponge-grasp" data-view="video" data-title="CAD-SDF Contact Patch · Sponge · Dual-Finger Pick &amp; Place" href="media/deformable/sponge-grasp-sdf.mp4">
+<video muted loop playsinline preload="metadata" src="media/deformable/sponge-grasp-sdf.mp4" poster="media/deformable/sponge-grasp-sdf.jpg" aria-label="CAD-SDF Contact Patch · Sponge dual-finger pick and place"></video>
+<span>Sponge · Dual-Finger Pick &amp; Place<i aria-hidden="true">⤢</i></span></a>
+<a class="reel" data-demo="sponge" data-view="video" data-title="CAD-SDF Contact Patch · Sponge · Press, Drag, Twist &amp; Tilt" href="media/deformable/sponge-sdf.mp4">
+<video muted loop playsinline preload="metadata" src="media/deformable/sponge-sdf.mp4" poster="media/deformable/sponge-sdf.jpg" aria-label="CAD-SDF Contact Patch · Sponge single-finger compound loading"></video>
+<span>Sponge · Press, Drag, Twist &amp; Tilt<i aria-hidden="true">⤢</i></span></a>
+<div class="readouts"><div><strong>Mean normal load per finger</strong><small>200 Hz</small></div><a data-sample="duck" href="https://raw.githubusercontent.com/Drgon-li/TacForge/main/benchmark_v4/deformable/samples/duck-sdf.npz"><span>Duck · Lift</span><svg viewBox="0 0 200 32" preserveAspectRatio="none" aria-hidden="true"><polyline/></svg><b></b><small>NPZ ↓</small></a><a data-sample="sponge" href="https://raw.githubusercontent.com/Drgon-li/TacForge/main/benchmark_v4/deformable/samples/sponge-sdf.npz"><span>Sponge · Lift</span><svg viewBox="0 0 200 32" preserveAspectRatio="none" aria-hidden="true"><polyline/></svg><b></b><small>NPZ ↓</small></a><a data-sample="press" href="https://raw.githubusercontent.com/Drgon-li/TacForge/main/benchmark_v4/deformable/samples/press-sdf.npz"><span>Sponge · Press</span><svg viewBox="0 0 200 32" preserveAspectRatio="none" aria-hidden="true"><polyline/></svg><b></b><small>NPZ ↓</small></a><p>Each trace uses its own peak. Select a row for 3-axis data.</p></div></div>
 <nav class="hand-chapters" aria-label="Dual-finger pick and place chapters"><strong>Pick &amp; Place Phases</strong>
 <a data-chapter-demo="duck-grasp" data-chapter="0" data-view="video" data-title="Hollow Rubber Duck · Grasp &amp; Lift" href="media/deformable/duck-grasp-sdf.mp4#t=0.50,3.30">Duck · Grasp &amp; Lift</a>
 <a data-chapter-demo="duck-grasp" data-chapter="1" data-view="video" data-title="Hollow Rubber Duck · Translate &amp; Place" href="media/deformable/duck-grasp-sdf.mp4#t=3.30,7.33">Duck · Translate &amp; Place</a>
-<a data-chapter-demo="sponge-grasp" data-chapter="0" data-view="video" data-title="Porous Sponge · Grasp &amp; Lift" href="media/deformable/sponge-grasp-sdf.mp4#t=0.50,3.30">Sponge · Grasp &amp; Lift</a>
-<a data-chapter-demo="sponge-grasp" data-chapter="1" data-view="video" data-title="Porous Sponge · Translate &amp; Place" href="media/deformable/sponge-grasp-sdf.mp4#t=3.30,7.33">Sponge · Translate &amp; Place</a></nav>
-<nav class="hand-chapters" aria-label="Porous sponge single-finger chapters"><strong>Sponge Press Phases</strong>
-<a data-chapter-demo="sponge" data-chapter="0" data-view="video" data-title="Porous Sponge · Staged Press" href="media/deformable/sponge-sdf.mp4#t=0.13,1.70">Staged Press</a>
-<a data-chapter-demo="sponge" data-chapter="1" data-view="video" data-title="Porous Sponge · Shear Drag" href="media/deformable/sponge-sdf.mp4#t=1.70,2.90">Shear Drag</a>
-<a data-chapter-demo="sponge" data-chapter="2" data-view="video" data-title="Porous Sponge · Torsion Vortex" href="media/deformable/sponge-sdf.mp4#t=2.90,4.37">Torsion Vortex</a>
-<a data-chapter-demo="sponge" data-chapter="3" data-view="video" data-title="Porous Sponge · Tilted Press" href="media/deformable/sponge-sdf.mp4#t=4.80,6.17">Tilted Press</a>
-<a data-chapter-demo="sponge" data-chapter="4" data-view="video" data-title="Porous Sponge · Repeat Press" href="media/deformable/sponge-sdf.mp4#t=6.67,8.33">Repeat Press</a></nav>
-<p class="reel-key">Each clip pairs the deformable 3D scene with live 80-taxel (or dual 2×80) 3-axis arrays (orange compression + white shear arrows) and 200 Hz object motion, vertical load balance, or resultant force / yaw torque traces across all six methods.</p>
+<a data-chapter-demo="sponge-grasp" data-chapter="0" data-view="video" data-title="Sponge · Grasp &amp; Lift" href="media/deformable/sponge-grasp-sdf.mp4#t=0.50,3.30">Sponge · Grasp &amp; Lift</a>
+<a data-chapter-demo="sponge-grasp" data-chapter="1" data-view="video" data-title="Sponge · Translate &amp; Place" href="media/deformable/sponge-grasp-sdf.mp4#t=3.30,7.33">Sponge · Translate &amp; Place</a></nav>
+<nav class="hand-chapters" aria-label="Sponge single-finger chapters"><strong>Sponge Press Phases</strong>
+<a data-chapter-demo="sponge" data-chapter="0" data-view="video" data-title="Sponge · Staged Press" href="media/deformable/sponge-sdf.mp4#t=0.13,1.70">Staged Press</a>
+<a data-chapter-demo="sponge" data-chapter="1" data-view="video" data-title="Sponge · Shear Drag" href="media/deformable/sponge-sdf.mp4#t=1.70,2.90">Shear Drag</a>
+<a data-chapter-demo="sponge" data-chapter="2" data-view="video" data-title="Sponge · Torsion Vortex" href="media/deformable/sponge-sdf.mp4#t=2.90,4.37">Torsion Vortex</a>
+<a data-chapter-demo="sponge" data-chapter="3" data-view="video" data-title="Sponge · Tilted Press" href="media/deformable/sponge-sdf.mp4#t=4.80,6.17">Tilted Press</a>
+<a data-chapter-demo="sponge" data-chapter="4" data-view="video" data-title="Sponge · Repeat Press" href="media/deformable/sponge-sdf.mp4#t=6.67,8.33">Repeat Press</a></nav>
+<p class="reel-key">Each pad has 80 taxels. Orange shows compression and white arrows show shear. Traces use 200 Hz samples. <a href="https://github.com/Drgon-li/TacForge/blob/main/benchmark_v4/deformable/README.md">Reproduction and signal checks ↗</a></p>
 </section>
 <section id="actuator-compare" class="reel-section" data-reels="actuator">
 <div class="reel-heading"><h2>Actuator Manipulation Showcase</h2>

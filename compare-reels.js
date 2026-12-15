@@ -25,20 +25,20 @@
     sdf: '根据刚体接触在线估计局部载荷。对照夹持、掌内支撑与捏持抬升中的接触分布。'
   };
   const deformable = EN ? {
-    sdf: 'Continuous CAD-SDF silicone surface contact over deformable meshes across dual-finger pick-and-place and single-finger shear loading.',
-    hydro: 'Distributed hydroelastic pressure columns with stick-slip tangential traction coupled to deformable grasping and indentation.',
-    spring: 'Native Newton spring-ball contact forces across single and dual 80-taxel pads under grasping, lifting, and shear reversal.',
-    fem: 'Two-body Continuum FEM where both the silicone pads and soft objects deform during dual-finger pick-and-place and indentation.',
-    elastic: 'Finite-thickness bottom-clamped linear elastic kernel showing lateral load spreading and 3-axis shear vectors.',
-    box: 'Native Newton rigid multi-box contact forces against deformable object nodes across grasping and shear reversal.'
-  } : {
-    sdf: '连续硅胶 CAD-SDF 接触读出，覆盖柔性体双指抓取搬运与单指压入、剪切翻转全过程。',
-    hydro: '沿法向积分水弹性压力柱载荷，结合粘着-滑动切向牵引，耦合柔性体抓取与压入动力学。',
-    spring: 'Newton 原生弹簧小球单/双指 80 点三轴接触力，覆盖抓取抬升、平移与剪切翻转全程。',
-    fem: '双体连续 FEM，硅胶指垫与柔性物体在双指取放与单指压入中同步发生三维弹性形变。',
-    elastic: '有限厚度固定背板线性弹性核，清晰呈现载荷在相邻触元间的横向扩散与三轴矢量。',
-    box: 'Newton 刚性多 BOX 与柔性体材料节点在双指取放及单指剪切中的原生三轴接触反力读出。'
-  };
+    "sdf": "The silicone CAD distance field drives normal and friction forces directly on the deformable surface.",
+    "hydro": "Pressure columns integrate normal and shear loads over the deformed surface. The outer silicone rim carries a separate load.",
+    "spring": "Four spherical caps share one axial spring per taxel. Each channel reports the combined reaction on its four caps.",
+    "fem": "Both finger pads and the object deform. Contact loads are split across taxel boundaries by material overlap.",
+    "elastic": "A bonded elastic layer transfers the SDF surface loads to the backing. This readout shares the SDF trajectory.",
+    "box": "Each of 80 rigid tiles integrates loads on its top face. Tile heights follow the silicone surface."
+} : {
+    "sdf": "硅胶 CAD 距离场直接参与柔性物体接触，积分法向力与摩擦力，并将反力施加到物体上。",
+    "hydro": "压力柱在变形表面上积分法向力和切向力，感测区外的胶边载荷单独记录。",
+    "spring": "每个触元的四个球冠共用一根轴向弹簧，读出四个球冠的合力。",
+    "fem": "指垫和物体都能变形。接触斑跨过触元边界时，按接触面积分配三维力。",
+    "elastic": "使用 SDF 的同一条运动轨迹，通过底部固定的线弹性层估计传到背板各分区的三维力。",
+    "box": "80 个刚性块按硅胶表面取高，每块顶面独立积分接触载荷。"
+};
   const labelPause = EN ? 'Pause demos' : '暂停演示';
   const labelPlay = EN ? 'Play demos' : '播放演示';
 
@@ -50,9 +50,9 @@
     'sponge': [[0.13, 1.70], [1.70, 2.90], [2.90, 4.37], [4.80, 6.17], [6.67, 8.33]]
   };
   const chapterPrefix = EN ? {
-    'sponge': 'Porous Sponge · '
+    'sponge': 'Sponge · '
   } : {
-    'sponge': '多孔海绵 · '
+    'sponge': '海绵 · '
   };
 
   for (const section of document.querySelectorAll('[data-reels]')) {
@@ -86,6 +86,15 @@
     function showMethod(notify = true) {
       const key = select.value;
       section.querySelector('[data-description]').textContent = descMap[key];
+      if (isDeformable) {
+        section.querySelectorAll('[data-sample]').forEach((row, i) => {
+          const [peak, values] = window.tacforgeLoads[key][i];
+          row.querySelector('b').textContent = peak.toPrecision(3) + ' N';
+          row.querySelector('polyline').setAttribute('points', values.map((v, j) =>
+            (200 * j / (values.length - 1)).toFixed(2) + ',' + (30 - 0.028 * v).toFixed(2)).join(' '));
+          row.href = 'https://raw.githubusercontent.com/Drgon-li/TacForge/main/benchmark_v4/deformable/samples/' + row.dataset.sample + '-' + key + '.npz';
+        });
+      }
       for (const card of cards) {
         const path = isDeformable
           ? ('media/deformable/' + card.dataset.demo + '-' + key)
