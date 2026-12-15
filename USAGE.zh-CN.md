@@ -4,6 +4,10 @@
 
 返回：[项目主页](README.zh-CN.md) · [执行器模块](ACTUATORS.zh-CN.md) · [第三方说明](THIRD_PARTY_NOTICES.md)
 
+## V4.2 柔性物体
+
+[海绵与空心橡皮鸭](benchmark_v4/deformable/README.zh-CN.md)的样例已在仓库中。运行 `python -m benchmark_v4.deformable.samples` 即可检查全部信号，无需下载旧版附件。以下附件用于 V4.1。
+
 ## 使用 Universa80 样例
 
 **只看演示**　将 `TacForge-V4.1-examples.zip` 单独解压，双击 `index.html` 即可观看。播放视频只需要浏览器。

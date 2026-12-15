@@ -10,25 +10,26 @@ TacForge 是基于 Isaac Sim 与 Newton 构建的阵列触觉与接近觉仿真�
 
 *单指垫滑动与扭转过程中的接近距离与三维接触力同步预览，点击打开完整视频。*
 
-## 仿真方法
+## V4.2 · 柔性物体接触
 
-| 方法 | 三维力 / 响应来源 |
-| --- | --- |
-| 刚性多 BOX | 按碰撞体编号归集的原生求解器接触力 |
-| 弹簧小球 | 带轴向弹簧自由度的逐球原生接触力 |
-| 连续 FEM | 胶层体网格形变与接触面载荷投影 |
-| 水弹性 | 在接触面上积分分布载荷并分配至阵列 |
-| SDF 接触斑 | 基于几何侵入与切向历史的估计读出（执行器侧支持在线刚体 SDF） |
-| 有限厚度弹性核 | 基于有限厚度、底部固定胶层的线性柔度核估计 |
+[在线对比六种方法](https://drgon-li.github.io/TacForge/zh.html#deformable) · [运行与复现](benchmark_v4/deformable/README.zh-CN.md) · [下载 200 Hz 样例](benchmark_v4/deformable/samples)
 
-## 柔性物体三维触觉预览
+| 海绵 · 独立 SDF | 空心橡皮鸭 · 双体 FEM |
+| :---: | :---: |
+| [![海绵抓放](media/deformable-sponge.jpg)](media/deformable-sponge.mp4) | [![橡皮鸭抓放](media/deformable-duck.jpg)](media/deformable-duck.mp4) |
 
-以下展示扫描柔性物体在压入、对角斜移与反向回移过程中的 80 点三维力（`Fu`、`Fv`、`Fn`）与局部接触斑响应（点击缩略图打开视频，完整六种方法对照请访问[在线交互网站](https://drgon-li.github.io/TacForge/zh.html#deformable)）：
+双指依次夹紧、提起、横移和释放自由物体。单指测试使用底面固定的海绵，展示分级压入、往返拖动、扭转和倾斜。每指 80 个触元，每个触元输出三维力。读取随附数据无需 CAD 或 GPU。
 
-| 可颂 · CAD-SDF | 空心橡皮鸭 · 水弹性 | 姜根 · 有限厚度弹性核 |
-| :---: | :---: | :---: |
-| [<img src="media/deformable-croissant.jpg" width="280" alt="可颂柔性三维触觉接触预览">](media/deformable-croissant.mp4) | [<img src="media/deformable-duck.jpg" width="280" alt="空心橡皮鸭柔性三维触觉接触预览">](media/deformable-duck.mp4) | [<img src="media/deformable-ginger.jpg" width="280" alt="姜根柔性三维触觉接触预览">](media/deformable-ginger.mp4) |
-| [三维力视频](media/deformable-croissant.mp4) | [三维力视频](media/deformable-duck.mp4) | [三维力视频](media/deformable-ginger.mp4) |
+| 方法 | 柔性物体接触模型 | 阵列读出 |
+| --- | --- | --- |
+| 刚性多 BOX | 80 块按胶面取高的固定刚性块 | 各块顶面载荷积分 |
+| 弹簧小球 | 每个轴向弹簧滑块连接四个球冠 | 每组球冠的接触合力 |
+| 双体 FEM | 同时推进胶垫和物体的变形 | 按材料面积分配接触力 |
+| 水弹性压力柱 | 按变形面投影计算压力和粘滑摩擦 | 分区积分法向力与切向力 |
+| 独立 SDF | 用胶面有符号距离求接触力并作用于物体 | 局部接触反力 |
+| 有限厚度弹性核 | 由 SDF 载荷驱动的固定底部线弹性层 | 估计背板分区力和表面位移 |
+
+其中五种方法参与接触动力学，弹性核复用 SDF 轨迹。刚体与执行器的实现见[使用指南](USAGE.zh-CN.md)及[执行器说明](ACTUATORS.zh-CN.md)。
 
 ## 执行器预览
 

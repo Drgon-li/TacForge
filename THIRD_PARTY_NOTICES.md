@@ -17,6 +17,10 @@ The simulations and rendered examples use two project-supplied CAD files. The ex
 
 The two upstream meshes have different file hashes from the corresponding simulation assets. These links document the public reference geometry. They do not establish redistribution terms for the supplied CAD or reproduce the recorded simulation.
 
+## Rubber duck and sponge
+
+The hollow duck [simulation mesh](benchmark_v4/deformable/assets/rubber_duck_toy.npz) and rendered duck use [Rubber Duck Toy](https://polyhaven.com/a/rubber_duck_toy) from Poly Haven under [CC0](https://polyhaven.com/license). TacForge adds the hollow interior, tetrahedral mesh, placement and simulation parameters. The sponge mesh is generated procedurally. Silicone contact tables are built locally from the separately supplied registered silicone asset. The recorded force samples contain no CAD meshes.
+
 ## External runtimes
 
 The simulation uses separately installed [Isaac Sim](https://github.com/isaac-sim/IsaacSim), [Newton](https://github.com/newton-physics/newton), [Warp](https://github.com/NVIDIA/warp), [MuJoCo](https://github.com/google-deepmind/mujoco) and [MuJoCo Warp](https://github.com/google-deepmind/mujoco_warp). Each runtime is distributed by its upstream project under its own terms.

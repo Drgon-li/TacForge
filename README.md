@@ -10,25 +10,26 @@ TacForge is a tactile and proximity simulation framework built on Isaac Sim and 
 
 *Single-pad preview showing synchronized proximity sensing and 3-axis contact force readout under sliding and torsion. Click to open the video.*
 
-## Simulation Methods
+## V4.2 · Deformable contact
 
-| Method | Force / Response Source |
-| --- | --- |
-| Rigid Multi-Box | Native solver contact forces assigned by collider identity |
-| Spring Balls | Native per-sphere contact forces with axial spring DOFs |
-| Continuum FEM | Volumetric elastomer deformation with surface contact load projection |
-| Hydroelastic | Distributed hydroelastic contact tractions integrated over the array |
-| SDF Contact Patch | Geometric penetration and tangential history readout (plus online rigid-contact SDF for actuators) |
-| Finite-Thickness Elastic | Bottom-clamped linear compliance kernel over finite elastomer thickness |
+[Compare the six methods](https://drgon-li.github.io/TacForge/#deformable) · [Run the examples](benchmark_v4/deformable/README.md) · [Download 200 Hz samples](benchmark_v4/deformable/samples)
 
-## Deformable Object 3-Axis Tactile Previews
+| Sponge · SDF | Hollow rubber duck · Two-body FEM |
+| :---: | :---: |
+| [![Sponge lift and transfer](media/deformable-sponge.jpg)](media/deformable-sponge.mp4) | [![Rubber duck lift and transfer](media/deformable-duck.jpg)](media/deformable-duck.mp4) |
 
-3-axis tactile array responses (`Fu`, `Fv`, `Fn`) across scanned deformable objects under press, diagonal slide, and shear reversal (click any preview to open the video, or compare all six methods on the [interactive website](https://drgon-li.github.io/TacForge/#deformable)):
+Two moving pads grip, lift, translate and release a free object. A single-pad test on a bonded sponge isolates normal loading, shear, twist and tilt. Each pad reports three force components at 80 taxels. The included recordings work without CAD files or a GPU.
 
-| Croissant · CAD-SDF | Hollow Rubber Duck · Hydroelastic | Ginger Root · Elastic Kernel |
-| :---: | :---: | :---: |
-| [<img src="media/deformable-croissant.jpg" width="280" alt="Croissant 3-axis deformable tactile contact preview">](media/deformable-croissant.mp4) | [<img src="media/deformable-duck.jpg" width="280" alt="Hollow rubber duck 3-axis deformable tactile contact preview">](media/deformable-duck.mp4) | [<img src="media/deformable-ginger.jpg" width="280" alt="Ginger root 3-axis deformable tactile contact preview">](media/deformable-ginger.mp4) |
-| [3-axis video](media/deformable-croissant.mp4) | [3-axis video](media/deformable-duck.mp4) | [3-axis video](media/deformable-ginger.mp4) |
+| Method | Deformable-object model | Array readout |
+| --- | --- | --- |
+| Rigid Multi-Box | 80 fixed tiles sampled from the silicone surface | Integrated load on each top face |
+| Spring Balls | Four caps on each spring-loaded slider | Reaction on each group of caps |
+| Two-Body FEM | Deformable pads and object | Contact loads split by material area |
+| Hydroelastic Columns | Pressure on the projected surface with stick-slip friction | Integrated normal and tangential loads |
+| SDF Contact Patch | Signed distance to the pad drives contact forces on the object | Local surface reactions |
+| Finite-Thickness Elastic | Bonded linear layer driven by the SDF trajectory | Estimated backing loads and displacements |
+
+Five methods advance contact dynamics. The elastic kernel reuses the SDF run. For rigid-object and actuator workflows see [Usage](USAGE.md) and [Actuators](ACTUATORS.md).
 
 ## Multi-Actuator Previews
 

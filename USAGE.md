@@ -4,6 +4,10 @@
 
 Back to: [README](README.md) · [Actuator Module](ACTUATORS.md) · [Third-Party Notices](THIRD_PARTY_NOTICES.md)
 
+## V4.2 deformable objects
+
+The [sponge and rubber duck examples](benchmark_v4/deformable/README.md) ship in this repository. Run `python -m benchmark_v4.deformable.samples` to check all signals. The separate attachment below is for V4.1.
+
 ## Working with Universa80 Examples
 
 **Offline viewing**: Extract `TacForge-V4.1-examples.zip` standalone and open `index.html` in a browser. No simulation runtime is required to play the bundled videos.
