@@ -5,7 +5,7 @@
 <title>TacForge · 三维触觉与接近觉</title>
 <link rel="stylesheet" href="overview.css">
 <script defer src="signals/single-l.js"></script><script defer src="overview.js"></script>
-<script defer src="signals/deformable.js"></script><script defer src="compare-reels.js"></script><script defer src="instrument.js"></script>
+<script defer src="compare-reels.js"></script><script defer src="instrument.js"></script>
 </head>
 <body>
 <header><div class="page bar"><div class="brand-row"><a class="wordmark" href="#results"><span aria-hidden="true">▦</span> TacForge</a>
@@ -63,34 +63,31 @@
 </div>
 <div class="lab-controls"><label hidden>仿真方法<select id="force-method"><option value="rigid">刚性多 BOX</option><option value="spring_balls">弹簧小球</option><option value="flex">连续 FEM</option><option value="hydroelastic">水弹性</option><option value="sdf">SDF 接触斑</option><option value="elastic">有限厚度弹性核</option></select></label><label>动作<select id="force-action"><option value="diagonal">平移与反向</option><option value="yaw">原地旋转与反向</option><option value="grasp">双指抓球</option></select></label><label id="pad-label" hidden>指垫<select id="pad-select"><option value="0">左指</option><option value="1">右指</option></select></label><div class="timebar"><button id="force-play" type="button">播放</button><input id="force-time" type="range" min="0" max="0" value="0" aria-label="三维力原始采样帧"><output id="force-clock">—</output></div></div><p class="load-status" id="force-status" role="status"></p></details></section>
 <section id="deformable" class="reel-section" data-reels="deformable">
-<div class="reel-heading"><h2>柔性物体操作与三维力</h2>
+<div class="reel-heading"><h2>柔性物体单指按压与剪切</h2>
 <div class="reel-switch" role="group" aria-label="选择柔性接触仿真方法">
 <button type="button" data-step="-1" aria-label="上一个方法">‹</button>
 <select aria-label="选择柔性接触仿真方法"><option value="sdf">独立 CAD-SDF</option><option value="hydro">水弹性压力柱</option><option value="spring">弹簧小球</option><option value="fem">双体连续 FEM</option><option value="elastic">有限厚度弹性核</option><option value="box">刚性多 BOX</option></select>
 <button type="button" data-step="1" aria-label="下一个方法">›</button></div></div>
-<div class="reel-sub"><p data-description aria-live="polite">硅胶 CAD 距离场直接参与柔性物体接触，积分法向力与摩擦力，并将反力施加到物体上。</p><button class="reel-toggle" type="button">暂停演示</button></div>
-<div class="reel-grid"><a class="reel" data-demo="duck-grasp" data-view="video" data-title="独立 CAD-SDF · 空心橡皮鸭 · 双指取放" href="media/deformable/duck-grasp-sdf.mp4">
-<video muted loop playsinline preload="metadata" src="media/deformable/duck-grasp-sdf.mp4" poster="media/deformable/duck-grasp-sdf.jpg" aria-label="独立 CAD-SDF · 空心橡皮鸭双指抓取、抬升、横移与放回"></video>
-<span>空心橡皮鸭 · 双指取放<i aria-hidden="true">⤢</i></span></a>
-<a class="reel" data-demo="sponge-grasp" data-view="video" data-title="独立 CAD-SDF · 海绵 · 双指取放" href="media/deformable/sponge-grasp-sdf.mp4">
-<video muted loop playsinline preload="metadata" src="media/deformable/sponge-grasp-sdf.mp4" poster="media/deformable/sponge-grasp-sdf.jpg" aria-label="独立 CAD-SDF · 海绵双指抓取、抬升、横移与放回"></video>
-<span>海绵 · 双指取放<i aria-hidden="true">⤢</i></span></a>
-<a class="reel" data-demo="sponge" data-view="video" data-title="独立 CAD-SDF · 海绵 · 单指压入、拖动、扭转与倾斜" href="media/deformable/sponge-sdf.mp4">
-<video muted loop playsinline preload="metadata" src="media/deformable/sponge-sdf.mp4" poster="media/deformable/sponge-sdf.jpg" aria-label="独立 CAD-SDF · 海绵单指复合压入与扭转"></video>
-<span>海绵 · 单指压入、拖动、扭转与倾斜<i aria-hidden="true">⤢</i></span></a>
-<div class="readouts"><div><strong>每指平均法向合力</strong><small>200 Hz</small></div><a data-sample="duck" href="https://raw.githubusercontent.com/Drgon-li/TacForge/main/benchmark_v4/deformable/samples/duck-sdf.npz"><span>橡皮鸭 · 取放</span><svg viewBox="0 0 200 32" preserveAspectRatio="none" aria-hidden="true"><polyline/></svg><b></b><small>NPZ ↓</small></a><a data-sample="sponge" href="https://raw.githubusercontent.com/Drgon-li/TacForge/main/benchmark_v4/deformable/samples/sponge-sdf.npz"><span>海绵 · 取放</span><svg viewBox="0 0 200 32" preserveAspectRatio="none" aria-hidden="true"><polyline/></svg><b></b><small>NPZ ↓</small></a><a data-sample="press" href="https://raw.githubusercontent.com/Drgon-li/TacForge/main/benchmark_v4/deformable/samples/press-sdf.npz"><span>海绵 · 按压</span><svg viewBox="0 0 200 32" preserveAspectRatio="none" aria-hidden="true"><polyline/></svg><b></b><small>NPZ ↓</small></a><p>各行按自身峰值绘制，右侧为峰值。点击下载三维力。</p></div></div>
-<nav class="hand-chapters" aria-label="双指取放分段回放"><strong>双指取放分段</strong>
-<a data-chapter-demo="duck-grasp" data-chapter="0" data-view="video" data-title="空心橡皮鸭 · 夹持与抬升" href="media/deformable/duck-grasp-sdf.mp4#t=0.50,3.30">橡皮鸭 · 夹持与抬升</a>
-<a data-chapter-demo="duck-grasp" data-chapter="1" data-view="video" data-title="空心橡皮鸭 · 横移与放回" href="media/deformable/duck-grasp-sdf.mp4#t=3.30,7.33">橡皮鸭 · 横移与放回</a>
-<a data-chapter-demo="sponge-grasp" data-chapter="0" data-view="video" data-title="海绵 · 夹持与抬升" href="media/deformable/sponge-grasp-sdf.mp4#t=0.50,3.30">海绵 · 夹持与抬升</a>
-<a data-chapter-demo="sponge-grasp" data-chapter="1" data-view="video" data-title="海绵 · 横移与放回" href="media/deformable/sponge-grasp-sdf.mp4#t=3.30,7.33">海绵 · 横移与放回</a></nav>
-<nav class="hand-chapters" aria-label="海绵单指分段回放"><strong>海绵单指分段</strong>
-<a data-chapter-demo="sponge" data-chapter="0" data-view="video" data-title="海绵 · 分级压入" href="media/deformable/sponge-sdf.mp4#t=0.13,1.70">分级压入</a>
-<a data-chapter-demo="sponge" data-chapter="1" data-view="video" data-title="海绵 · 往返拖动" href="media/deformable/sponge-sdf.mp4#t=1.70,2.90">往返拖动</a>
-<a data-chapter-demo="sponge" data-chapter="2" data-view="video" data-title="海绵 · 原地扭转" href="media/deformable/sponge-sdf.mp4#t=2.90,4.37">原地扭转</a>
-<a data-chapter-demo="sponge" data-chapter="3" data-view="video" data-title="海绵 · 倾斜压入" href="media/deformable/sponge-sdf.mp4#t=4.80,6.17">倾斜压入</a>
-<a data-chapter-demo="sponge" data-chapter="4" data-view="video" data-title="海绵 · 重复正压" href="media/deformable/sponge-sdf.mp4#t=6.67,8.33">重复正压</a></nav>
-<p class="reel-key">每指 80 点，橙色表示压缩，白色箭头表示切向力。每条曲线由 200 Hz 采样生成。 <a href="https://github.com/Drgon-li/TacForge/blob/main/benchmark_v4/deformable/README.zh-CN.md">复现与信号检查 ↗</a></p>
+<div class="reel-sub"><p data-description aria-live="polite">观察胶面压入及往返滑动时，接触斑和切向力方向如何变化。</p><button class="reel-toggle" type="button">暂停演示</button></div>
+<div class="reel-grid"><a class="reel" data-demo="sponge" data-view="video" data-title="独立 CAD-SDF · 多孔海绵" href="media/deformable/sponge-sdf.mp4">
+<video muted loop playsinline preload="metadata" src="media/deformable/sponge-sdf.mp4" poster="media/deformable/sponge-sdf.jpg" aria-label="独立 CAD-SDF · 多孔海绵单指复合压入与扭转"></video>
+<span>多孔海绵 · 单指压入、拖动、扭转与倾斜<i aria-hidden="true">⤢</i></span></a>
+<a class="reel" data-demo="croissant" data-view="video" data-title="独立 CAD-SDF · 可颂" href="media/deformable/croissant-sdf.mp4">
+<video muted loop playsinline preload="metadata" src="media/deformable/croissant-sdf.mp4" poster="media/deformable/croissant-sdf.jpg" aria-label="独立 CAD-SDF · 可颂三维触觉接触"></video>
+<span>可颂 · 压入与斜移反向<i aria-hidden="true">⤢</i></span></a>
+<a class="reel" data-demo="duck" data-view="video" data-title="独立 CAD-SDF · 空心橡皮鸭" href="media/deformable/duck-sdf.mp4">
+<video muted loop playsinline preload="metadata" src="media/deformable/duck-sdf.mp4" poster="media/deformable/duck-sdf.jpg" aria-label="独立 CAD-SDF · 空心橡皮鸭三维触觉接触"></video>
+<span>空心橡皮鸭 · 压入与斜移反向<i aria-hidden="true">⤢</i></span></a>
+<a class="reel" data-demo="ginger" data-view="video" data-title="独立 CAD-SDF · 姜根" href="media/deformable/ginger-sdf.mp4">
+<video muted loop playsinline preload="metadata" src="media/deformable/ginger-sdf.mp4" poster="media/deformable/ginger-sdf.jpg" aria-label="独立 CAD-SDF · 姜根三维触觉接触"></video>
+<span>姜根 · 压入与斜移反向<i aria-hidden="true">⤢</i></span></a></div>
+<nav class="hand-chapters" aria-label="海绵单指分段回放"><strong>海绵单指分段回放</strong>
+<a data-chapter="0" data-view="video" data-title="多孔海绵 · 分级压入" href="media/deformable/sponge-sdf.mp4#t=0.13,1.70">分级压入</a>
+<a data-chapter="1" data-view="video" data-title="多孔海绵 · 往返拖动" href="media/deformable/sponge-sdf.mp4#t=1.70,2.90">往返拖动</a>
+<a data-chapter="2" data-view="video" data-title="多孔海绵 · 原地扭转" href="media/deformable/sponge-sdf.mp4#t=2.90,4.37">原地扭转</a>
+<a data-chapter="3" data-view="video" data-title="多孔海绵 · 倾斜压入" href="media/deformable/sponge-sdf.mp4#t=4.80,6.17">倾斜压入</a>
+<a data-chapter="4" data-view="video" data-title="多孔海绵 · 重复正压" href="media/deformable/sponge-sdf.mp4#t=6.67,8.33">重复正压</a></nav>
+<p class="reel-key">每段视频同步展示物体变形、80 点三维力阵列和力信号。橙色表示压缩，白色箭头表示切向力。</p>
 </section>
 <section id="actuator-compare" class="reel-section" data-reels="actuator">
 <div class="reel-heading"><h2>执行器操作效果</h2>

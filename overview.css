@@ -111,15 +111,3 @@
 [data-reels="deformable"] .reel-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
 [data-reels="deformable"] .reel video{aspect-ratio:1200/540;max-height:295px;background:#102a34}
 @media(max-width:760px){[data-reels="deformable"] .reel-grid{grid-template-columns:1fr}[data-reels="deformable"] .reel video{max-height:220px}}
-
-/* V4.2 normal-load traces alongside the matching clips */
-.readouts{display:flex;flex-direction:column;justify-content:space-between;gap:6px;min-width:0;padding:clamp(12px,1.3vw,22px);background:#f1f5f3;border:1px solid #d5dfdc;border-radius:8px;color:#153b3e}
-.readouts>div{display:flex;justify-content:space-between;align-items:center;font-size:clamp(14px,1.2vw,18px)}
-.readouts small{font-size:11px;color:#346661;font-weight:650}
-.readouts a{display:grid;grid-template-columns:8em minmax(0,1fr) 5em auto;align-items:center;gap:10px;font-size:clamp(11px,1vw,14px);border-top:1px solid #d4dfdc;text-decoration:none;color:inherit;padding-top:7px}
-.readouts a:hover,.readouts a:hover small,#deformable .reel-key a{color:#087568;text-decoration:underline}
-.readouts b{font-variant-numeric:tabular-nums;text-align:right}
-.readouts svg{display:block;width:100%;height:clamp(25px,3vw,44px)}
-.readouts polyline{stroke:#087568;stroke-width:1.75;vector-effect:non-scaling-stroke;fill:none}
-.readouts p{font-size:12px;line-height:1.35;color:#465e60;margin:0}
-@media(max-width:980px){.readouts a{gap:4px}.readouts{gap:5px}.readouts p{font-size:11px}}

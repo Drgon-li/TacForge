@@ -25,35 +25,26 @@
     sdf: '根据刚体接触在线估计局部载荷。对照夹持、掌内支撑与捏持抬升中的接触分布。'
   };
   const deformable = EN ? {
-    "sdf": "The silicone CAD distance field drives normal and friction forces directly on the deformable surface.",
-    "hydro": "Pressure columns integrate normal and shear loads over the deformed surface. The outer silicone rim carries a separate load.",
-    "spring": "Four spherical caps share one axial spring per taxel. Each channel reports the combined reaction on its four caps.",
-    "fem": "Both finger pads and the object deform. Contact loads are split across taxel boundaries by material overlap.",
-    "elastic": "A bonded elastic layer transfers the SDF surface loads to the backing. This readout shares the SDF trajectory.",
-    "box": "Each of 80 rigid tiles integrates loads on its top face. Tile heights follow the silicone surface."
-} : {
-    "sdf": "硅胶 CAD 距离场直接参与柔性物体接触，积分法向力与摩擦力，并将反力施加到物体上。",
-    "hydro": "压力柱在变形表面上积分法向力和切向力，感测区外的胶边载荷单独记录。",
-    "spring": "每个触元的四个球冠共用一根轴向弹簧，读出四个球冠的合力。",
-    "fem": "指垫和物体都能变形。接触斑跨过触元边界时，按接触面积分配三维力。",
-    "elastic": "使用 SDF 的同一条运动轨迹，通过底部固定的线弹性层估计传到背板各分区的三维力。",
-    "box": "80 个刚性块按硅胶表面取高，每块顶面独立积分接触载荷。"
-};
+    sdf: 'Follow the contact patch and shear reversal as the silicone surface moves across each object.',
+    hydro: 'Compare the spread of normal load and how tangential forces change direction during sliding.',
+    spring: 'Watch individual groups of spring-loaded caps engage as the contact patch moves.',
+    fem: 'Compare surface deformation and the distribution of force across adjacent taxels.',
+    elastic: 'The elastic kernel estimates how surface loads spread through a bonded layer to its backing.',
+    box: 'Watch the force transfer between rigid tiles as the pad slides and reverses.'
+  } : {
+    sdf: '观察胶面压入及往返滑动时，接触斑和切向力方向如何变化。',
+    hydro: '对比不同曲面上的法向载荷分布，以及拖动反向时的切向力变化。',
+    spring: '观察接触斑移动时，各组弹簧球冠如何依次受力。',
+    fem: '对照表面形变和相邻触元之间的载荷分布。',
+    elastic: '弹性核估计表面载荷穿过底部固定的胶层后，在背板上的分布。',
+    box: '观察指垫滑动和反向时，载荷如何在不同刚性块之间转移。'
+  };
   const labelPause = EN ? 'Pause demos' : '暂停演示';
   const labelPlay = EN ? 'Play demos' : '播放演示';
 
   // Clip times use the first rendered frame in each recorded phase.
   const xhandChapters = {"spring_balls": [[0.2, 1.88], [1.88, 3.08], [3.08, 4.56]], "hydroelastic": [[0.2, 1.88], [1.88, 3.76], [3.76, 5.84]], "sdf": [[0.2, 1.88], [1.88, 3.76], [3.76, 5.84]]};
-  const deformableChapters = {
-    'duck-grasp': [[0.50, 3.30], [3.30, 7.33]],
-    'sponge-grasp': [[0.50, 3.30], [3.30, 7.33]],
-    'sponge': [[0.13, 1.70], [1.70, 2.90], [2.90, 4.37], [4.80, 6.17], [6.67, 8.33]]
-  };
-  const chapterPrefix = EN ? {
-    'sponge': 'Sponge · '
-  } : {
-    'sponge': '海绵 · '
-  };
+  const spongeChapters = [[0.13, 1.70], [1.70, 2.90], [2.90, 4.37], [4.80, 6.17], [6.67, 8.33]];
 
   for (const section of document.querySelectorAll('[data-reels]')) {
     const kind = section.dataset.reels;
@@ -86,15 +77,6 @@
     function showMethod(notify = true) {
       const key = select.value;
       section.querySelector('[data-description]').textContent = descMap[key];
-      if (isDeformable) {
-        section.querySelectorAll('[data-sample]').forEach((row, i) => {
-          const [peak, values] = window.tacforgeLoads[key][i];
-          row.querySelector('b').textContent = peak.toPrecision(3) + ' N';
-          row.querySelector('polyline').setAttribute('points', values.map((v, j) =>
-            (200 * j / (values.length - 1)).toFixed(2) + ',' + (30 - 0.028 * v).toFixed(2)).join(' '));
-          row.href = 'https://raw.githubusercontent.com/Drgon-li/TacForge/main/benchmark_v4/deformable/samples/' + row.dataset.sample + '-' + key + '.npz';
-        });
-      }
       for (const card of cards) {
         const path = isDeformable
           ? ('media/deformable/' + card.dataset.demo + '-' + key)
@@ -111,10 +93,9 @@
       for (const link of section.querySelectorAll('[data-chapter]')) {
         const idx = Number(link.dataset.chapter);
         if (isDeformable) {
-          const demo = link.dataset.chapterDemo || 'sponge';
-          const [start, end] = deformableChapters[demo][idx];
-          link.href = 'media/deformable/' + demo + '-' + key + '.mp4#t=' + start + ',' + end;
-          link.dataset.title = (chapterPrefix[demo] || '') + select.selectedOptions[0].text + ' · ' + link.textContent;
+          const [start, end] = spongeChapters[idx];
+          link.href = 'media/deformable/sponge-' + key + '.mp4#t=' + start + ',' + end;
+          link.dataset.title = (EN ? 'Porous Sponge · ' : '多孔海绵 · ') + select.selectedOptions[0].text + ' · ' + link.textContent;
         } else {
           const [start, end] = xhandChapters[key][idx];
           link.href = 'media/visual/xhand1-' + key + '.mp4#t=' + start + ',' + end;
