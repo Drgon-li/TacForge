@@ -29,7 +29,7 @@
     sdf: '根据刚体接触在线估计局部载荷。对照夹持、掌内支撑与捏持抬升中的接触分布。'
   };
   const deformable = EN ? {
-    object: 'A sponge presses against a fixed pad and reverses direction. The two maps show normal load and shear on the 80 taxels.',
+    object: 'Watch the 80 taxels as the pad presses, slides and reverses. Compare the surface load with the load transmitted through the compliant layer to the backing.',
     sdf: 'Signed distance to the silicone surface and tangential contact history determine the force. Watch the shear reverse as the pad slides back.',
     hydro: 'Pressure columns integrate normal load and friction over the patch. Compare the spread of pressure and the reversal of shear.',
     spring: 'Watch individual groups of spring-loaded caps engage as the contact patch moves.',
@@ -37,7 +37,7 @@
     elastic: 'The elastic kernel estimates how surface loads spread through a bonded layer to its backing.',
     box: 'Watch the force transfer between rigid tiles as the pad slides and reverses.'
   } : {
-    object: '海绵在固定的单指垫上受压、滑动并反向。对照 80 个触元的法向载荷和切向力，观察反向时接触斑如何变化。',
+    object: '观察单指按压、滑动和反向时的 80 点三维力。右上角对照表面与背板的法向载荷，显示接触斑经过胶层后的变化。',
     sdf: '由硅胶表面的有符号距离和切向接触历史计算三维力。观察滑动反向时接触斑和剪切方向的变化。',
     hydro: '压力柱模型在接触区积分压力和黏滑摩擦力。观察不同曲面上的法向载荷分布和切向力反向。',
     spring: '观察接触斑移动时，各组弹簧球冠如何依次受力。',
@@ -72,7 +72,7 @@
         videos.forEach(video => video.pause());
         return;
       }
-      Promise.allSettled(videos.filter(video => video.closest('.reel')?.style.display !== 'none').map(video => video.play())).then(results => {
+      Promise.allSettled(videos.map(video => video.play())).then(results => {
         if (generation === current && results.some(result => result.status === 'rejected')) {
           enabled = false;
           syncPlayback();
@@ -127,8 +127,11 @@
 
     const legend = section.querySelector('.reel-key');
     const originalLegend = legend.textContent;
-    const spongeTitle = isDeformable && cards[0].querySelector('span').firstChild;
-    const originalSpongeTitle = spongeTitle && spongeTitle.textContent;
+    if (isDeformable) {
+      const requested = new URLSearchParams(location.search).get('deformable');
+      if ([...select.options].some(option => option.value === requested)) select.value = requested;
+    }
+
     function showMethod(notify = true) {
       const key = select.value;
       section.querySelector('[data-description]').textContent = descMap[key];
@@ -136,30 +139,19 @@
         objectView(key === 'object');
         if (key === 'object') { syncPlayback(); return; }
       }
-      const spongeOnly = isDeformable && key === 'object';
+      const clipKey = isDeformable && key === 'object' ? 'object-press' : key;
       if (isDeformable) {
-        const grid = section.querySelector('.reel-grid');
-        grid.style.gridTemplateColumns = spongeOnly ? 'minmax(0, 780px)' : '';
-        grid.style.justifyContent = spongeOnly ? 'center' : '';
-        section.querySelector('.hand-chapters').style.display = spongeOnly ? 'none' : '';
-        spongeTitle.textContent = spongeOnly
-          ? (EN ? 'Sponge · Press and slide reversal' : '海绵 · 压入与滑动反向')
-          : originalSpongeTitle;
-      }
-      if (isSensor || isDeformable) {
+        legend.textContent = key !== 'object' ? originalLegend : (EN
+          ? 'Orange shows compression. White arrows show shear. Each clip uses fixed scales. The sponge uses recorded contact loads. The other three use contact forces reconstructed from recorded surface motion. All four use the same layer stiffness (1×).'
+          : '橙色表示压缩，白色箭头表示切向力，每段量程固定。海绵使用记录的接触载荷，可颂、空心鸭和姜根根据原始表面运动重建接触力。四组共用 1× 横向刚度。');
+      } else if (isSensor) {
         legend.textContent = key === 'object'
           ? (EN ? 'Single pad · Orange shows compression. White arrows show shear. Fixed scales of 23 mN and 11 mN per taxel. Playback at 0.2×.' : '单指画面中，橙色表示压缩，白色箭头表示切向力。每个触元的法向和切向量程分别为 23 mN 和 11 mN，按 0.2 倍速回放。')
           : originalLegend;
       }
       for (const card of cards) {
-        if (spongeOnly && card.dataset.demo !== 'sponge') {
-          card.style.display = 'none';
-          card.querySelector('video').pause();
-          continue;
-        }
-        card.style.display = '';
         const path = isDeformable
-          ? ('media/deformable/' + card.dataset.demo + '-' + key)
+          ? ('media/deformable/' + card.dataset.demo + '-' + clipKey)
           : ('media/visual/' + (isSensor ? key + '-' + card.dataset.demo : card.dataset.demo + '-' + key));
         const video = card.querySelector('video');
         const title = select.selectedOptions[0].text + ' · ' + card.querySelector('span').firstChild.textContent;
@@ -171,11 +163,10 @@
         video.src = card.href;
       }
       for (const link of section.querySelectorAll('[data-chapter]')) {
-        if (spongeOnly) continue;
         const idx = Number(link.dataset.chapter);
         if (isDeformable) {
           const [start, end] = spongeChapters[idx];
-          link.href = 'media/deformable/sponge-' + key + '.mp4#t=' + start + ',' + end;
+          link.href = 'media/deformable/sponge-' + clipKey + '.mp4#t=' + start + ',' + end;
           link.dataset.title = (EN ? 'Porous Sponge · ' : '多孔海绵 · ') + select.selectedOptions[0].text + ' · ' + link.textContent;
         } else {
           const [start, end] = xhandChapters[key][idx];
