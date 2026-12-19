@@ -28,7 +28,7 @@ class Recorder:
     def __init__(self, output_root, plan, backend):
         output_root = Path(output_root).resolve()
         if not output_root.is_relative_to(PROJECT / "outputs"):
-            raise ValueError("Development runs must be under remote project outputs")
+            raise ValueError("Output directory must be under the project outputs directory")
         self.id = uuid.uuid4().hex
         self.final = output_root / self.id
         self.path = output_root / (".partial-" + self.id)
@@ -40,8 +40,8 @@ class Recorder:
             except importlib.metadata.PackageNotFoundError:versions[name]=None
         self.meta = {"schema_version": "isaac-tacforge-native-1", "recording_state_snapshot_policy":"independent-copy-v2", "run_uuid": self.id,
                      "plan": plan, "backend": backend, "source_sha256": self.source,
-                     "environment":{"python":sys.version,"platform":platform.platform(),"packages":versions},
-                     "physics_acceptance": "PENDING_REVIEW", "formal_collection": False, "training_started": False}
+                     "environment":{"python":sys.version,"platform":platform.system(),"packages":versions},
+                     "physics_acceptance": "unverified"}
         json_write(self.path / "run.json", self.meta)
 
     def finish(self, arrays, index, result, scene):
@@ -56,7 +56,7 @@ class Recorder:
         json_write(self.path / "result.json", result)
         hashes = {p.name: sha(p) for p in sorted(self.path.iterdir()) if p.is_file()}
         json_write(self.path / "hashes.json", hashes)
-        json_write(self.path / "COMPLETE.json", {"run_uuid": self.id, "execution_complete": True, "physics_acceptance": "PENDING_REVIEW"})
+        json_write(self.path / "COMPLETE.json", {"run_uuid": self.id, "execution_complete": True, "physics_acceptance": "unverified"})
         if self.final.exists(): raise FileExistsError(self.final)
         os.rename(self.path, self.final)
         return self.final

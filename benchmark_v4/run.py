@@ -1,4 +1,4 @@
-"""Explicit single-episode V4 development commands; no bulk collection queue."""
+"""Single-episode tactile simulation commands."""
 import argparse, importlib.metadata, json, os, subprocess, sys, uuid
 from pathlib import Path
 from benchmark_v4.paths import ROOT, ISAAC_PROJECT, ISAAC_RUNTIME, configure_isaac, owned_output
@@ -15,7 +15,7 @@ def require_idle_gpu(allow_shared=False, minimum_free_mb=8192):
             raise RuntimeError('GPU has an existing compute owner; no V4 simulation was started')
         free = int(subprocess.check_output(['nvidia-smi','--query-gpu=memory.free','--format=csv,noheader,nounits'],text=True).strip())
         if free < minimum_free_mb:
-            raise RuntimeError(f'User-authorized shared GPU has only {free} MiB free; requires {minimum_free_mb} MiB')
+            raise RuntimeError(f'GPU has only {free} MiB free; requires {minimum_free_mb} MiB')
 
 def doctor():
     from benchmark_v4.data.sensor_asset import cad_status
@@ -29,7 +29,7 @@ def doctor():
     critical = [ROOT / 'assets/universa' / name for name in ('sensor.json','housing.stl','silicone.stl')]
     critical += [ISAAC_RUNTIME / 'isaac_tacforge/config.py', ISAAC_PROJECT / 'fem_pad/solver.py']
     layout = canonical_layout(taxel_uv_m())
-    return dict(workspace=str(ROOT), default_sensor=DEFAULT_SENSOR, packages=packages, layout={k: layout[k] for k in ('width', 'height', 'holes', 'layout_id', 'channels', 'sensor_id')}, cad=cad_status(sensor_definition()), files_present={str(p.relative_to(ROOT)): p.is_file() for p in critical}, physical_simulation_started=False, status='Runtime inventory for the selected Python environment')
+    return dict(workspace=ROOT.name, default_sensor=DEFAULT_SENSOR, packages=packages, layout={k: layout[k] for k in ('width', 'height', 'holes', 'layout_id', 'channels', 'sensor_id')}, cad=cad_status(sensor_definition()), files_present={str(p.relative_to(ROOT)): p.is_file() for p in critical}, physical_simulation_started=False, status='Runtime inventory for the selected Python environment')
 
 def capture(args):
     from benchmark_v4.data.sensor_asset import cad_status

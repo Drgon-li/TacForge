@@ -27,4 +27,8 @@ The simulation uses separately installed [Isaac Sim](https://github.com/isaac-si
 
 ## Actuators, fingertips, and hardware demonstrations
 
-Hardware names and designs for M3025, XHAND1, LEAP Hand and XELA uSkin, Tesollo DG-5F and DEX-01, O10, OP3, DIGIT, DP-S2015 and the RM75 arm shown in Fig. 5 belong to their respective owners. The actuator module includes simulation adapters, local asset manifests and rendered demonstrations. Supply the original robot descriptions and geometry separately under the applicable terms. See the [actuator registry](benchmark_v4/configs/actuator_registry.json) and [usage guide](ACTUATORS.md).
+Hardware names and designs for M3025, XHAND1, LEAP Hand and XELA uSkin, Tesollo DG-5F and DEX-01, O10, OP3, DIGIT, DP-S2015 and the RM75 arm belong to their respective owners. The actuator module includes simulation adapters, local asset manifests and rendered demonstrations. Supply the original robot descriptions and geometry separately under the applicable terms. See the [actuator registry](benchmark_v4/configs/actuator_registry.json) and [usage guide](ACTUATORS.md).
+
+## V4.2 actuator recordings
+
+The [interaction module](benchmark_v4/interaction) includes three-axis simulation recordings of a sponge and a hollow duck. The compact arrays contain channel identifiers and simulated loads. Manufacturer meshes, robot descriptions, linkage code and derived device caches are excluded. The [actuator guide](ACTUATORS.md) lists the inputs needed to rerun contact. Asset preparation may use separately installed [Open3D](https://www.open3d.org/) or [trimesh](https://trimesh.org/).

@@ -30,7 +30,7 @@ def load_frame(raw, time_s):
         frame = {name: states[name][i] for name in (
             'time_s', 'full_qpos', 'full_qvel', 'qfrc_applied', 'qfrc_constraint',
             'qacc', 'dynamics_residual', 'solver_niter')}
-        # Historical raw samples do not carry the preceding physics step's
+        # Raw state samples omit the preceding physics step's
         # warm-start state. Reuse the preceding sampled acceleration as a seed.
         frame['warm_seed'] = states['qacc'][i - 1]
     return config, frame, {name: manifest[name] for name in names}

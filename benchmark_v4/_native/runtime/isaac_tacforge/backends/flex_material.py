@@ -1,5 +1,5 @@
-"""Owned configurable continuation of frozen finite-bond pad attachment.
-No vendor source modification. Same tet construction, rest geometry and mass rule.
+"""Configurable finite-bond pad attachment.
+The pad uses a tetrahedral rest mesh with lumped mass.
 """
 import numpy as np
 import warp as wp

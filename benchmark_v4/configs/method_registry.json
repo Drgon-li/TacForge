@@ -1,5 +1,5 @@
 {
-  "version": "4.1",
+  "version": "4.2",
   "default_sensor": "universa80",
   "methods": {
     "isaac_rigid": {
@@ -43,7 +43,7 @@
       "vector_output": "native contact force on sensor [N]"
     },
     "isaac_sdf": {
-      "name": "SDF 局部响应",
+      "name": "SDF 接触斑",
       "kind": "observation",
       "backend": "recorded Isaac spring parent geometry",
       "response": "geometric depth plus local penalty law",
@@ -59,6 +59,16 @@
       "response": "frozen bottom-clamped normal compliance operator",
       "normal": "estimated normal displacement m",
       "array_readout": "four inherited mappings / applicable continuum operators",
+      "coupling_mode": "observation_only",
+      "vector_output": "estimated force on sensor [N]"
+    },
+    "isaac_object": {
+      "name": "物体中心",
+      "kind": "observation",
+      "backend": "Newton deformable contact records",
+      "response": "Reconstruct the reaction from object contact loads and application points, then propagate it through the pad.",
+      "normal": "estimated normal force on the sensor [N]",
+      "array_readout": "Local U, V, N per sensing site. Housing and rim forces are separate.",
       "coupling_mode": "observation_only",
       "vector_output": "estimated force on sensor [N]"
     }
@@ -80,5 +90,46 @@
     "cnn_input_hz": 100,
     "cnn_frames": 20,
     "span_s": 0.19
+  },
+  "interfaces": {
+    "benchmark_v4.run": {
+      "scope": "Universa80 probe fixtures. The backend and coupling fields of the first six methods describe this interface. Only dynamics methods support capture.",
+      "capture": [
+        "isaac_rigid",
+        "isaac_spring_balls",
+        "isaac_flex",
+        "isaac_hydroelastic"
+      ],
+      "observe": [
+        "isaac_sdf",
+        "isaac_elastic"
+      ]
+    },
+    "benchmark_v4.deformable": {
+      "scope": "Universa80 with deformable objects. The SDF surface traction advances the material. The elastic kernel reuses SDF loads.",
+      "methods": {
+        "box": "isaac_rigid",
+        "spring": "isaac_spring_balls",
+        "sdf": "isaac_sdf",
+        "hydro": "isaac_hydroelastic",
+        "fem": "isaac_flex",
+        "elastic": "isaac_elastic"
+      },
+      "derived_from": {
+        "elastic": "sdf"
+      }
+    },
+    "benchmark_v4.interaction": {
+      "scope": "Deformable grasps. Each actuator uses its own layout. Object-centric is a readout of the SDF contact record.",
+      "methods": {
+        "spring": "isaac_spring_balls",
+        "hydro": "isaac_hydroelastic",
+        "sdf": "isaac_sdf",
+        "object": "isaac_object"
+      },
+      "derived_from": {
+        "object": "sdf"
+      }
+    }
   }
 }

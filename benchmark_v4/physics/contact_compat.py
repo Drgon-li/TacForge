@@ -1,10 +1,9 @@
-"""Isolated, source-locked MJWarp shallow-contact compatibility experiment.
+"""MJWarp adapter for shallow contacts.
 
 Does not edit the installed package. The EPA face rejection compares a squared
 distance in m^2. The pinned upstream 1e-10 threshold excludes faces within 10 um
 of the origin. This adapter uses 1e-16 m^2 (10 nm), for millimetre tactile scenes.
-Admission requires frozen-pose and dynamic comparisons; this is not a library
-upgrade and does not alter CCD tolerance, friction, or constraint equations.
+CCD tolerance, friction and constraint equations remain unchanged.
 """
 import hashlib
 import importlib.abc
@@ -44,6 +43,6 @@ def install(root):
     sys.meta_path.insert(0, Finder())
     import warp as wp
     wp.config.kernel_cache_dir = str(folder / 'warp_cache')
-    receipt = dict(module=TARGET, installed_source=str(source), source_sha256=SOURCE_SHA256, loaded_source=str(patched), patched_sha256=digest, parameter='EPA initial face squared-distance floor', unit='m^2', old=1e-10, new=1e-16, installed_environment_modified=False)
+    receipt = dict(module=TARGET, installed_source=source.name, source_sha256=SOURCE_SHA256, loaded_source=patched.name, patched_sha256=digest, parameter='EPA initial face squared-distance floor', unit='m^2', old=1e-10, new=1e-16, installed_environment_modified=False)
     (folder / 'compatibility.json').write_text(json.dumps(receipt, indent=2))
     return receipt

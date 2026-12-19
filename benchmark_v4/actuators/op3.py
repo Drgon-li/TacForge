@@ -75,14 +75,11 @@ def _make_user_output_recorder(record_mod):
                 "backend": backend,
                 "source_sha256": self.source,
                 "environment": {
-                    "hostname": platform.node(),
                     "python": sys.version,
-                    "platform": platform.platform(),
+                    "platform": platform.system(),
                     "packages": versions,
                 },
-                "physics_acceptance": "PENDING_REVIEW",
-                "formal_collection": False,
-                "training_started": False,
+                "physics_acceptance": "unverified",
             }
             record_mod.json_write(self.path / "run.json", self.meta)
 

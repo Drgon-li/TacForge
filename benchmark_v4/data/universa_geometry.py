@@ -107,7 +107,7 @@ def volume_mesh(spacing_m=.0005, layers=6):
 
 @lru_cache(maxsize=2)
 def checkerboard_mesh(spacing_m=.001,layers=6,diagnostic_only=False):
-    """V3's alternating five-tet cells on the SAME Universa CAD node set.
+    """Alternating five-tet cells on the Universa CAD node set.
 
     The few three-corner perimeter cells use conforming prism caps. No missing
     CAD node is filled in. This is a distinct spatial discretization candidate,
@@ -155,7 +155,7 @@ def checkerboard_mesh(spacing_m=.001,layers=6,diagnostic_only=False):
     reference_D=np.stack([flat[tet[:,j]]-flat[tet[:,0]] for j in (1,2,3)],axis=2)
     folded=int((np.linalg.det(reference_D)<0).sum())
     if folded and not diagnostic_only:
-        raise ValueError(f'V3 checkerboard topology folds {folded} cells on warped CAD; cannot repair by swapping tet indices')
+        raise ValueError(f'Checkerboard topology folds {folded} cells on warped CAD; cannot repair by swapping tet indices')
     faces=np.sort(tet[:,face_pattern].reshape(-1,3),axis=1)
     unique,count=np.unique(faces,axis=0,return_counts=True)
     if count.max()!=2:raise ValueError('Nonmanifold checkerboard volume')
@@ -170,4 +170,4 @@ def checkerboard_mesh(spacing_m=.001,layers=6,diagnostic_only=False):
         surface_centroid_error_max_m=float(abs(error).max()),surface_centroid_error_rms_m=float(np.sqrt(np.mean(error**2))),
         topology='alternating five-tet hexes with conforming three-tet CAD perimeter caps',full_hexes=full,perimeter_prisms=caps,
         folded_relative_to_column_reference=folded,mechanical_use_allowed=folded==0,
-        representation=base['representation']+'; independent V3-style checkerboard topology on unchanged CAD nodes')
+        representation=base['representation']+'; checkerboard topology on CAD nodes')

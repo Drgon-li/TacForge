@@ -4,8 +4,7 @@ The stock 1.2.1 hydro test explicitly includes effective-mass scaling. Here
 normal D=h²K+hC and aref=(-K*g-(hK+C)*v)/D implement implicit Kelvin
 contact F=-K*g_next-C*v_next, so the static law is F=-K*penetration and K stays in
 N/m across different objects/fixtures. This changes the physical solve; it
-never rescales measured forces or adds helper forces. This diagnostic compares preservation of the stock tangential velocity target
-against the prior inverse scaling of that target. Exactly one integration advances time.
+never rescales measured forces or adds helper forces. Tangential modes control the velocity target within one integration step.
 """
 import importlib,hashlib
 import warp as wp

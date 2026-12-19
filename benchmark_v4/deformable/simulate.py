@@ -16,7 +16,7 @@ METHODS = ["sdf", "spring", "hydro", "box", "fem"]
 
 
 def contact_sampling(args):
-    """Keep explicit historical settings replayable, including the original FEM protocol."""
+    """Choose viscosity and area integration for the specified FEM pitch."""
     if getattr(args, "pad_area", None) is None:
         args.pad_area = args.method == "fem" and args.pitch is None
     if getattr(args, "pad_beta_us", None) is None:
@@ -554,13 +554,13 @@ if __name__ == "__main__":
     p.add_argument(
         "--pad-beta-us",
         type=float,
-        help="FEM stiffness-proportional viscosity (us). Defaults to 1 with default FEM pitch, 0 with explicit legacy pitch.",
+        help="FEM stiffness-proportional viscosity (us). Defaults to 1 with default FEM pitch, 0 with an explicit pitch.",
     )
     p.add_argument(
         "--pad-area",
         action=argparse.BooleanOptionalAction,
         default=None,
-        help="Split FEM loads at internal taxel edges by material overlap. Enabled with the default FEM pitch. Explicit pitches preserve legacy centroid assignment unless --pad-area is set.",
+        help="Split FEM loads at internal taxel edges by material overlap. Enabled with the default FEM pitch. Explicit pitches use centroid assignment unless --pad-area is set.",
     )
     p.add_argument("--sweeps", type=int)
     p.add_argument("--yaw", type=float, default=0.0)

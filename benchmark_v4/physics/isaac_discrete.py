@@ -1,5 +1,5 @@
-"""Owned Stage-1 canonical fixture. Copied stable builder; zero gravity, explicit geometry,
-three finite driven translation DOFs. Inherited solver/material modules are source-hashed.
+"""Newton fixture with zero gravity, explicit geometry and
+three finite driven translation DOFs. Solver and material hashes identify the implementation.
 No source-file mutation and no prescribed body-pose writes during stepping.
 """
 import importlib

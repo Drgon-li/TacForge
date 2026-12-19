@@ -2,7 +2,7 @@
 
 Cross-product rotation preserves the axial component for a pure yaw even when
 float32 q has a small norm error. No stiffness, damping, friction or area change.
-Only opt-in diagnostic use until full validation. Frozen sources stay untouched.
+Use for numerical diagnostics only.
 """
 import types
 import warp as wp

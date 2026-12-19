@@ -58,7 +58,7 @@ def sensor_config(name, method, rigid_grid=(1, 1)):
                 "k_n_m": 350., "c_ns_m": .67, "travel_range_m": [-.0008, .00005], "spring_target_m": 0.,
                 "rotational_inertia_kg_m2": .4*.0002*.00075**2,
                 "inertia_policy": "restore authored positive sphere tensor before solver construction; no state projection",
-                "profile": "declared-sdk-initial-v2; not yet certified checkpoint collector equivalence"}
+                "profile": "axial spring with passive travel limits"}
             common["readout"] = {"law": "exact per-ball collider identity sum", "channel_count": li["count"]}
         else:
             common["hydroelastic"] = {"kh_n_m3": 1e10, "collision_gap_m":0.,"effective_pressure_viscosity_n_s_m3":1e6,"normal_law":"owned physical-compliance adapter; no effective-mass normalization of measured forces", "sdf_resolution": None, "sdf_target_voxel_size_m":.0001,"sdf_narrow_band_m":[-.002,.002],"reduce_contacts": True,"anchor_contact":True,"moment_matching":True,"pre_prune_contacts":False,"surface_acquisition_hz":200,
@@ -72,7 +72,7 @@ def scenario_plan(scenario, method, shape="box", rigid_grid=(1, 1), depth_m=.000
     if scenario not in SCENARIOS or shape not in SHAPES:
         raise ValueError("Unknown scenario/shape")
     if not 0 < depth_m <= .0002 or len(offset_uv_m) != 2 or not np.isfinite(offset_uv_m).all():
-        raise ValueError("Initial development depth must be in (0,0.2] mm and offsets finite")
+        raise ValueError("Depth must be in (0, 0.2] mm and offsets must be finite")
     name = "array80"
     config = sensor_config(name, method, rigid_grid)
     protocol = {"scenario": scenario, "shape": shape, "depth_m": depth_m, "offset_uv_m": list(offset_uv_m),

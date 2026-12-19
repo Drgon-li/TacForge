@@ -1,4 +1,4 @@
-"""Stage-one-only, deterministic scenario groups; no formal collection entry."""
+"""Deterministic indentation and translation scenarios."""
 from dataclasses import dataclass, asdict
 import numpy as np
 
@@ -22,7 +22,7 @@ class Scenario:
     split: str = 'train'
 
     def metadata(self):
-        return dict(asdict(self), stage='pilot', native_hz=200, physics_dt_s=0.0001, geometry_instance_id=self.id, scenario_group=self.id)
+        return dict(asdict(self), native_hz=200, physics_dt_s=0.0001, geometry_instance_id=self.id, scenario_group=self.id)
 
 def pilot():
     out = []

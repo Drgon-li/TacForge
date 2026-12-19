@@ -1,4 +1,4 @@
-"""B1/D1 extension preserving each accepted method's native mechanics.
+"""Force and slip measurements using the native contact mechanics.
 
 The fixture has four controlled DOFs; spring DOFs and their actuators remain
 native. Force balance uses full-system mass rows, not indenter mass alone.

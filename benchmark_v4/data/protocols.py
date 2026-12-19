@@ -1,4 +1,4 @@
-"""Approved data menu; executable segment-one cases, not a collection queue."""
+"""Force-controlled and sliding contact protocols."""
 from dataclasses import asdict, dataclass
 import numpy as np
 from benchmark_v4.data.pilot import Scenario, smooth
@@ -23,7 +23,7 @@ class Case(Scenario):
         data = asdict(self)
         if self.approach_force_limit_N is None:
             data.pop('approach_force_limit_N')
-        return dict(data, stage='phase2_segment1', native_hz=200, geometry_instance_id=self.id, scenario_group=self.id)
+        return dict(data, native_hz=200, geometry_instance_id=self.id, scenario_group=self.id)
 
 def drive(s, t, q, v, release_q=None):
     """Explicit generalized-force PD fixture. No state/velocity writes.

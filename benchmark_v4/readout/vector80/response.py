@@ -19,7 +19,7 @@ def tool_twist(state, scene):
     body = scene['indenter_body']
     if 'body_qd' in state:
         return state['body_qd'][:,body]
-    # The archived B1/D1 guide uses three world-aligned slides and one yaw.
+    # The force-controlled fixture uses three world-aligned slides and one yaw.
     velocity = state['qvel']
     pose = state['body_q'][:,body]
     if velocity.ndim!=2 or velocity.shape[1]!=4 or not np.allclose(pose[:,3:5],0,atol=1e-12):
@@ -130,7 +130,7 @@ def estimate_blocks(method, raw, t, ref, blocks, *, modulus_scale=1., contact_cl
     pose = st['body_q'][:,scene['indenter_body']]
     speed = tool_twist(st,scene)
     np.testing.assert_array_equal(t,st['time_s'])
-    # All approved fixtures have translation and at most yaw. A CAD point
+    # These fixtures have translation and at most yaw. A CAD point
     # and its axis-projected tool witness have identical tangential spin speed.
     if np.max(np.abs(speed[:,3:5]))>1e-8:
         raise ValueError('Roll/pitch needs the actual tool witness point per query')

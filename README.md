@@ -1,65 +1,66 @@
-# TacForge
+# TacForge · V4.2
 
-**English** | [简体中文](README.zh-CN.md)
+**English** · [简体中文](README.zh-CN.md)　｜　[Interactive demo](https://drgon-li.github.io/TacForge/) · [Paper](https://arxiv.org/abs/2612.16464) · [Setup](USAGE.md) · [Actuators](ACTUATORS.md)
 
-TacForge is a tactile and proximity simulation framework built on Isaac Sim and Newton. It provides 3-axis tactile array readout and outward-normal proximity sensing across single tactile pads, two-finger grippers, and dexterous hands.
+TacForge simulates touch and proximity with Isaac Sim and Newton. V4.2 records two tangential force components and one normal component per taxel on deformable objects. The sponge shows broad compression. The hollow rubber duck shows how loads shift over curved surfaces during a grasp.
 
-[Interactive Website](https://drgon-li.github.io/TacForge/) · [Paper (arXiv)](https://arxiv.org/abs/2612.16464) · [Usage & Reproduction](USAGE.md) · [Actuator Module](ACTUATORS.md) · [Third-Party Notices](THIRD_PARTY_NOTICES.md)
+## Seven tactile simulation methods
 
-<a href="media/single-l.mp4"><img src="media/single-l.gif" width="600" alt="Single-pad tactile and proximity simulation preview"></a>
-
-*Single-pad preview showing synchronized proximity sensing and 3-axis contact force readout under sliding and torsion. Click to open the video.*
-
-## V4.2 · Deformable contact
-
-[Compare the six methods](https://drgon-li.github.io/TacForge/#deformable) · [Run the examples](benchmark_v4/deformable/README.md) · [Download 200 Hz samples](benchmark_v4/deformable/samples)
-
-Click a preview to see how object deformation and 80-taxel force patterns change during pressing and shear. The sponge also shows twisting and tilted contact.
-
-| Sponge · Two-body FEM | Croissant · CAD-SDF |
+| Sponge · Continuum FEM | Hollow duck · Hydroelastic |
 | :---: | :---: |
-| [![Sponge · Two-body FEM](media/deformable-sponge.jpg)](media/deformable-sponge.mp4) | [![Croissant · CAD-SDF](media/deformable-croissant.jpg)](media/deformable-croissant.mp4) |
+| [![Sponge contact](media/deformable-sponge.jpg)](media/deformable-sponge.mp4) | [![Duck contact](media/deformable-duck.jpg)](media/deformable-duck.mp4) |
 
-| Hollow rubber duck · Hydroelastic | Ginger root · Elastic kernel |
-| :---: | :---: |
-| [![Hollow rubber duck · Hydroelastic](media/deformable-duck.jpg)](media/deformable-duck.mp4) | [![Ginger root · Elastic kernel](media/deformable-ginger.jpg)](media/deformable-ginger.mp4) |
+Each of the 80 Universa80 taxels reports two tangential components and one normal component. During a reversal, first look for taxels that remain compressed, then watch when their shear arrows change direction.
 
-These four clips illustrate single-pad contact. The runnable V4.2 examples and recordings cover the sponge and hollow duck.
-
-| Method | Deformable-object model | Array readout |
+| Method | How it computes three-axis force | What to watch |
 | --- | --- | --- |
-| Rigid Multi-Box | 80 fixed tiles sampled from the silicone surface | Integrated load on each top face |
-| Spring Balls | Four caps on each spring-loaded slider | Reaction on each group of caps |
-| Two-Body FEM | Deformable pads and object | Contact loads split by material area |
-| Hydroelastic Columns | Pressure on the projected surface with stick-slip friction | Integrated normal and tangential loads |
-| SDF Contact Patch | Signed distance to the pad drives contact forces on the object | Local surface reactions |
-| Finite-Thickness Elastic | Bonded linear layer driven by the SDF trajectory | Estimated backing loads and displacements |
+| Rigid Multi-Box | Integrates contact forces on the exposed faces of 80 rigid tiles. | Load transfer as the contact patch crosses tile boundaries. |
+| Spring Balls | Sums reactions on four spherical caps per spring-loaded slider. | Which taxels engage as a narrow feature crosses the caps and gaps. |
+| Continuum FEM | Solves deformation on a tetrahedral mesh and distributes loads by material contact area. Deformable scenes also solve the object mesh. | How the contact patch spreads as the pad and object compress each other. |
+| Hydroelastic | Integrates distributed pressure and stick-slip friction over the patch. Deformable scenes use pressure columns. | Changes in pressure and shear as a curved surface presses and turns. |
+| SDF Contact Patch | Estimates penetration from signed distance and computes friction from tangential contact history. | Local shear during sticking, sliding and reversal. |
+| Finite-Thickness Elastic Kernel | Applies SDF loads to a compliant layer model to estimate reactions at the fixed backing. | How a given surface load spreads to nearby taxels. |
+| Object-centric | Reconstructs pad reactions from contact forces on the object and their locations. A compliant layer distributes them across taxels. | How the object load divides between the sensing region and the housing. |
 
-Five methods advance contact dynamics. The elastic kernel reuses the SDF run. For rigid-object and actuator workflows see [Usage](USAGE.md) and [Actuators](ACTUATORS.md).
+[Compare methods](https://drgon-li.github.io/TacForge/#methods) · [Object-centric single-pad demos](https://drgon-li.github.io/TacForge/?deformable=object#deformable) · [Reproduce and inspect the signals](benchmark_v4/deformable/README.md)
 
-## Multi-Actuator Previews
+In the deformable examples, the first five methods each advance the dynamics. The elastic kernel reuses the SDF trajectory. The Object-centric actuator examples use SDF contact records and the reference lateral stiffness (1×). Both readouts estimate local taxel forces. Each clip has a fixed scale of its own. For quantitative comparisons, use the arrays in newtons under matched conditions.
 
-TacForge includes modular adapters for articulated grippers, dexterous hands, and standalone fingertips (see [ACTUATORS.md](ACTUATORS.md)):
+Choose **Object-centric** in the [interactive demo](https://drgon-li.github.io/TacForge/#results) and select a taxel beneath the sponge to follow the three force components through a reversal. This recording has no proximity channel, so the left map shows shear magnitude.
 
-- **M3025** (2-finger gripper): [Preview video](media/m3025-spring_balls.mp4)
-- **LEAP + uSkin** (dexterous hand): [Preview video](media/leap-hydroelastic.mp4)
-- **XHAND1** (5-finger hand): [Preview video](media/xhand1-hydroelastic.mp4)
+**Reading the examples**　All [18 deformable contact recordings](benchmark_v4/deformable/samples/checks.json) passed motion and force-balance checks. The full-trajectory signal stability check passed for 4 of 6 sponge presses, 4 of 6 sponge grasps and 0 of 6 hollow duck grasps. Check for transients at contact and release using the [screening criteria](benchmark_v4/deformable/README.md) before using these signals for training.
 
-Additional adapters cover **Tesollo DG-5F + DEX-01**, **O10**, **OP3**, **DIGIT**, and **DP-S2015** using locally supplied assets.
+## Follow the load through a grasp
 
-## Quick Start
+| OP3 · Sponge · Spring Balls | XHAND1 · Hollow duck · Hydroelastic |
+| :---: | :---: |
+| [![Grasping a sponge](media/op3-sponge-spring.jpg)](media/op3-sponge-spring.mp4) | [![Grasping a duck](media/xhand1-duck-hydro.jpg)](media/xhand1-duck-hydro.mp4) |
 
-Install offline reader/validation dependencies (Python 3.12):
+Choose a method in the [actuator comparison](https://drgon-li.github.io/TacForge/#actuator-compare). Open a video and pause during lift to inspect three-axis loads.
+
+The [48 recordings](benchmark_v4/interaction/samples) cover OP3, M3025, XHAND1, O10, LEAP + uSkin and Tesollo DG-5F + DEX-01. Each actuator interacts with both objects using spring balls, hydroelastic columns and SDF. Fingers follow prescribed trajectories while the object responds freely.
+
+Select **Object-centric** for the remaining 12 readouts of the sponge and hollow duck grasps. They use SDF contact dynamics and record loads on the sensing region and the surrounding housing separately.
+
+## Read the recordings offline
+
+Use Python 3.12 at the repository root. The recordings require no GPU or vendor CAD.
 
 ```bash
 python -m pip install -r requirements.txt
-python -m benchmark_v4.run doctor
-python -m benchmark_v4.actuators list
-python -m benchmark_v4.actuators doctor
+python -m benchmark_v4.run list
+python -m benchmark_v4.interaction verify
+python -m benchmark_v4.deformable.samples
 ```
 
-For full simulation setup (Isaac Sim / Newton / Warp / MuJoCo) and local asset configuration, see [USAGE.md](USAGE.md) and [ACTUATORS.md](ACTUATORS.md).
+```python
+from benchmark_v4.interaction import read
 
-## License
+trial = read("xhand1", "duck", "object")
+force = trial["force_uvn_N"]        # (440, 240, 3), local U, V, N
+support = trial["object_world_N"][:, 2]  # vertical hand force on the object in N
+```
 
-TacForge-authored code and original examples are licensed under the [Apache License 2.0](LICENSE). Third-party notices and asset terms are documented in [THIRD_PARTY_NOTICES.md](THIRD_PARTY_NOTICES.md).
+Each 200 Hz sample averages the previous 5 ms. The local normal points outward, so compression usually gives a negative reading. Taxel frames may differ. These signals have no hardware calibration. Motion checks and signal transients are reported separately.
+
+TacForge code and original examples use [Apache-2.0](LICENSE). See [third-party notices](THIRD_PARTY_NOTICES.md) for asset terms.

@@ -261,7 +261,7 @@ def run(plan,output_root,device="cpu",steps=0):
         hold_cv=float(normal[steady].std()/max(normal[steady].mean(),1e-12)) if len(steady) else None
         if cfg["method"]=="rigid":checks["steady_hold_cv_below_1pct"]=bool(hold_cv is not None and hold_cv<.01);checks["no_hold_contact_dropout"]=bool(len(steady) and normal[steady].min()>.5*normal[steady].mean())
         result={"hold_force_cv":hold_cv,"execution_complete":True,"steps":count,"expected_steps":expected,"checks":checks,"engineering_checks_passed":all(checks.values()),
-                "physics_acceptance":"PENDING_REVIEW","native_contact_records":len(native),"peak_normal_force_N":float(normal.max()),"wall_s":time.monotonic()-wall,
+                "physics_acceptance":"unverified","native_contact_records":len(native),"peak_normal_force_N":float(normal.max()),"wall_s":time.monotonic()-wall,
                 "warning_counts":solver.mj_data.warning.number.tolist() if solver.use_mujoco_cpu else None,"warning_counts_availability":"native" if solver.use_mujoco_cpu else "unsupported by MJWarp; finite state and native capacity checked","sensor_config_hash":cfg["sensor_config_hash"],"isaac_rendered":False,"precontact_reference_index":int(np.flatnonzero(arr["phase"]=="pre_contact")[-1]) if np.any(arr["phase"]=="pre_contact") else None}
         scene={"body_labels":info["body_labels"],"sensor_shape_ids":info["shape_ids"],"shapes":info["scene"],"layout":cfg["layout"],"fixture":p["scenario"],"native_state":"native.npz:body_q","physics_rerun_for_render":False}
         arr["body_qd"]=np.asarray(body_velocities)

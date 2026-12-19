@@ -25,7 +25,7 @@ print(data["time_s"][198], compression[198])
 | `duck` | Hollow rubber duck with sealed cavity, two-finger pick and place | 440 × 2 pads |
 | `press` | Bonded 18 × 20 × 20 mm sponge, press, reverse shear, twist, tilt and repeat | 500 × 1 pad |
 
-Each sample is the mean reaction on a pad over the preceding 5 ms, ending at `time_s`. Local axes are u, v and outward normal n. Compression gives negative Fn. `taxel_uv_m` contains 80 local positions in metres. `rim_uvn_N` is separate from the array. For the elastic kernel this field is the backing reaction outside the array due to sensing-region loads. `displacement_uvn_m` is provided only for the elastic kernel. Website traces show the compressive array resultant averaged across pads with a separate peak scale per trace.
+Each sample is the mean reaction on a pad over the preceding 5 ms, ending at `time_s`. Local axes are u, v and outward normal n. Compression gives negative Fn. `taxel_uv_m` contains 80 local positions in metres. `rim_uvn_N` is separate from the array. For the elastic kernel this field is the backing reaction outside the array due to sensing-region loads. `displacement_uvn_m` is provided only for the elastic kernel. The website shows each pad example with its own color scale. The actuator viewer uses a separate set of [recordings](../../ACTUATORS.md).
 
 ## Reproduce
 

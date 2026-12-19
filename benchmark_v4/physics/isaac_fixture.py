@@ -1,7 +1,5 @@
-"""Four-DOF rigid fixture on unchanged accepted Newton sensor/contact configuration.
-
-Builder extraction follows revision_r2/isaac_discrete.py; target servo is explicit
-joint_f PD so release cannot leave a hidden position actuator active.
+"""Four-DOF Newton fixture with explicit joint-force PD control.
+Releasing a driven axis disables its servo.
 """
 import sys
 from pathlib import Path
@@ -86,7 +84,7 @@ def build(s, project, method='rigid', solver_tolerance=None, jacobian=None, *,
     solver = newton.solvers.SolverMuJoCo(m, use_mujoco_cpu=native_cpu, use_mujoco_contacts=native_cpu or s.collision_source == 'mjwarp', solver='newton', integrator='implicitfast', cone='elliptic', jacobian=jacobian, iterations=cfg['solver']['iterations'], tolerance=cfg['solver'].get('tolerance', 1e-08), ls_tolerance=cfg['solver'].get('ls_tolerance', 0.01), nconmax=capacity, njmax=4 * capacity, skip_visual_only_geoms=False, impratio=cfg['solver']['impratio'])
     if solver_tolerance is not None:
         # This installed MJWarp converter clamps the host tolerance to 1e-6.
-        # Only the explicit V4.1 option overrides it; historical paths stay intact.
+        # The optional spring profile overrides this setting.
         requested = float(solver_tolerance)
         if not np.isfinite(requested) or requested <= 0:
             raise ValueError('Solver tolerance must be positive and finite')

@@ -14,7 +14,7 @@ def build(grid=(17, 25, 7), material=Material(), mesh=None, bond_stiffness_N_m3=
     if mesh is None:
         x, tets, top, bottom, _, vol, _ = geometry(grid)
         if material.thickness_m != 0.0015:
-            raise ValueError('legacy mesh thickness fixed at 1.5 mm')
+            raise ValueError('Mesh thickness must be 1.5 mm')
     else:
         x, tets, top, vol = [mesh[k] for k in ('points_m', 'tetrahedra', 'top_triangles', 'volume_m3')]
         bottom = np.zeros(len(x), bool)

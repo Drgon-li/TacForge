@@ -1,4 +1,4 @@
-"""Standalone multi-actuator tactile simulation module for TacForge V4.1.
+"""Tactile simulation for grippers, hands and fingertips.
 
 Supports spring_balls, hydroelastic, and independent plain-rigid + online CAD-SDF
 across articulated grippers, dexterous hands, and standalone fingertip pads.

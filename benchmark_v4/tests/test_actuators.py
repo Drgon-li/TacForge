@@ -272,7 +272,7 @@ class ActuatorModuleTests(unittest.TestCase):
                 class _StrictRecorder:
                     def __init__(self, output_root, plan, backend):
                         if not Path(output_root).resolve().is_relative_to(ro_project / "outputs"):
-                            raise ValueError("Development runs must be under remote project outputs")
+                            raise ValueError("Output directory must be under the project outputs directory")
 
                     def finish(self, arrays, index, result, scene):
                         np.savez_compressed(self.path / "native.npz", **arrays)
@@ -317,7 +317,7 @@ class ActuatorModuleTests(unittest.TestCase):
                     Recorder = _StrictRecorder
 
                     def run(self, sc, raw_root, device, steps=0):
-                        # Instantiate self.Recorder exactly like upstream grasp.py does!
+                        # Exercise the recorder used by the grasp adapter.
                         rec = self.Recorder(raw_root, sc, {"device": device})
                         tmp_raw = Path(tmp) / f"seed_{method}_{steps}"
                         make_raw_run(tmp_raw, hydro=hydro, steps=steps)

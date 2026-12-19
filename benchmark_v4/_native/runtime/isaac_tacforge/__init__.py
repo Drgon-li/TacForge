@@ -1,4 +1,4 @@
-"""Private source-locked runtime; select a profile before first import."""
+"""Select a simulation profile before importing the runtime."""
 import os
 from pathlib import Path
 _here=Path(__file__).resolve().parent

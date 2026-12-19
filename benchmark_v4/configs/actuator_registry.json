@@ -1,6 +1,7 @@
 {
   "schema": "tacforge.actuator_registry.v1",
   "version": "4.1",
+  "scope": "Rigid-object actuator adapters. See method_registry.json for the V4.2 deformable interaction module.",
   "methods": {
     "spring_balls": {
       "name": "弹簧小球",

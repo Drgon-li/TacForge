@@ -1,8 +1,5 @@
-"""Stage-1 Newton physics in the existing Isaac Sim environment; no PhysX step.
-
-The same canonical geometry and timed commands as the MuJoCo pilot are used.
-FEM inherits the accepted v35 floating-frame, material and area-contact solver.
-This entry admits spatial/press tasks only; B1/D1 are deliberately not asserted.
+"""Newton position-controlled pressing and translation in Isaac Sim.
+Newton advances the contact state without a second PhysX step.
 """
 import argparse, importlib, json, os, platform, sys, time
 from pathlib import Path
@@ -23,7 +20,7 @@ def geometry(s):
 
 def run(method, s, output, project, steps=None, iterations=None, initial_snapshot=None, hydro_profile=None, sensor='universa80', device='cuda:0'):
     if s.task not in ('A1', 'A2', 'A3', 'C1'):
-        raise ValueError('force/slip controller not admitted on this new adapter')
+        raise ValueError('This fixture supports position-controlled trials only')
     started = time.perf_counter()
     output = Path(output)
     output.mkdir(parents=True, exist_ok=False)
@@ -92,7 +89,7 @@ def run(method, s, output, project, steps=None, iterations=None, initial_snapsho
         cfg['sensor_config_hash'] = digest(cfg)
         plan['scenario_hash'] = digest(p)
     writer = ImmutableRawWriter(output, hash_json(s.metadata()), 'isaac_' + method, uid)
-    config = dict(stage='pilot', method='isaac_' + method, uuid=uid, physical_fingerprint=hash_json(s.metadata()), scenario=scenario_meta, resolved_plan=plan, contact_backend='Newton ' + newton.__version__, runtime='Isaac Sim 6.0.1 environment; timeline/PhysX not stepped', response_model='native ' + ('two-way GripperVBD area-contact extension' if continuum else 'SolverMuJoCo / MJWarp'), coupling_mode='two_way_dynamic_three_axis_servo', physics_dt_s=dt, native_hz=200, cnn_hz=100, substeps_per_native_sample=stride, collision_update_hz=1 / dt, snapshot='post-solve state and final area-contact read at t+dt; command evaluated at t' if continuum else 'pre-integration state and solved contact interval [t,t+dt]', source=source_inventory(Path(__file__).parent), inherited_source=source_inventory(frozen), stage2_authorized=False, physical_accuracy_accepted=False)
+    config = dict(method='isaac_' + method, uuid=uid, physical_fingerprint=hash_json(s.metadata()), scenario=scenario_meta, resolved_plan=plan, contact_backend='Newton ' + newton.__version__, runtime='Isaac Sim 6.0.1 environment; timeline/PhysX not stepped', response_model='native ' + ('two-way GripperVBD area-contact extension' if continuum else 'SolverMuJoCo / MJWarp'), coupling_mode='two_way_dynamic_three_axis_servo', physics_dt_s=dt, native_hz=200, cnn_hz=100, substeps_per_native_sample=stride, collision_update_hz=1 / dt, snapshot='post-solve state and final area-contact read at t+dt; command evaluated at t' if continuum else 'pre-integration state and solved contact interval [t,t+dt]', source=source_inventory(Path(__file__).parent), inherited_source=source_inventory(frozen), physical_accuracy_accepted=False)
     config.update(sensor_id=sensor, device=device, runtime_diagnostic_only=device == 'cpu', optimization='reference uncaptured stepping' if sensor == 'universa80' else 'inherited stepping')
     config['initialization'] = initialization
     writer.json('config.json', config)
@@ -193,7 +190,7 @@ def run(method, s, output, project, steps=None, iterations=None, initial_snapsho
     writer.json('semantics.json', dict(contact_columns='0 element,1:4 position m,4:7 force on sensor N,7:10 torque Nm,10 gap m,11 contact-normal N,12:14 geom IDs,14:23 contact frame', points='FEM particle positions m; other methods body origins m, not sensor element positions. Shapes and body_q define element geometry.', force='native solver; local contact-normal magnitude and sensor-axis projection are separate', continuum='sample_normal_force_N is local contact-normal force N; sample_force_on_indenter_world_N is equal/opposite of sensor force, in world N. Neither is pressure. State and force are final-solve t+dt.', hydro='native SDF interface depth m; not material displacement or pressure; solver force separately preserved', unsupported=['independent B1 force label', 'D1 slip controller', 'hardware calibration']))
     complete = failure is None and count == round(s.duration_s / dt)
     raw = writer.publish(dict(status='CAPTURE_COMPLETE' if complete else 'DIAGNOSTIC_PREFIX', failure=failure, physical_accuracy_accepted=False))
-    report = dict(raw=str(raw), method='isaac_' + method, scenario=s.id, complete=complete, failure=failure, samples=len(rows), wall_s=time.perf_counter() - started, source_kind='dynamic_physics', stage='pilot', physical_accuracy_accepted=False)
+    report = dict(raw=str(raw), method='isaac_' + method, scenario=s.id, complete=complete, failure=failure, samples=len(rows), wall_s=time.perf_counter() - started, source_kind='dynamic_physics', physical_accuracy_accepted=False)
     if continuum:
         report['minimum_tet_J'] = float(arrays['tet_J'].min())
     (output / 'report.json').write_text(json.dumps(report, indent=2))

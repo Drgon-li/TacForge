@@ -1,4 +1,4 @@
-"""V3 SI constants and canonical JSON for stable physical identities."""
+"""SI constants and canonical JSON for stable physical identities."""
 import json
 from typing import Any
 SENSOR_FOOTPRINT_M = (0.0273, 0.0192)

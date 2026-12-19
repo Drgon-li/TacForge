@@ -1,65 +1,66 @@
-# TacForge
+# TacForge · V4.2
 
-[English](README.md) | **简体中文**
+[English](README.md) · **简体中文**　｜　[交互演示](https://drgon-li.github.io/TacForge/zh.html) · [论文](https://arxiv.org/abs/2612.16464) · [运行指南](USAGE.zh-CN.md) · [执行器](ACTUATORS.zh-CN.md)
 
-TacForge 是基于 Isaac Sim 与 Newton 构建的阵列触觉与接近觉仿真框架，支持单指垫、双指夹爪及多指灵巧手的三维触觉力读出与沿表面外法向的接近觉仿真。
+TacForge 在 Isaac Sim 与 Newton 环境中模拟触觉和接近觉。V4.2 面向柔性物体，记录每个触元的两个切向力和一个法向力。用海绵观察大面积压缩，用空心橡皮鸭观察曲面接触与抓放过程中的载荷转移。
 
-[在线交互网站](https://drgon-li.github.io/TacForge/zh.html) · [论文（arXiv）](https://arxiv.org/abs/2612.16464) · [使用与复现](USAGE.zh-CN.md) · [执行器模块](ACTUATORS.zh-CN.md) · [第三方说明](THIRD_PARTY_NOTICES.md)
+## 七种触觉仿真方法
 
-<a href="media/single-l.mp4"><img src="media/single-l.gif" width="600" alt="单指垫接近觉与三维接触力仿真预览"></a>
-
-*单指垫滑动与扭转过程中的接近距离与三维接触力同步预览，点击打开完整视频。*
-
-## V4.2 · 柔性物体接触
-
-[在线对比六种方法](https://drgon-li.github.io/TacForge/zh.html#deformable) · [运行与复现](benchmark_v4/deformable/README.zh-CN.md) · [下载 200 Hz 样例](benchmark_v4/deformable/samples)
-
-点击下方四段单指视频，查看按压和剪切时的物体变形与 80 点三维力。海绵还展示了原地扭转和倾斜按压。
-
-| 海绵 · 双体 FEM | 可颂 · 独立 SDF |
+| 海绵 · 连续 FEM | 空心橡皮鸭 · 水弹性 |
 | :---: | :---: |
-| [![海绵 · 双体 FEM](media/deformable-sponge.jpg)](media/deformable-sponge.mp4) | [![可颂 · 独立 SDF](media/deformable-croissant.jpg)](media/deformable-croissant.mp4) |
+| [![海绵接触](media/deformable-sponge.jpg)](media/deformable-sponge.mp4) | [![空心鸭接触](media/deformable-duck.jpg)](media/deformable-duck.mp4) |
 
-| 空心橡皮鸭 · 水弹性 | 姜根 · 弹性核 |
-| :---: | :---: |
-| [![空心橡皮鸭 · 水弹性](media/deformable-duck.jpg)](media/deformable-duck.mp4) | [![姜根 · 弹性核](media/deformable-ginger.jpg)](media/deformable-ginger.mp4) |
+Universa80 的 80 个触元各输出两个切向分量和一个法向分量。观察同一次滑动反向时，可以先看哪些触元仍在受压，再看切向箭头何时转向。
 
-四段视频用于效果展示。可复现的 V4.2 场景和随附数据覆盖海绵与空心橡皮鸭。
-
-| 方法 | 柔性物体接触模型 | 阵列读出 |
+| 方法 | 三维力如何得到 | 建议观察 |
 | --- | --- | --- |
-| 刚性多 BOX | 80 块按胶面取高的固定刚性块 | 各块顶面载荷积分 |
-| 弹簧小球 | 每个轴向弹簧滑块连接四个球冠 | 每组球冠的接触合力 |
-| 双体 FEM | 同时推进胶垫和物体的变形 | 按材料面积分配接触力 |
-| 水弹性压力柱 | 按变形面投影计算压力和粘滑摩擦 | 分区积分法向力与切向力 |
-| 独立 SDF | 用胶面有符号距离求接触力并作用于物体 | 局部接触反力 |
-| 有限厚度弹性核 | 由 SDF 载荷驱动的固定底部线弹性层 | 估计背板分区力和表面位移 |
+| 刚性多 BOX | 将接触面分成 80 块，分别积分各块顶面上的接触力。 | 接触斑经过相邻触元边界时，载荷如何转移。 |
+| 弹簧小球 | 每个弹簧滑块支撑四个球冠，汇总球冠上的接触反力。 | 细小凸起经过球冠和间隙时，哪些触元开始承载。 |
+| 连续 FEM | 用四面体网格求解胶垫形变，按材料表面的接触面积分配载荷。柔性场景同时求解物体形变。 | 胶垫与物体相互挤压时，接触区如何铺开。 |
+| 水弹性 | 在接触斑内积分分布压力和黏滑摩擦力。柔性场景使用压力柱模型。 | 曲面压入与旋转时，压力分布和剪切方向如何变化。 |
+| SDF 接触斑 | 由有符号距离估计局部压入量，结合切向接触历史计算摩擦力。 | 从静止到滑动，再到反向时的局部剪切。 |
+| 有限厚度弹性核 | 把 SDF 载荷施加到胶层响应模型上，估计固定背板上的反力。 | 同一接触载荷如何扩散到相邻触元。 |
+| 物体中心 | 从物体受到的接触力和作用点重建指垫反力，再通过胶层估计各触元的三维力。 | 物体受力与指垫载荷的对应关系，以及感测区和外壳各自承担的力。 |
 
-其中五种方法参与接触动力学，弹性核复用 SDF 轨迹。刚体与执行器的实现见[使用指南](USAGE.zh-CN.md)及[执行器说明](ACTUATORS.zh-CN.md)。
+[对比仿真方法](https://drgon-li.github.io/TacForge/zh.html#methods) · [物体中心单指演示](https://drgon-li.github.io/TacForge/zh.html?deformable=object#deformable) · [复现与信号检查](benchmark_v4/deformable/README.zh-CN.md)
 
-## 执行器预览
+柔性接触示例中，前五种方法分别推进动力学。弹性核复用 SDF 轨迹。物体中心在执行器示例中读取 SDF 接触记录，默认胶层横向刚度为 1×。后两种方法的触元力均为估计值。各段视频独立设定色标，定量对比请使用相同工况下以 N 为单位的数组。
 
-TacForge 提供覆盖夹爪、灵巧手与单指垫的模块化执行器接口（详见 [ACTUATORS.zh-CN.md](ACTUATORS.zh-CN.md)）：
+在[首页交互演示](https://drgon-li.github.io/TacForge/zh.html#results)中选择 **物体中心**，点选海绵下方的触元，即可跟踪滑动反向时的三维力。这段记录没有接近距离，左图显示切向力大小。
 
-- **M3025**（双指夹爪）：[演示视频](media/m3025-spring_balls.mp4)
-- **LEAP + uSkin**（灵巧手）：[演示视频](media/leap-hydroelastic.mp4)
-- **XHAND1**（五指灵巧手）：[演示视频](media/xhand1-hydroelastic.mp4)
+**如何解读样例**　[18 条柔性接触记录](benchmark_v4/deformable/samples/checks.json)均通过动作与力平衡检查。按全程读数稳定性标准，海绵按压和海绵抓放各有 4/6 条通过，空心鸭抓放为 0/6。用于训练前，请检查接触建立与释放阶段的[逐条结果和判据](benchmark_v4/deformable/README.zh-CN.md#如何解读结果)。
 
-其余支持适配器还包括 **Tesollo DG-5F + DEX-01**、**O10**、**OP3**、**DIGIT** 与 **DP-S2015**（需本地提供对应资产）。
+## 从物体受力看抓放
 
-## 快速开始
+| OP3 · 海绵 · 弹簧小球 | XHAND1 · 空心橡皮鸭 · 水弹性 |
+| :---: | :---: |
+| [![海绵抓放](media/op3-sponge-spring.jpg)](media/op3-sponge-spring.mp4) | [![空心鸭抓放](media/xhand1-duck-hydro.jpg)](media/xhand1-duck-hydro.mp4) |
 
-安装离线读取与校验依赖（Python 3.12）：
+在[执行器对照](https://drgon-li.github.io/TacForge/zh.html#actuator-compare)中切换方法，点击视频放大，暂停查看提起物体时的三维力。
+
+[48 组记录](benchmark_v4/interaction/samples)覆盖 OP3、M3025、XHAND1、O10、LEAP + uSkin 和 Tesollo DG-5F + DEX-01。六款执行器分别使用弹簧小球、水弹性和 SDF 抓放两种物体，共 36 组接触仿真。手指按给定轨迹运动，物体自由响应。
+
+选择 **物体中心** 可查看六款执行器抓放海绵和空心橡皮鸭的 12 组读出。它们复用 SDF 接触动力学，分别记录感测区和外围壳体承担的载荷。
+
+## 离线读取
+
+在仓库根目录使用 Python 3.12，无需 CUDA 或厂商 CAD。
 
 ```bash
 python -m pip install -r requirements.txt
-python -m benchmark_v4.run doctor
-python -m benchmark_v4.actuators list
-python -m benchmark_v4.actuators doctor
+python -m benchmark_v4.run list
+python -m benchmark_v4.interaction verify
+python -m benchmark_v4.deformable.samples
 ```
 
-完整仿真环境配置（Isaac Sim / Newton / Warp / MuJoCo）及本地资产说明请见 [USAGE.zh-CN.md](USAGE.zh-CN.md) 与 [ACTUATORS.zh-CN.md](ACTUATORS.zh-CN.md)。
+```python
+from benchmark_v4.interaction import read
 
-## 许可
+trial = read("xhand1", "duck", "object")
+force = trial["force_uvn_N"]        # (440, 240, 3)，局部 U、V、N
+support = trial["object_world_N"][:, 2]  # 手对物体的竖直合力，单位 N
+```
 
-TacForge 自有代码与自有示例内容采用 [Apache License 2.0](LICENSE)。第三方布局来源、随附许可及资产说明见 [THIRD_PARTY_NOTICES.md](THIRD_PARTY_NOTICES.md)。
+每个样本为前 5 ms 的平均力，采样率 200 Hz。触元法向朝外，受压通常为负。不同触元的局部坐标可能不同。仿真量未经实物标定，动作检查与信号跳变检查分别报告。
+
+[Apache-2.0](LICENSE) 适用于 TacForge 自有代码与原创示例。外部资产与许可见[第三方说明](THIRD_PARTY_NOTICES.md)。

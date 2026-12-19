@@ -34,7 +34,7 @@ def main():
     parser.add_argument("destination", type=Path)
     parser.add_argument("--dry-run", action="store_true")
     args = parser.parse_args()
-    dest = args.destination.resolve()
+    dest = args.destination
     if not args.dry_run:
         from .geometry import ROOT
         from benchmark_v4.data.sensor_asset import cad_status
@@ -47,7 +47,7 @@ def main():
         dest.mkdir(parents=True, exist_ok=False)
     for module, *params in commands(args.scene, args.method, dest):
         command = [sys.executable, "-m", f"{__package__}.{module}", *params]
-        print(shlex.join(command), flush=True)
+        print(shlex.join(["python", *command[1:]]), flush=True)
         if not args.dry_run:
             subprocess.run(command, check=True)
 

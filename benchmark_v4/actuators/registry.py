@@ -55,6 +55,12 @@ def _resolve_required_file(name: str, base: Path, rel: str) -> Path | None:
     return None
 
 
+def _display_path(path: Path) -> str:
+    if path.is_relative_to(ROOT):
+        return str(Path(ROOT.name) / path.relative_to(ROOT))
+    return "external-assets"
+
+
 def verify_asset(name: str, override: Path | str | None = None) -> dict[str, Any]:
     spec = load_spec(name)
     base = asset_dir(name, override)
@@ -74,7 +80,7 @@ def verify_asset(name: str, override: Path | str | None = None) -> dict[str, Any
     ready = bool(files_status) and all(v in ("verified", "present") for v in files_status.values())
     return {
         "name": name,
-        "asset_dir": str(base),
+        "asset_dir": _display_path(base),
         "ready": ready,
         "files": files_status,
     }
@@ -92,7 +98,7 @@ def doctor(override: Path | str | None = None) -> dict[str, Any]:
     fingertips = {k: verify_asset(k, override) for k in reg["fingertips"]}
     return {
         "schema": "tacforge.actuator_doctor.v1",
-        "assets_root": str(assets_root(override)),
+        "assets_root": _display_path(assets_root(override)),
         "packages": packages,
         "actuators": actuators,
         "fingertips": fingertips,

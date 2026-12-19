@@ -1,4 +1,4 @@
-"""Owned geometry extension; inherits frozen two-way force and quadrature law."""
+"""Geometry and quadrature for two-way contact."""
 import numpy as np
 import warp as wp
 from contact import AreaContact,sdf,mat32

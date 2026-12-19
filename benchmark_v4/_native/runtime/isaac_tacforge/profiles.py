@@ -11,13 +11,12 @@ def apply_profile(plan, name):
     sensor, protocol = plan['sensor'], plan['protocol']
     protocol['capture_solver_step'] = True
     protocol['research_profile'] = name
-    status = dict(name=name, full_matrix_qualified=False, hardware_calibrated=False,
-                  neural_training_started=False)
+    status = dict(name=name, hardware_calibrated=False)
     if name == 'spring_radius_v15_candidate':
         mechanics = sensor['mechanics']
         mechanics['radius_m'] = .001
         mechanics['rotational_inertia_kg_m2'] = .4 * mechanics['mass_kg'] * .001**2
-        status['scope'] = 'isolated SDK release candidate, main not promoted'
+        status['scope'] = 'axial spring contact'
     else:
         sensor['hydroelastic'].update(mc_edge_clamp_min=0., tangent_law='implicit_velocity')
         sensor['solver'].update(dt_s=.00005, iterations=100, tolerance=1e-8, ls_tolerance=.01)

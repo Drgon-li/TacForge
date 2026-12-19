@@ -161,12 +161,12 @@ def geometry_definition(geometry_id: str) -> GeometryDefinition:
     try:
         return GEOMETRIES[str(geometry_id)]
     except KeyError as exc:
-        raise ValueError(f'unknown Benchmark V2 geometry {geometry_id!r}') from exc
+        raise ValueError(f'unknown geometry {geometry_id!r}') from exc
 
 def write_obj(path: Path, vertices_m: np.ndarray, faces: np.ndarray) -> Path:
     path = Path(path)
     path.parent.mkdir(parents=True, exist_ok=True)
-    lines = ['# Benchmark V2 deterministic SI mesh']
+    lines = ['# Deterministic SI mesh']
     lines.extend((f'v {x:.17g} {y:.17g} {z:.17g}' for x, y, z in np.asarray(vertices_m)))
     lines.extend((f'f {int(a) + 1} {int(b) + 1} {int(c) + 1}' for a, b, c in np.asarray(faces)))
     path.write_text('\n'.join(lines) + '\n', encoding='utf-8')

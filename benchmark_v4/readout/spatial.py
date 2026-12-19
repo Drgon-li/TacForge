@@ -1,6 +1,6 @@
 """Optional spatial readout. No physics feedback, temporal filtering, or raw edits.
 
-V2 algorithms/parameters; arbitrary taxel count (including 80 and 92).
+Supports arbitrary taxel counts, including 80 and 92.
 Extensive values such as force conserve their signed sum. Intensive values such
 as displacement use target-normalized interpolation and do not conserve sums.
 """
@@ -32,12 +32,12 @@ class MappingConfig:
             raise ValueError('metric_scale_uv must contain two positive scales')
 
     def metadata(self):
-        return dict(version='v3-spatial-readout-2', **asdict(self), empty_support='nearest fallback, matching V2', availability='derived', changes_physics=False, conservation='force sum only; no moment or support-area conservation')
+        return dict(version='v3-spatial-readout-2', **asdict(self), empty_support='nearest fallback', availability='derived', changes_physics=False, conservation='force sum only; no moment or support-area conservation')
 
 def local_config(method, taxel_uv_m):
     """Uncalibrated locality candidate, scaled to the declared array pitch.
 
-    Legacy defaults remain reproducible. Distances in the local candidate are
+    Distances in this profile are
     anisotropic: each axis is scaled by its pitch. No material spread is added.
     """
     if method == 'nearest':

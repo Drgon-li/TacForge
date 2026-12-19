@@ -1,6 +1,6 @@
 # 柔性物体接触 · V4.2
 
-[English](README.md) · [演示与曲线](https://drgon-li.github.io/TacForge/zh.html#deformable) · [逐条检查](samples/checks.json) · [复现参数](protocols.json)
+[English](README.md) · [传感器演示](https://drgon-li.github.io/TacForge/zh.html#deformable) · [逐条检查](samples/checks.json) · [复现参数](protocols.json)
 
 ## 读取三维力
 
@@ -25,7 +25,7 @@ print(data["time_s"][198], compression[198])
 | `duck` | 带密闭内腔的空心橡皮鸭，双指抓放 | 440 帧，双指 |
 | `press` | 18 × 20 × 20 mm 海绵底面固定，分级压入、往返拖动、扭转、斜压和重复正压 | 500 帧，单指 |
 
-每帧记录截至 `time_s` 的前 5 ms 内指垫所受平均力，单位 N。u 和 v 为局部切向轴，n 指向胶面外侧，受压时 Fn 为负。`taxel_uv_m` 保存 80 个触元的局部坐标，单位 m。阵列外载荷存于 `rim_uvn_N`。对于弹性核，它表示感测区输入传至背板外围的力。只有弹性核提供估计表面位移 `displacement_uvn_m`。网站曲线先对每指感测区求压缩合力，再对手指取平均，各行分别用自身峰值作纵轴上限。
+每帧记录截至 `time_s` 的前 5 ms 内指垫所受平均力，单位 N。u 和 v 为局部切向轴，n 指向胶面外侧，受压时 Fn 为负。`taxel_uv_m` 保存 80 个触元的局部坐标，单位 m。阵列外载荷存于 `rim_uvn_N`。对于弹性核，它表示感测区输入传至背板外围的力。只有弹性核提供估计表面位移 `displacement_uvn_m`。网页上的指垫演示各自使用独立色标。[执行器曲线](../../ACTUATORS.zh-CN.md)使用另一组抓放记录。
 
 ## 重跑仿真
 

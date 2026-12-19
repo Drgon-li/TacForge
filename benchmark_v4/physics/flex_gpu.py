@@ -1,7 +1,6 @@
-"""Four-axis external-force fixture over the accepted floating-origin FEM.
+"""Four-axis force fixture with a floating-origin FEM pad.
 
-Material/contact/mesh are inherited unchanged. B1 admission still requires
-measured momentum balance; D1 uses the exact contact displacement interval.
+Force checks use momentum balance. Slip uses the contact displacement interval.
 """
 import argparse, importlib, json, sys
 from pathlib import Path

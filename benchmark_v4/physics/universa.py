@@ -1,4 +1,4 @@
-"""Universa80 geometry adapters around the inherited Newton contact laws.
+"""Universa80 geometry for Newton contact models.
 
 Rigid BOX tiles and spherical DOFs are declared discrete surface proxies.
 Hydroelastic uses the complete non-convex CAD SDF. FEM uses a CAD-derived,
@@ -40,7 +40,7 @@ def press_case(head='flat',protocol='sdk031'):
     if head=='flat':
         return FlatCase('universa80_flat_sdk031_v2' if protocol=='sdk031' else 'universa80_flat_v1','A1',shape='flat',size_m=(.010,.008,.002),depth_m=.0001,duration_s=.31 if protocol=='sdk031' else 2.4,protocol=protocol)
     # One common new-head position at an existing high-terrace taxel center.
-    # Fixed for ALL new heads and ALL methods, declared before simulations.
+    # All indenters and methods use the same setting.
     return FlatCase('universa80_'+head+'_'+protocol+'_v1','A1',**parameters(head),uv_m=(-.00125,.00125),depth_m=.0001,duration_s=.31 if protocol=='sdk031' else 2.4,protocol=protocol,head_key=head)
 
 def flat_case(protocol='sdk031'):
@@ -154,13 +154,13 @@ def attach_discrete(b, cfg, host, origin, basis):
 def attach_fem(builder, link_ids, poses, cfg, base):
     import warp as wp
     if len(link_ids) != 1:
-        raise ValueError('single standalone Universa anchor only; gripper not yet admitted')
+        raise ValueError('This fixture requires a single Universa anchor')
     g=volume_mesh(cfg['mesh']['spacing_m'], cfg['mesh']['layers'])
     x=g['points_m'];tet=g['tetrahedra'];start=builder.particle_count;link=link_ids[0]
     E=cfg['material']['young_pa'];nu=cfg['material']['poisson'];rho=cfg['material']['density_kg_m3']
     builder.add_soft_mesh(pos=wp.vec3(0.),rot=wp.quat_identity(),scale=1.,vel=wp.vec3(0.),vertices=x.tolist(),indices=tet.ravel().tolist(),
         density=rho,k_mu=E/(2*(1+nu)),k_lambda=E*nu/((1+nu)*(1-2*nu)),k_damp=0.,particle_radius=cfg['contact']['particle_radius_m'])
-    # No artificial flat support or remapping to the old 92-channel coordinates.
+    # Use the physical Universa80 layout and support geometry.
     rest=np.asarray(builder.particle_q,float);bottom=g['bottom_ids']+start;top=g['top_ids']+start
     cfg['mesh']['surface_approximation']={k:g[k] for k in ('representation','surface_centroid_error_max_m','surface_centroid_error_rms_m')}
     return dict(rest=rest,tet=tet+start,pad_tri=g['top_triangles']+start,bottom=bottom,top=top[None,:],

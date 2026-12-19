@@ -1,4 +1,4 @@
-"""Versioned V4.1 mechanical candidates; never change the released defaults."""
+"""Mechanical parameters for spring-loaded taxels."""
 from copy import deepcopy
 from math import sqrt
 
@@ -21,7 +21,7 @@ def spring_sensor(sensor, profile=SPRING_PROFILE):
     mechanics.update(k_n_m=stiffness, c_ns_m=2*zeta*sqrt(stiffness*mass))
     result['contact'].update(ke_n_m=1/time_s**2, kd_ns_m=2/time_s)
     result['v41_profile'] = dict(
-        name=profile, status='candidate_pending_full_physical_acceptance',
+        name=profile, status='uncalibrated',
         damping_ratio=zeta, effective_mass_kg=mass,
         expected_geom_solref=[time_s, 1.],
         nominal_spring_capacity_N=-stiffness*mechanics['travel_range_m'][0],

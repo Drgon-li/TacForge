@@ -4,86 +4,48 @@
 
 Back to: [README](README.md) · [Actuator Module](ACTUATORS.md) · [Third-Party Notices](THIRD_PARTY_NOTICES.md)
 
-## V4.2 deformable objects
+## V4.2 deformable objects and three-axis forces
 
-The [sponge and rubber duck examples](benchmark_v4/deformable/README.md) ship in this repository. Run `python -m benchmark_v4.deformable.samples` to check all signals. The separate attachment below is for V4.1.
+| Goal | Guide | Included recordings |
+| --- | --- | --- |
+| Compare six tactile methods | [Universa80](benchmark_v4/deformable/README.md) | 18 records of sponge pressing and two-pad grasps of the sponge and hollow duck |
+| Inspect actuator grasps | [Actuators](ACTUATORS.md) | 48 three-axis force recordings across six actuators and two objects |
 
-## Working with Universa80 Examples
+The seven methods span two interfaces. In `benchmark_v4.deformable`, `all` runs five dynamics methods and the finite-thickness elastic kernel. The `benchmark_v4.interaction` module accepts `spring`, `hydro`, `sdf` and `object`. The last option computes the Object-centric readout from SDF contacts in the same run. See `interfaces` in the output of `python -m benchmark_v4.run list` for the supported methods.
 
-**Offline viewing**: Extract `TacForge-V4.1-examples.zip` standalone and open `index.html` in a browser. No simulation runtime is required to play the bundled videos.
+The [Object-centric single-pad demos](https://drgon-li.github.io/TacForge/?deformable=object#deformable) are published separately on the website. The sponge uses recorded subcell loads, while the other three demos reconstruct contact forces from surface motion. The 18 pad recordings and 48 actuator recordings in this repository use only the sponge and hollow duck.
 
-**With the source repository**: Place the matching `TacForge-V4.1-examples.zip` in the repository root and extract with `-n` so existing repository docs and licenses are preserved:
-
-```bash
-unzip -n TacForge-V4.1-examples.zip
-```
-
-**Local CAD assets**: Full physics reproduction and re-rendering require provider-supplied `housing.stl` and `silicone.stl`. Place both files in `benchmark_v4/assets/universa/` and run `python -m benchmark_v4.run doctor`; both `cad` entries should report `verified`. Expected digests and reference geometry details are listed in [THIRD_PARTY_NOTICES.md](THIRD_PARTY_NOTICES.md).
-
-To re-render a normal/tangent video pair from the bundled arrays and motion poses (requires NumPy, SciPy, Pillow, Matplotlib, and FFmpeg):
-
-```bash
-python -m benchmark_v4.tools.force_videos spring_balls grasp review_grasp
-```
-
-## Reading an Example Episode
-
-Run the following commands from the repository root. Offline Python dependencies validated on Python 3.12 are listed in [requirements.txt](requirements.txt). Video encoding additionally requires `ffmpeg` on `PATH`.
+Run these offline checks from the repository root. To rerun physics, install the simulation runtime described below and supply the assets required by the corresponding guide.
 
 ```bash
 python -m pip install -r requirements.txt
-python -m benchmark_v4.v41 check-window examples/rigid/diagonal
-python -m benchmark_v4.tools.check_examples
+python -m benchmark_v4.run list
+python -m benchmark_v4.interaction verify
+python -m benchmark_v4.deformable.samples
+python -m unittest benchmark_v4.interaction.test_readout
 ```
+
+## Read one example
 
 ```python
-from benchmark_v4.v41 import Episode
+from benchmark_v4.interaction import read
 
-pad = Episode("examples/elastic/grasp/0")
-force = pad.arrays["force_uvn_N"]   # [T, 80, 3], force on sensor in N
-valid = pad.arrays["valid"]         # same shape as force
-window = pad[0]["force_uvn_N"]      # [20, 80, 3]
-print(pad.metadata["semantics"])     # estimated
+trial = read("xhand1", "duck", "hydro")
+print(trial["force_uvn_N"].shape)   # (440, 240, 3)
+print(trial["time_s"][199], trial["object_world_N"][199])
 ```
 
-Taxels are arranged in 10 rows × 8 columns with 0-based index `row * 8 + column`. The local right-handed frame is `(u, v, n)` with `n` pointing outward, so compressive normal load has negative `F_n`. Raw arrays are recorded at 200 Hz, and 100 Hz causal windows contain 20 frames spanning 190 ms. For bilateral grasp episodes, load `0` and `1` separately and transform using each pad's `basis_world` before summing resultants.
+Each 5 ms sample gives a mean force in newtons. The array uses local tangents U and V and outward normal N. The object resultant uses world axes.
 
-## Running Simulations
+## Run a simulation
 
-**Newton runtime**: Use a Python environment with Isaac Sim 6.0.1, Newton 1.2.1, Warp 1.13.0, and matching MuJoCo/MJWarp. USD scene export uses `pxr`; display mesh generation for probe heads also uses `trimesh`. Each output directory must be new.
+Use Python 3.12 with the Isaac Sim 6.0.1 environment, Newton 1.2.1, Warp 1.13.0 and CUDA. Install Open3D 0.19.0 for surface preprocessing. The GUI may stay closed.
+
+For Universa80, place the [registered meshes](THIRD_PARTY_NOTICES.md) in `benchmark_v4/assets/universa/`. The solver needs `silicone.stl` and rendering also needs `housing.stl`. Check the assets and preview the planned run before solving.
 
 ```bash
 python -m benchmark_v4.run doctor
-python -m benchmark_v4.run capture --method isaac_rigid --head flat
-python -m benchmark_v4.tools.friction_demos --method rigid --demo diagonal --output benchmark_v4/outputs/rigid_slide
-python -m benchmark_v4.tools.friction_demos --method spring_balls --demo diagonal --device cpu --native-cpu --load-feedback --sensor-profile universa80_v41_k25k_zeta085_tc600us --output benchmark_v4/outputs/spring_slide
+python -m benchmark_v4.deformable duck all out/duck --dry-run
 ```
 
-Reconstruct SDF and finite-thickness elastic estimates on the same spring-ball recording:
-
-```bash
-RAW=$(python -c 'import json; print(json.load(open("benchmark_v4/outputs/spring_slide/capture.json"))["raw"])')
-python -m benchmark_v4.tools.flat_shear sdf "$RAW" benchmark_v4/outputs/sdf_slide
-python -m benchmark_v4.tools.flat_shear elastic "$RAW" benchmark_v4/outputs/elastic_slide
-```
-
-Additional CLI entrypoints (pass `--help` for options):
-- Continuum shear/torsion demos: `benchmark_v4.tools.continuum_friction`
-- Rigid / spring-ball / hydroelastic bilateral grasp fixture: `benchmark_v4.physics.sdf_grasp_fixture`
-- FEM bilateral grasp fixture: `benchmark_v4.physics.fem_grasp`
-- Array export & window check: `benchmark_v4.v41`
-
-**Proximity sensing** (Newton CPU sphere pass, 20 mm range; misses saved as `NaN` with false mask):
-
-```bash
-python -m benchmark_v4.tools.proximity_demo benchmark_v4/outputs/proximity
-python -m benchmark_v4.tools.proximity_review benchmark_v4/outputs/proximity benchmark_v4/reports/proximity
-```
-
-## Actuators & Multi-Pose Grasping
-
-Run `python -m benchmark_v4.actuators list` and `doctor` to inspect registered actuators and verify local assets. See [ACTUATORS.md](ACTUATORS.md) for `run`, `multipose`, and `tip` commands.
-
-## License
-
-TacForge-authored code and original example content are licensed under the [Apache License 2.0](LICENSE). See [THIRD_PARTY_NOTICES.md](THIRD_PARTY_NOTICES.md) for third-party notices and CAD asset terms.
+Follow the [pad guide](benchmark_v4/deformable/README.md) to prepare the pad and run the solver. For robot-specific layouts and kinematics, follow the [actuator guide](ACTUATORS.md). Use a new output directory for each run.

@@ -1,7 +1,7 @@
-"""V4.1 SDF/finite-layer shear candidates over the same recorded grasp.
+"""SDF and finite-layer shear estimates for one recorded grasp.
 
-Fixed pad normals and depth-weighted commanded clamp allocation are inherited
-from the accepted SDF archive. Local pressure calibration remains unverified.
+The model uses fixed pad normals and depth-weighted clamp loads.
+Local pressure calibration remains unverified.
 The elastic route uses its condensed tangential compliance at fixed normal load;
 normal/shear cross-coupling and dynamic material memory are not included here.
 """

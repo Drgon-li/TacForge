@@ -173,5 +173,5 @@ if __name__=='__main__':
 <p>停驻读数 {metrics['hold_gap_m']*1000:.5f} mm，全部命中触元的最大静止波动 {metrics['hold_max_channel_span_m']*1000:g} mm。
 横扫最近通道依次为 33、34、35、36、37、38（从 0 编号）。下方曲线取每帧最近有效触元，会随采样位置及 CAD 凸纹高度轻微变化。</p>
 <p>6 秒轨迹共 {metrics['frames']} 个采样时刻（含初态），每秒 200 帧。世界坐标系的独立线段检查与解析法在 {metrics['rays_tested']:,} 次查询上的命中判定一致。数值为仿真几何距离。</p>
-<p><a href="proximity.mp4">视频</a> · <a href="episode.npz">距离、命中掩码与位姿</a> · <a href="validation.json">验收指标</a> · <a href="capture.json">运行配置</a></p></html>"""
+<p><a href="proximity.mp4">视频</a> · <a href="episode.npz">距离、命中掩码与位姿</a> · <a href="validation.json">信号检查</a> · <a href="capture.json">运行配置</a></p></html>"""
     (cfg.output/'index.html').write_text(page, encoding='utf-8')
