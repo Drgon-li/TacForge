@@ -4,12 +4,12 @@
 <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
 <title>TacForge · 3-Axis Tactile &amp; Proximity Simulation</title>
 <link rel="stylesheet" href="overview.css">
-<script defer src="signals/single-l.js"></script><script defer src="overview.js"></script>
-<script defer src="compare-reels.js"></script><script defer src="instrument.js"></script>
+<script defer src="signals/single-l.js"></script><script defer src="overview.js?v=4.2"></script>
+<script defer src="compare-reels.js?v=4.2"></script><script defer src="instrument.js?v=4.2"></script>
 </head>
 <body>
 <header><div class="page bar"><div class="brand-row"><a class="wordmark" href="#results"><span aria-hidden="true">▦</span> TacForge</a>
-<div class="project-links"><a href="https://github.com/Drgon-li/TacForge">GitHub <span aria-hidden="true">↗</span></a><a class="paper-link" href="https://arxiv.org/abs/2612.16464">Paper (arXiv) <span aria-hidden="true">↗</span></a></div></div><nav aria-label="Navigation"><a href="#results">Interactive</a><a href="#methods">6 Methods</a><a href="#deformable">Deformable</a><a href="#actuator-compare">Actuators</a><a href="#figure">Fig. 5</a><span class="lang-switch" aria-label="Language"><strong>EN</strong> / <a href="zh.html">中文</a></span></nav></div></header>
+<div class="project-links"><a href="https://github.com/Drgon-li/TacForge">GitHub <span aria-hidden="true">↗</span></a><a class="paper-link" href="https://arxiv.org/abs/2612.16464">Paper (arXiv) <span aria-hidden="true">↗</span></a></div></div><nav aria-label="Navigation"><a href="#results">Interactive</a><a href="#methods">Methods</a><a href="#deformable">Deformable</a><a href="#actuator-compare">Actuators</a><a href="#figure">Fig. 5</a><span class="lang-switch" aria-label="Language"><strong>EN</strong> / <a href="zh.html">中文</a></span></nav></div></header>
 <main class="page">
 <section id="results"><div class="intro"><div><p class="eyebrow">TACFORGE &nbsp;/&nbsp; ISAAC SIM · NEWTON</p><h1>3-Axis Tactile &amp; Proximity</h1>
 </div></div>
@@ -20,6 +20,7 @@
 <button type="button" role="tab" data-demo="flat-diagonal" aria-selected="false">Translation Reversal</button>
 <button type="button" role="tab" data-demo="flat-yaw" aria-selected="false">Rotation Reversal</button>
 <button type="button" role="tab" data-demo="proximity-sweep" aria-selected="false">Proximity Sweep</button>
+<button type="button" role="tab" data-demo="object-sponge" aria-selected="false">Object-centric</button>
 </div>
 <div class="console-head"><div><h2 id="console-title">L-Probe Slide &amp; Twist</h2><p id="console-sub">Universa80 Pad &nbsp;·&nbsp; Spring Balls &nbsp;·&nbsp; 200 Hz</p></div><span class="phase" id="phase">Turn &amp; Twist</span></div>
 <div class="live-body">
@@ -38,10 +39,10 @@
 </div></aside></div>
 <p class="explain">Click the pad or array to inspect a taxel. Proximity is computed along each taxel's outward normal (20 mm range); 3-axis force reports contact load on the sensor (negative Fn under compression).</p></section>
 <section id="methods" class="reel-section" data-reels="sensor">
-<div class="reel-heading"><h2>Six Simulation Methods</h2>
+<div class="reel-heading"><h2>Seven Tactile Simulation Methods</h2>
 <div class="reel-switch" role="group" aria-label="Select simulation method">
 <button type="button" data-step="-1" aria-label="Previous method">‹</button>
-<select aria-label="Select simulation method"><option value="rigid">Rigid Multi-Box</option><option value="spring_balls">Spring Balls</option><option value="flex">Continuum FEM</option><option value="hydroelastic">Hydroelastic</option><option value="sdf">SDF Contact Patch</option><option value="elastic">Finite-Thickness Elastic</option></select>
+<select aria-label="Select simulation method"><option value="rigid">Rigid Multi-Box</option><option value="spring_balls">Spring Balls</option><option value="flex">Continuum FEM</option><option value="hydroelastic">Hydroelastic</option><option value="sdf">SDF Contact Patch</option><option value="elastic">Finite-Thickness Elastic Kernel</option><option value="object">Object-centric</option></select>
 <button type="button" data-step="1" aria-label="Next method">›</button></div></div>
 <div class="reel-sub"><p data-description aria-live="polite">Accumulates native solver contact forces per rigid collider unit across neighboring taxels.</p><button class="reel-toggle" type="button">Pause demos</button></div>
 <div class="reel-grid"><a class="reel" data-demo="diagonal" data-view="video" data-title="Rigid Multi-Box · Translation Reversal" href="media/visual/rigid-diagonal.mp4">
@@ -54,32 +55,32 @@
 <video muted loop playsinline preload="metadata" src="media/visual/rigid-grasp.mp4" poster="media/visual/rigid-grasp.jpg" aria-label="Rigid Multi-Box · Two-Finger Grasp"></video>
 <span>Two-Finger Grasp<i aria-hidden="true">⤢</i></span></a></div>
 <p class="reel-key">Brighter orange indicates stronger normal compression; white arrows show shear direction and relative magnitude. Each clip uses an independent fixed scale for distribution inspection.</p>
-<details id="method-inspect"><summary>Inspect raw 3-axis force vectors &amp; per-taxel traces</summary><div class="desk">
+<details id="method-inspect"><summary>Inspect 3-axis force vectors &amp; per-taxel traces</summary><div class="desk">
 <div class="scope"><div class="scope-head"><strong id="force-case">Rigid Multi-Box · Translation Reversal</strong><span id="force-origin">Solver contact force</span></div>
 <canvas id="field" width="720" height="340" aria-label="80-taxel 3-axis force vector field. Select a channel by clicking or typing its index."></canvas>
 <div class="scope-foot"><span>Arrows indicate force direction on each taxel with linear magnitude scaling</span><button id="view-angle" type="button">Top view</button></div></div>
 <div class="readings"><div class="channel-pick"><label for="force-site">Taxel ID</label><input id="force-site" type="number" min="0" max="79" value="35"></div>
 <div class="numbers" id="numbers"></div><div class="trace-head"><strong>Selected Taxel Force History</strong><span>mN</span></div><canvas id="trace" width="440" height="124" aria-label="3-axis force time series for selected taxel"></canvas><p class="tiny">Local u, v lie in the pad plane; n points outward. Compression gives negative Fₙ.</p></div>
 </div>
-<div class="lab-controls"><label hidden>Method<select id="force-method"><option value="rigid">Rigid Multi-Box</option><option value="spring_balls">Spring Balls</option><option value="flex">Continuum FEM</option><option value="hydroelastic">Hydroelastic</option><option value="sdf">SDF Contact Patch</option><option value="elastic">Finite-Thickness Elastic</option></select></label><label>Action<select id="force-action"><option value="diagonal">Translation Reversal</option><option value="yaw">Rotation Reversal</option><option value="grasp">Two-Finger Grasp</option></select></label><label id="pad-label" hidden>Pad<select id="pad-select"><option value="0">Left pad</option><option value="1">Right pad</option></select></label><div class="timebar"><button id="force-play" type="button">Play</button><input id="force-time" type="range" min="0" max="0" value="0" aria-label="Raw force sample frame"><output id="force-clock">—</output></div></div><p class="load-status" id="force-status" role="status"></p></details></section>
+<div class="lab-controls"><label hidden>Method<select id="force-method"><option value="rigid">Rigid Multi-Box</option><option value="spring_balls">Spring Balls</option><option value="flex">Continuum FEM</option><option value="hydroelastic">Hydroelastic</option><option value="sdf">SDF Contact Patch</option><option value="elastic">Finite-Thickness Elastic Kernel</option><option value="object">Object-centric</option></select></label><label>Action<select id="force-action"><option value="diagonal">Translation Reversal</option><option value="yaw">Rotation Reversal</option><option value="grasp">Two-Finger Grasp</option></select></label><label id="pad-label" hidden>Pad<select id="pad-select"><option value="0">Left pad</option><option value="1">Right pad</option></select></label><div class="timebar"><button id="force-play" type="button">Play</button><input id="force-time" type="range" min="0" max="0" value="0" aria-label="Raw force sample frame"><output id="force-clock">—</output></div></div><p class="load-status" id="force-status" role="status"></p></details></section>
 <section id="deformable" class="reel-section" data-reels="deformable">
 <div class="reel-heading"><h2>Single-Pad Contact on Deformable Objects</h2>
 <div class="reel-switch" role="group" aria-label="Select deformable contact method">
 <button type="button" data-step="-1" aria-label="Previous method">‹</button>
-<select aria-label="Select deformable contact method"><option value="sdf">CAD-SDF Contact Patch</option><option value="hydro">Hydroelastic</option><option value="spring">Spring Balls</option><option value="fem">Continuum FEM</option><option value="elastic">Finite-Thickness Elastic</option><option value="box">Rigid Multi-Box</option></select>
+<select aria-label="Select deformable contact method"><option value="sdf">SDF Contact Patch</option><option value="hydro">Hydroelastic</option><option value="spring">Spring Balls</option><option value="fem">Continuum FEM</option><option value="elastic">Finite-Thickness Elastic Kernel</option><option value="box">Rigid Multi-Box</option><option value="object">Object-centric</option></select>
 <button type="button" data-step="1" aria-label="Next method">›</button></div></div>
 <div class="reel-sub"><p data-description aria-live="polite">Follow the contact patch and shear reversal as the silicone surface moves across each object.</p><button class="reel-toggle" type="button">Pause demos</button></div>
-<div class="reel-grid"><a class="reel" data-demo="sponge" data-view="video" data-title="CAD-SDF Contact Patch · Porous Sponge" href="media/deformable/sponge-sdf.mp4">
-<video muted loop playsinline preload="metadata" src="media/deformable/sponge-sdf.mp4" poster="media/deformable/sponge-sdf.jpg" aria-label="CAD-SDF Contact Patch · Porous Sponge single-finger compound loading"></video>
+<div class="reel-grid"><a class="reel" data-demo="sponge" data-view="video" data-title="SDF Contact Patch · Porous Sponge" href="media/deformable/sponge-sdf.mp4">
+<video muted loop playsinline preload="metadata" src="media/deformable/sponge-sdf.mp4" poster="media/deformable/sponge-sdf.jpg" aria-label="SDF Contact Patch · Porous Sponge single-finger compound loading"></video>
 <span>Porous Sponge · Press, Drag, Twist &amp; Tilt<i aria-hidden="true">⤢</i></span></a>
-<a class="reel" data-demo="croissant" data-view="video" data-title="CAD-SDF Contact Patch · Croissant" href="media/deformable/croissant-sdf.mp4">
-<video muted loop playsinline preload="metadata" src="media/deformable/croissant-sdf.mp4" poster="media/deformable/croissant-sdf.jpg" aria-label="CAD-SDF Contact Patch · Croissant 3-axis contact"></video>
+<a class="reel" data-demo="croissant" data-view="video" data-title="SDF Contact Patch · Croissant" href="media/deformable/croissant-sdf.mp4">
+<video muted loop playsinline preload="metadata" src="media/deformable/croissant-sdf.mp4" poster="media/deformable/croissant-sdf.jpg" aria-label="SDF Contact Patch · Croissant 3-axis contact"></video>
 <span>Croissant · Press &amp; Shear<i aria-hidden="true">⤢</i></span></a>
-<a class="reel" data-demo="duck" data-view="video" data-title="CAD-SDF Contact Patch · Hollow Rubber Duck" href="media/deformable/duck-sdf.mp4">
-<video muted loop playsinline preload="metadata" src="media/deformable/duck-sdf.mp4" poster="media/deformable/duck-sdf.jpg" aria-label="CAD-SDF Contact Patch · Hollow Rubber Duck 3-axis contact"></video>
+<a class="reel" data-demo="duck" data-view="video" data-title="SDF Contact Patch · Hollow Rubber Duck" href="media/deformable/duck-sdf.mp4">
+<video muted loop playsinline preload="metadata" src="media/deformable/duck-sdf.mp4" poster="media/deformable/duck-sdf.jpg" aria-label="SDF Contact Patch · Hollow Rubber Duck 3-axis contact"></video>
 <span>Hollow Rubber Duck · Press &amp; Shear<i aria-hidden="true">⤢</i></span></a>
-<a class="reel" data-demo="ginger" data-view="video" data-title="CAD-SDF Contact Patch · Ginger Root" href="media/deformable/ginger-sdf.mp4">
-<video muted loop playsinline preload="metadata" src="media/deformable/ginger-sdf.mp4" poster="media/deformable/ginger-sdf.jpg" aria-label="CAD-SDF Contact Patch · Ginger Root 3-axis contact"></video>
+<a class="reel" data-demo="ginger" data-view="video" data-title="SDF Contact Patch · Ginger Root" href="media/deformable/ginger-sdf.mp4">
+<video muted loop playsinline preload="metadata" src="media/deformable/ginger-sdf.mp4" poster="media/deformable/ginger-sdf.jpg" aria-label="SDF Contact Patch · Ginger Root 3-axis contact"></video>
 <span>Ginger Root · Press &amp; Shear<i aria-hidden="true">⤢</i></span></a></div>
 <nav class="hand-chapters" aria-label="Porous sponge phase chapters"><strong>Sponge Phases</strong>
 <a data-chapter="0" data-view="video" data-title="Porous Sponge · Staged Press" href="media/deformable/sponge-sdf.mp4#t=0.13,1.70">Staged Press</a>
@@ -93,7 +94,7 @@
 <div class="reel-heading"><h2>Actuator Manipulation Showcase</h2>
 <div class="reel-switch" role="group" aria-label="Select actuator tactile method">
 <button type="button" data-step="-1" aria-label="Previous method">‹</button>
-<select aria-label="Select actuator tactile method"><option value="spring_balls">Spring Balls</option><option value="hydroelastic">Hydroelastic</option><option value="sdf">Online SDF</option></select>
+<select aria-label="Select actuator tactile method"><option value="spring_balls">Spring Balls</option><option value="hydroelastic">Hydroelastic</option><option value="sdf">Online SDF</option><option value="object">Object-centric</option></select>
 <button type="button" data-step="1" aria-label="Next method">›</button></div></div>
 <div class="reel-sub"><p data-description aria-live="polite">Per-sphere native contact forces across M3025 pad, LEAP + uSkin palm/fingers, and XHAND1 five-finger pads.</p><button class="reel-toggle" type="button">Pause demos</button></div>
 <div class="reel-grid"><a class="reel" data-demo="m3025" data-view="video" data-title="Spring Balls · M3025 · Oblique T-Block" href="media/visual/m3025-spring_balls.mp4">

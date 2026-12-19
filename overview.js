@@ -21,6 +21,8 @@
     forceContact: 'Orange: compression<br>White arrows: shear',
     forceNonContact: 'Non-contact sweep<br>0.0 mN force',
     phases: {
+      '初始': 'Initial', '保持': 'Hold', '正向': 'Forward', '暂停': 'Pause',
+      '反向': 'Reverse', '归中': 'Return', '分离': 'Released',
       '靠近前': 'Pre-contact',
       '压入': 'Indentation',
       '建立预载': 'Preload',
@@ -65,6 +67,19 @@
   };
 
   const DEMOS = {
+    'object-sponge': {
+      title: EN ? 'Sponge · Press and slide reversal' : '海绵压入与滑动反向',
+      sub: EN ? 'Universa80 Pad · Object-centric · 200 Hz' : 'Universa80 单垫 · 物体中心 · 200 Hz',
+      video: 'media/object-sponge-scene.mp4',
+      poster: 'media/object-sponge-scene.jpg',
+      script: 'signals/object-sponge.js',
+      fullVideo: 'media/deformable/sponge-object.mp4',
+      fullTitle: EN ? 'Object-centric · Sponge' : '物体中心 · 海绵',
+      aria: EN ? 'Sponge sliding on a fixed pad' : '海绵在固定指垫上往返滑动',
+      markers: EN
+        ? [[0.15,'Indent'],[0.48,'Slide'],[0.8,'Reverse'],[1.1,'Return'],[1.4,'Unload']]
+        : [[0.15,'压入'],[0.48,'正向滑动'],[0.8,'反向滑动'],[1.1,'归中'],[1.4,'卸载']]
+    },
     'single-l': {
       title: EN ? 'L-Probe Slide & Twist' : 'L 形压头的滑动与扭转',
       sub: EN ? 'Universa80 Pad · Spring Balls · 200 Hz' : 'Universa80 单垫 · 弹簧小球 · 200 Hz',
@@ -194,7 +209,7 @@
       raw = window.tacforgeDemos && window.tacforgeDemos[key];
     }
     if (!raw) throw new Error('Missing signal payload for ' + key);
-    const [gap, force] = await Promise.all([unpack(raw.gap), unpack(raw.force)]);
+    const [gap, force] = await Promise.all([raw.forceOnly ? null : unpack(raw.gap), unpack(raw.force)]);
     const entry = {raw, gap, force};
     decodedCache.set(key, entry);
     return entry;
@@ -223,12 +238,13 @@
       const n = frame * 80 + j;
       const x = (j % 8) * sw;
       const y = (9 - Math.floor(j / 8)) * sh;
-      const q = rec.gap[n];
+      const q = rec.gap?.[n];
       const u = rec.force[n * 3] * 1000;
       const v = rec.force[n * 3 + 1] * 1000;
       const fn = rec.force[n * 3 + 2] * 1000;
       d.fillStyle = force
         ? mix([42, 62, 70], [251, 145, 78], -fn / fnScale)
+        : data.forceOnly ? mix([24, 72, 82], [110, 245, 219], Math.hypot(u,v) / ftScale)
         : Number.isFinite(q) ? mix([24, 72, 82], [110, 245, 219], 1 - q / gapScale) : '#465961';
       d.fillRect(x + 1.2, y + 1.2, sw - 2.4, sh - 2.4);
       if (force && Math.hypot(u, v) > 0.05) {
@@ -266,6 +282,7 @@
     const c = overlay.getContext('2d');
     c.setTransform(r, 0, 0, r, 0, 0);
     c.clearRect(0, 0, w, h);
+    if (!data.xy) return;
     const [x, y] = data.xy[site].map((v, j) => v * (j ? h : w));
     c.beginPath(); c.arc(x, y, 5, 0, Math.PI * 2);
     c.strokeStyle = '#183c42'; c.lineWidth = 3.5; c.stroke();
@@ -280,6 +297,7 @@
       const mg = data.minGap[i];
       return mg === null ? T.outOfRange : T.gapPrefix + mg.toFixed(2) + ' mm';
     }
+    if (data.forceOnly) return EN ? '0.2× speed' : '0.2 倍速';
     const yv = data.yaw[i];
     return T.yawPrefix + (yv > 0 ? '+' : '') + yv.toFixed(1) + '°';
   }
@@ -293,8 +311,10 @@
     byId('phase').textContent = T.phases ? (T.phases[rawPhase] || rawPhase) : rawPhase;
     byId('angle').textContent = formatBadge(frame);
     const n = frame * 80 + site;
-    const q = record.gap[n];
-    byId('dist').textContent = Number.isFinite(q) ? (q * 1000).toFixed(3) : T.miss;
+    const q = record.gap?.[n];
+    byId('dist').textContent = data.forceOnly
+      ? (Math.hypot(record.force[n*3],record.force[n*3+1])*1000).toFixed(2)
+      : Number.isFinite(q) ? (q * 1000).toFixed(3) : T.miss;
     ['fu', 'fv', 'fn'].forEach((id, j) => {
       const x = record.force[n * 3 + j] * 1000;
       byId(id).textContent = (x > 0 ? '+' : '') + x.toFixed(1);
@@ -379,7 +399,7 @@
   }
 
   overlay.onclick = e => {
-    if (!data) return;
+    if (!data?.xy) return;
     const b = overlay.getBoundingClientRect();
     const u = e.clientX - b.left;
     const v = e.clientY - b.top;
@@ -406,6 +426,12 @@
     });
   }
 
+  const explanation = document.querySelector('#results .explain');
+  const gapExplanation = explanation.textContent;
+  const leftMap = byId('gap');
+  const mapTitle = leftMap.previousElementSibling;
+  const readLabel = byId('dist').previousElementSibling;
+  const gapLabels = [mapTitle.textContent, leftMap.getAttribute('aria-label'), readLabel.textContent];
   async function selectDemo(key) {
     if (!DEMOS[key]) return;
     if (key === activeKey && record) return;
@@ -443,7 +469,22 @@
       first = true;
       byId('site').value = site;
       slider.max = data.t.length - 1;
-      byId('gap-caption').innerHTML = (data.gapScale || 0.0006) > 0.005 ? T.gapWide : T.gapContact;
+      const labels = data.forceOnly
+        ? (EN ? ['Shear magnitude', 'Shear map, click to select a taxel', '|Ft| · mN'] : ['切向力大小', '切向力大小阵列，点击选择触元', '切向 · mN'])
+        : gapLabels;
+      mapTitle.textContent = labels[0];
+      leftMap.setAttribute('aria-label', labels[1]);
+      readLabel.textContent = labels[2];
+      overlay.hidden = !data.xy;
+      byId('angle').style.left = data.forceOnly ? 'auto' : '';
+      byId('angle').style.right = data.forceOnly ? '8px' : '';
+      explanation.textContent = data.forceOnly
+        ? (EN ? 'Select a taxel on either map. This recording estimates three-axis forces from sponge loads. The left map shows shear magnitude, and negative Fn indicates compression. Proximity was not recorded.'
+              : '点选任一阵列可查看对应触元。三维力由海绵受力和作用点估计，左图显示切向合力大小，受压时 Fn 为负。本段未记录接近距离。')
+        : gapExplanation;
+      byId('gap-caption').innerHTML = data.forceOnly
+        ? (EN ? 'Shear <i class="gap-ramp"></i> 0–11 mN' : '切向力 <i class="gap-ramp"></i> 0–11 mN')
+        : (data.gapScale || 0.0006) > 0.005 ? T.gapWide : T.gapContact;
       byId('force-caption').innerHTML = data.nonContact ? T.forceNonContact : T.forceContact;
       byId('status').textContent = '';
       consoleEl.classList.remove('is-loading');

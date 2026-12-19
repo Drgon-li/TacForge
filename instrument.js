@@ -196,7 +196,9 @@
       if(gen!==generation)return;
       const p=rec.pads[+pad.value];
       $('force-case').textContent=method.selectedOptions[0].text+' · '+action.selectedOptions[0].text;
-      $('force-origin').textContent=['sdf','elastic'].includes(method.value)?L.estimated:L.native;
+      $('force-origin').textContent=method.value==='object'
+        ? (EN ? 'Estimated from object loads' : '根据物体载荷估计')
+        : ['sdf','elastic'].includes(method.value)?L.estimated:L.native;
       force.init(rec,p.start,p.site);$('force-status').textContent='';
     }catch{if(gen===generation)$('force-status').textContent=L.decodeErr;}
   }
